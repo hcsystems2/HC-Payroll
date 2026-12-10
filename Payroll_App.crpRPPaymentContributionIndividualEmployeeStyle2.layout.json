@@ -1,0 +1,1140 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPPaymentContributionIndividualEmployeeStyle2.rpt",
+  "tables": [
+    {
+      "name": "Employee",
+      "location": "Employee"
+    },
+    {
+      "name": "RPIndividualPayment",
+      "location": "RPIndividualPayment"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Employee",
+      "text": "' ' + RTRIM({Employee.last_name}) + ', ' + RTRIM({Employee.first_name}) + ' ' + RTRIM({Employee.middle_name}) + ' ' + RTRIM({Employee.suffix})"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Employee}"
+    },
+    {
+      "conditionField": "{RPIndividualPayment.date}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1470",
+      "objects": [
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1320",
+          "width": "17280",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "16200",
+          "top": "120",
+          "width": "880",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "16200",
+          "top": "360",
+          "width": "905",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtTitle",
+          "kind": "TextObject",
+          "left": "4320",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "CONTRIBUTION REPORT"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "4320",
+          "top": "600",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text15",
+          "kind": "TextObject",
+          "left": "2760",
+          "top": "840",
+          "width": "1200",
+          "height": "228",
+          "text": "TYPE"
+        },
+        {
+          "name": "Text2",
+          "kind": "TextObject",
+          "left": "8760",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "JUN"
+        },
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "7800",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "MAY"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "6840",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "APR"
+        },
+        {
+          "name": "Text9",
+          "kind": "TextObject",
+          "left": "5880",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "MAR"
+        },
+        {
+          "name": "Text8",
+          "kind": "TextObject",
+          "left": "4920",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "FEB"
+        },
+        {
+          "name": "Text13",
+          "kind": "TextObject",
+          "left": "3960",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "JAN."
+        },
+        {
+          "name": "Text14",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "855",
+          "width": "2760",
+          "height": "228",
+          "text": "EMPLOYEE"
+        },
+        {
+          "name": "Text16",
+          "kind": "TextObject",
+          "left": "14520",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "DEC"
+        },
+        {
+          "name": "Text17",
+          "kind": "TextObject",
+          "left": "13560",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "NOV"
+        },
+        {
+          "name": "Text18",
+          "kind": "TextObject",
+          "left": "12600",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "OCT"
+        },
+        {
+          "name": "Text19",
+          "kind": "TextObject",
+          "left": "11640",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "SEP"
+        },
+        {
+          "name": "Text20",
+          "kind": "TextObject",
+          "left": "10680",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "AUG"
+        },
+        {
+          "name": "Text21",
+          "kind": "TextObject",
+          "left": "9720",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "JUL"
+        },
+        {
+          "name": "Text22",
+          "kind": "TextObject",
+          "left": "15480",
+          "top": "840",
+          "width": "1560",
+          "height": "228",
+          "text": "TOTAL"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "1556",
+      "objects": [
+        {
+          "name": "Employee2",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "120",
+          "width": "2760",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Employee}"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "2760",
+          "top": "120",
+          "width": "1200",
+          "height": "228",
+          "text": "Pag-ibig"
+        },
+        {
+          "name": "Text10",
+          "kind": "TextObject",
+          "left": "2760",
+          "top": "360",
+          "width": "1200",
+          "height": "228",
+          "text": "Philhealth"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "2760",
+          "top": "600",
+          "width": "1200",
+          "height": "228",
+          "text": "SSS"
+        },
+        {
+          "name": "Text11",
+          "kind": "TextObject",
+          "left": "2760",
+          "top": "840",
+          "width": "1200",
+          "height": "228",
+          "text": "Pag-ibig Loan"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "2760",
+          "top": "1080",
+          "width": "1200",
+          "height": "228",
+          "text": "SSS Loan"
+        },
+        {
+          "name": "Text12",
+          "kind": "TextObject",
+          "left": "2760",
+          "top": "1320",
+          "width": "1200",
+          "height": "228",
+          "text": "Withheld Tax"
+        },
+        {
+          "name": "PagibigJan1",
+          "kind": "FieldObject",
+          "left": "3960",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#PagibigJan}"
+        },
+        {
+          "name": "PhilhealthJan1",
+          "kind": "FieldObject",
+          "left": "3960",
+          "top": "360",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#PhilhealthJan}"
+        },
+        {
+          "name": "SSSJan1",
+          "kind": "FieldObject",
+          "left": "3960",
+          "top": "600",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SSSJan}"
+        },
+        {
+          "name": "PagibigLoanJan1",
+          "kind": "FieldObject",
+          "left": "3960",
+          "top": "840",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#PagibigLoanJan}"
+        },
+        {
+          "name": "SSSLoanJan1",
+          "kind": "FieldObject",
+          "left": "3960",
+          "top": "1080",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SSSLoanJan}"
+        },
+        {
+          "name": "TaxJan1",
+          "kind": "FieldObject",
+          "left": "3960",
+          "top": "1320",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#TaxJan}"
+        },
+        {
+          "name": "FebPagibig1",
+          "kind": "FieldObject",
+          "left": "4920",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#FebPagibig}"
+        },
+        {
+          "name": "FebPhilhealth1",
+          "kind": "FieldObject",
+          "left": "4920",
+          "top": "360",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#FebPhilhealth}"
+        },
+        {
+          "name": "FebSSS1",
+          "kind": "FieldObject",
+          "left": "4920",
+          "top": "600",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#FebSSS}"
+        },
+        {
+          "name": "FebPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "4920",
+          "top": "840",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#FebPagibigLoan}"
+        },
+        {
+          "name": "FebSSSLoan1",
+          "kind": "FieldObject",
+          "left": "4920",
+          "top": "1080",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#FebSSSLoan}"
+        },
+        {
+          "name": "FebTax1",
+          "kind": "FieldObject",
+          "left": "4920",
+          "top": "1320",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#FebTax}"
+        },
+        {
+          "name": "MarPagibig1",
+          "kind": "FieldObject",
+          "left": "5880",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MarPagibig}"
+        },
+        {
+          "name": "MarPhilhealth1",
+          "kind": "FieldObject",
+          "left": "5880",
+          "top": "360",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MarPhilhealth}"
+        },
+        {
+          "name": "MarSSS1",
+          "kind": "FieldObject",
+          "left": "5880",
+          "top": "600",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MarSSS}"
+        },
+        {
+          "name": "MarPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "5880",
+          "top": "840",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MarPagibigLoan}"
+        },
+        {
+          "name": "MarSSSLoan1",
+          "kind": "FieldObject",
+          "left": "5880",
+          "top": "1080",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MarSSSLoan}"
+        },
+        {
+          "name": "MarTax1",
+          "kind": "FieldObject",
+          "left": "5880",
+          "top": "1320",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MarTax}"
+        },
+        {
+          "name": "AprPagibig1",
+          "kind": "FieldObject",
+          "left": "6840",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AprPagibig}"
+        },
+        {
+          "name": "AprPhilhealth1",
+          "kind": "FieldObject",
+          "left": "6840",
+          "top": "360",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AprPhilhealth}"
+        },
+        {
+          "name": "AprSSS1",
+          "kind": "FieldObject",
+          "left": "6840",
+          "top": "600",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AprSSS}"
+        },
+        {
+          "name": "AprPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "6840",
+          "top": "840",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AprPagibigLoan}"
+        },
+        {
+          "name": "AprSSSLoan1",
+          "kind": "FieldObject",
+          "left": "6840",
+          "top": "1080",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AprSSSLoan}"
+        },
+        {
+          "name": "AprTax1",
+          "kind": "FieldObject",
+          "left": "6840",
+          "top": "1320",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AprTax}"
+        },
+        {
+          "name": "Maypagibig1",
+          "kind": "FieldObject",
+          "left": "7800",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Maypagibig}"
+        },
+        {
+          "name": "MayPhilhealth1",
+          "kind": "FieldObject",
+          "left": "7800",
+          "top": "360",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MayPhilhealth}"
+        },
+        {
+          "name": "MaySSS1",
+          "kind": "FieldObject",
+          "left": "7800",
+          "top": "600",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MaySSS}"
+        },
+        {
+          "name": "MayPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "7800",
+          "top": "840",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MayPagibigLoan}"
+        },
+        {
+          "name": "MaySSSLoan1",
+          "kind": "FieldObject",
+          "left": "7800",
+          "top": "1080",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MaySSSLoan}"
+        },
+        {
+          "name": "MayTax1",
+          "kind": "FieldObject",
+          "left": "7800",
+          "top": "1320",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MayTax}"
+        },
+        {
+          "name": "JunPagibig1",
+          "kind": "FieldObject",
+          "left": "8760",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JunPagibig}"
+        },
+        {
+          "name": "JunPhilhealth1",
+          "kind": "FieldObject",
+          "left": "8760",
+          "top": "360",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JunPhilhealth}"
+        },
+        {
+          "name": "JunSSS1",
+          "kind": "FieldObject",
+          "left": "8760",
+          "top": "600",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JunSSS}"
+        },
+        {
+          "name": "JulPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "9720",
+          "top": "840",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JulPagibigLoan}"
+        },
+        {
+          "name": "JunPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "8760",
+          "top": "840",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JunPagibigLoan}"
+        },
+        {
+          "name": "JunSSSLoan1",
+          "kind": "FieldObject",
+          "left": "8760",
+          "top": "1080",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JunSSSLoan}"
+        },
+        {
+          "name": "JulSSSLoan1",
+          "kind": "FieldObject",
+          "left": "9720",
+          "top": "1080",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JulSSSLoan}"
+        },
+        {
+          "name": "JunTax1",
+          "kind": "FieldObject",
+          "left": "8760",
+          "top": "1320",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JunTax}"
+        },
+        {
+          "name": "JulPagibig1",
+          "kind": "FieldObject",
+          "left": "9720",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JulPagibig}"
+        },
+        {
+          "name": "JulPhilhealth1",
+          "kind": "FieldObject",
+          "left": "9720",
+          "top": "360",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JulPhilhealth}"
+        },
+        {
+          "name": "JulSSS1",
+          "kind": "FieldObject",
+          "left": "9720",
+          "top": "600",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JulSSS}"
+        },
+        {
+          "name": "JulTax1",
+          "kind": "FieldObject",
+          "left": "9720",
+          "top": "1320",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JulTax}"
+        },
+        {
+          "name": "AugPagibig1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AugPagibig}"
+        },
+        {
+          "name": "AugPhilhealth1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "360",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AugPhilhealth}"
+        },
+        {
+          "name": "AugSSS1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "600",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AugSSS}"
+        },
+        {
+          "name": "AugPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "840",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AugPagibigLoan}"
+        },
+        {
+          "name": "AugSSSLoan1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "1080",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AugSSSLoan}"
+        },
+        {
+          "name": "AugTax1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "1320",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AugTax}"
+        },
+        {
+          "name": "SepPagibig1",
+          "kind": "FieldObject",
+          "left": "11640",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SepPagibig}"
+        },
+        {
+          "name": "SepPhilhealth1",
+          "kind": "FieldObject",
+          "left": "11640",
+          "top": "360",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SepPhilhealth}"
+        },
+        {
+          "name": "SepSSS1",
+          "kind": "FieldObject",
+          "left": "11640",
+          "top": "600",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SepSSS}"
+        },
+        {
+          "name": "SepPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "11640",
+          "top": "840",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SepPagibigLoan}"
+        },
+        {
+          "name": "SepTax1",
+          "kind": "FieldObject",
+          "left": "11640",
+          "top": "1320",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SepTax}"
+        },
+        {
+          "name": "OctPagibig1",
+          "kind": "FieldObject",
+          "left": "12600",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#OctPagibig}"
+        },
+        {
+          "name": "OctPhillhealth1",
+          "kind": "FieldObject",
+          "left": "12600",
+          "top": "360",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#OctPhillhealth}"
+        },
+        {
+          "name": "OctSSS1",
+          "kind": "FieldObject",
+          "left": "12600",
+          "top": "600",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#OctSSS}"
+        },
+        {
+          "name": "OctPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "12600",
+          "top": "840",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#OctPagibigLoan}"
+        },
+        {
+          "name": "OctSSSLoan1",
+          "kind": "FieldObject",
+          "left": "12600",
+          "top": "1080",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#OctSSSLoan}"
+        },
+        {
+          "name": "OctTax1",
+          "kind": "FieldObject",
+          "left": "12600",
+          "top": "1320",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#OctTax}"
+        },
+        {
+          "name": "NovPagibig1",
+          "kind": "FieldObject",
+          "left": "13560",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#NovPagibig}"
+        },
+        {
+          "name": "NovPhilhealth1",
+          "kind": "FieldObject",
+          "left": "13560",
+          "top": "360",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#NovPhilhealth}"
+        },
+        {
+          "name": "NovSSS1",
+          "kind": "FieldObject",
+          "left": "13560",
+          "top": "600",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#NovSSS}"
+        },
+        {
+          "name": "NovPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "13560",
+          "top": "840",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#NovPagibigLoan}"
+        },
+        {
+          "name": "NovSSSLoan1",
+          "kind": "FieldObject",
+          "left": "13560",
+          "top": "1080",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#NovSSSLoan}"
+        },
+        {
+          "name": "NovTax1",
+          "kind": "FieldObject",
+          "left": "13560",
+          "top": "1320",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#NovTax}"
+        },
+        {
+          "name": "DecPagibig1",
+          "kind": "FieldObject",
+          "left": "14520",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#DecPagibig}"
+        },
+        {
+          "name": "DecPhilhealth1",
+          "kind": "FieldObject",
+          "left": "14520",
+          "top": "360",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#DecPhilhealth}"
+        },
+        {
+          "name": "DecSSS1",
+          "kind": "FieldObject",
+          "left": "14520",
+          "top": "600",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#DecSSS}"
+        },
+        {
+          "name": "DecPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "14520",
+          "top": "840",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#DecPagibigLoan}"
+        },
+        {
+          "name": "DecSSSLoan1",
+          "kind": "FieldObject",
+          "left": "14520",
+          "top": "1080",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#DecSSSLoan}"
+        },
+        {
+          "name": "DecTax1",
+          "kind": "FieldObject",
+          "left": "14520",
+          "top": "1320",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#DecTax}"
+        },
+        {
+          "name": "SSSPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "11640",
+          "top": "1080",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SSSPagibigLoan}"
+        },
+        {
+          "name": "SubPagibig1",
+          "kind": "FieldObject",
+          "left": "15480",
+          "top": "120",
+          "width": "1560",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubPagibig}"
+        },
+        {
+          "name": "SubPhilhealth1",
+          "kind": "FieldObject",
+          "left": "15480",
+          "top": "360",
+          "width": "1560",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubPhilhealth}"
+        },
+        {
+          "name": "SubSSS1",
+          "kind": "FieldObject",
+          "left": "15480",
+          "top": "600",
+          "width": "1560",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubSSS}"
+        },
+        {
+          "name": "SubPagibigLoan1",
+          "kind": "FieldObject",
+          "left": "15480",
+          "top": "840",
+          "width": "1560",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubPagibigLoan}"
+        },
+        {
+          "name": "SubSSSLoan1",
+          "kind": "FieldObject",
+          "left": "15480",
+          "top": "1080",
+          "width": "1560",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubSSSLoan}"
+        },
+        {
+          "name": "SubTax1",
+          "kind": "FieldObject",
+          "left": "15480",
+          "top": "1320",
+          "width": "1560",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubTax}"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "390",
+      "objects": [
+        {
+          "name": "PageNofM1",
+          "kind": "FieldObject",
+          "left": "15120",
+          "top": "120",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PageNofM"
+        }
+      ]
+    }
+  ]
+}

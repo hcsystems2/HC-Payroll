@@ -1,0 +1,193 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpPD851.rpt",
+  "tables": [
+  ],
+  "formulas": [
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "9165",
+      "objects": [
+        {
+          "name": "txtTotalEmployee",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "4920",
+          "width": "1848",
+          "height": "228",
+          "text": ""
+        },
+        {
+          "name": "txtTotalEmployeeReceived",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "5400",
+          "width": "1848",
+          "height": "228",
+          "text": ""
+        },
+        {
+          "name": "txt13thMonthPay",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "6360",
+          "width": "1848",
+          "height": "228",
+          "text": ""
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "480",
+          "top": "1920",
+          "width": "9840",
+          "height": "240",
+          "text": "REPORT OF COMPLIANCE WITH P.D. NO. 851"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "480",
+          "top": "3480",
+          "width": "4080",
+          "height": "3720",
+          "text": "1. Name of Establishment\n\n2. Address\n\n3. Principal Product of Business\n\n4. Total Current Employment\n\n5. Total Number of Workers Benefited\n\n6. Amount Granted per Employee\n\n6. Total Amount of Benefits Granted\n\n7. Name of person giving information\n\n"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "3480",
+          "width": "5640",
+          "height": "228",
+          "text": ""
+        },
+        {
+          "name": "txtAddress",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "3960",
+          "width": "5640",
+          "height": "228",
+          "text": ""
+        },
+        {
+          "name": "txtLineBusiness",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "4440",
+          "width": "5640",
+          "height": "228",
+          "text": ""
+        },
+        {
+          "name": "txtPosition",
+          "kind": "TextObject",
+          "left": "7200",
+          "top": "8640",
+          "width": "2880",
+          "height": "228",
+          "text": "PAYROLL SUPERVISOR"
+        },
+        {
+          "name": "txtYear",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "2280",
+          "width": "840",
+          "height": "228",
+          "text": ""
+        },
+        {
+          "name": "txtName",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "6840",
+          "width": "5520",
+          "height": "228",
+          "text": ""
+        },
+        {
+          "name": "txtSignatoree",
+          "kind": "TextObject",
+          "left": "7200",
+          "top": "8400",
+          "width": "2880",
+          "height": "228",
+          "text": ""
+        },
+        {
+          "name": "txtHeader",
+          "kind": "TextObject",
+          "left": "480",
+          "top": "120",
+          "width": "9840",
+          "height": "1320",
+          "text": "Sir/Madam:\n1\n2\n3"
+        },
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "5880",
+          "width": "2880",
+          "height": "228",
+          "text": "SEE ATTACHED REPORT"
+        },
+        {
+          "name": "txtNameAddress",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "7200",
+          "width": "5520",
+          "height": "228",
+          "text": ""
+        },
+        {
+          "name": "txtNumber",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "7560",
+          "width": "5520",
+          "height": "228",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

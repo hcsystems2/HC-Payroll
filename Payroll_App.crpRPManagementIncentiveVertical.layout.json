@@ -1,0 +1,315 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPManagementIncentiveVertical.rpt",
+  "tables": [
+    {
+      "name": "Employee_Salary_Rate",
+      "location": "Employee_Salary_Rate"
+    },
+    {
+      "name": "RPManagementIncentive",
+      "location": "RPManagementIncentive"
+    },
+    {
+      "name": "Company_Policy",
+      "location": "Company_Policy"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Name",
+      "text": "RTRIM(RTRIM({Employee_Salary_Rate.last_name}) + ', ' + RTRIM({Employee_Salary_Rate.first_name}) + ' ' + RTRIM({Employee_Salary_Rate.middle_name}) + ' ' + RTRIM({Employee_Salary_Rate.suffix}))"
+    },
+    {
+      "name": "Received",
+      "text": "if {Employee_Salary_Rate.atm_no} = '' then\r\n    'Received in full payment via CASH'\r\nelse\r\n    'Received in full payment via ATM No. ' & RTRIM({Employee_Salary_Rate.atm_no})"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{Employee_Salary_Rate.department}"
+    },
+    {
+      "conditionField": "{@Name}"
+    },
+    {
+      "conditionField": "{@Name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "1563",
+      "objects": [
+        {
+          "name": "Picture1",
+          "kind": "PictureObject",
+          "left": "120",
+          "top": "120",
+          "width": "480",
+          "height": "480"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "720",
+          "top": "120",
+          "width": "4080",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "960",
+          "top": "720",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "960",
+          "top": "960",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text13",
+          "kind": "TextObject",
+          "left": "960",
+          "top": "1200",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text12",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "1200",
+          "width": "840",
+          "height": "221",
+          "text": "Department"
+        },
+        {
+          "name": "Text2",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "960",
+          "width": "840",
+          "height": "221",
+          "text": "Position"
+        },
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "720",
+          "width": "840",
+          "height": "221",
+          "text": "Name"
+        },
+        {
+          "name": "Name1",
+          "kind": "FieldObject",
+          "left": "1080",
+          "top": "720",
+          "width": "3720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Name}"
+        },
+        {
+          "name": "companyposition1",
+          "kind": "FieldObject",
+          "left": "1080",
+          "top": "960",
+          "width": "3720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Salary_Rate.company_position}"
+        },
+        {
+          "name": "department1",
+          "kind": "FieldObject",
+          "left": "1080",
+          "top": "1200",
+          "width": "3720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Salary_Rate.department}"
+        },
+        {
+          "name": "Box1",
+          "kind": "BoxObject",
+          "left": "1",
+          "top": "1",
+          "width": "4919",
+          "height": "5665",
+          "lineStyle": "DotLine"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "720",
+          "top": "360",
+          "width": "4080",
+          "height": "221",
+          "text": "01/01/2018"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection3",
+      "kind": "GroupHeader",
+      "height": "221",
+      "objects": [
+        {
+          "name": "Text3",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "0",
+          "width": "4695",
+          "height": "221",
+          "text": "Management Incentive"
+        }
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "296",
+      "objects": [
+        {
+          "name": "benefitname1",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "0",
+          "width": "3270",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPManagementIncentive.benefit_name}"
+        },
+        {
+          "name": "amount1",
+          "kind": "FieldObject",
+          "left": "3480",
+          "top": "0",
+          "width": "1339",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPManagementIncentive.amount}"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection3",
+      "kind": "GroupFooter",
+      "height": "2385",
+      "objects": [
+        {
+          "name": "TotalAmt1",
+          "kind": "FieldObject",
+          "left": "3480",
+          "top": "120",
+          "width": "1339",
+          "height": "232",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#TotalAmt}"
+        },
+        {
+          "name": "Text8",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "1200",
+          "height": "221",
+          "text": "Grand Total"
+        },
+        {
+          "name": "Text14",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "480",
+          "width": "4680",
+          "height": "584",
+          "text": "I HEREBY CERTIFY THAT I HAVE RECEIVED THE SAID SALARY AND WAGES TO MY COMPLETE AND FULL SATISFACTION AND HEREBY RELEASE AND DISCHARGE THE COMPANY AND/OR ITS OFFICERS FROM ANY AND ALL CLAIMS INCIDENT TO PAST AND PRESENT EMPLOYMENT AGAINST THE SAID COMPANY."
+        },
+        {
+          "name": "Text10",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "2040",
+          "width": "4680",
+          "height": "221",
+          "text": "Signature"
+        },
+        {
+          "name": "Received1",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "1200",
+          "width": "4680",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Received}"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "120",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

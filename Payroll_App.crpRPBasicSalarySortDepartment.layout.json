@@ -1,0 +1,679 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPBasicSalarySortDepartment.rpt",
+  "tables": [
+    {
+      "name": "Employee",
+      "location": "Employee"
+    },
+    {
+      "name": "RPBasicSalary",
+      "location": "RPBasicSalary"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Employee",
+      "text": "RTRIM({Employee.last_name}) + ', ' + RTRIM({Employee.first_name}) + ' ' + RTRIM({Employee.middle_name})"
+    },
+    {
+      "name": "Est13thMonth",
+      "text": "if {Employee.no_of_day} > 30 then\r\n    ToNumber (ToText({#TotalBasic} / 12,\"0.##\") )\r\nelse\r\n    0\r\n \r\n"
+    },
+    {
+      "name": "AddEst13thMonth",
+      "text": "whileprintingrecords;\r\nshared numbervar PageEstimate13thMonth;\r\n\r\nif {Employee.no_of_day} > 30 then\r\n    PageEstimate13thMonth:=PageEstimate13thMonth + {@Est13thMonth};"
+    },
+    {
+      "name": "GrandTotal",
+      "text": "whileprintingrecords;\r\nshared numbervar PageEstimate13thMonth;\r\n\r\nPageEstimate13thMonth;"
+    },
+    {
+      "name": "SetVariable",
+      "text": "whileprintingrecords;\r\n\r\nshared numbervar PageEstimate13thMonth;\r\n"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{Employee.department}"
+    },
+    {
+      "conditionField": "{@Employee}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1470",
+      "objects": [
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "2520",
+          "top": "1080",
+          "width": "960",
+          "height": "228",
+          "text": "JAN."
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1320",
+          "width": "18720",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "17640",
+          "top": "120",
+          "width": "880",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "17640",
+          "top": "360",
+          "width": "905",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtTitle",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "360",
+          "width": "18360",
+          "height": "221",
+          "text": "BASIC SALARY REPORT"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "600",
+          "width": "18360",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "5400",
+          "top": "1080",
+          "width": "960",
+          "height": "228",
+          "text": "APR"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "4440",
+          "top": "1080",
+          "width": "960",
+          "height": "228",
+          "text": "MAR"
+        },
+        {
+          "name": "Text8",
+          "kind": "TextObject",
+          "left": "3480",
+          "top": "1080",
+          "width": "960",
+          "height": "228",
+          "text": "FEB"
+        },
+        {
+          "name": "Text9",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "1080",
+          "width": "2040",
+          "height": "228",
+          "text": "EMPLOYEE"
+        },
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "6360",
+          "top": "1080",
+          "width": "960",
+          "height": "228",
+          "text": "MAY"
+        },
+        {
+          "name": "Text2",
+          "kind": "TextObject",
+          "left": "7320",
+          "top": "1080",
+          "width": "960",
+          "height": "228",
+          "text": "JUN"
+        },
+        {
+          "name": "Text3",
+          "kind": "TextObject",
+          "left": "8280",
+          "top": "1080",
+          "width": "960",
+          "height": "228",
+          "text": "JUL"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "9240",
+          "top": "1080",
+          "width": "960",
+          "height": "228",
+          "text": "AUG"
+        },
+        {
+          "name": "Text10",
+          "kind": "TextObject",
+          "left": "10200",
+          "top": "1080",
+          "width": "960",
+          "height": "228",
+          "text": "SEP"
+        },
+        {
+          "name": "Text11",
+          "kind": "TextObject",
+          "left": "11160",
+          "top": "1080",
+          "width": "960",
+          "height": "228",
+          "text": "OCT"
+        },
+        {
+          "name": "Text12",
+          "kind": "TextObject",
+          "left": "12120",
+          "top": "1080",
+          "width": "960",
+          "height": "228",
+          "text": "NOV"
+        },
+        {
+          "name": "Text13",
+          "kind": "TextObject",
+          "left": "13080",
+          "top": "1080",
+          "width": "960",
+          "height": "228",
+          "text": "DEC"
+        },
+        {
+          "name": "Text14",
+          "kind": "TextObject",
+          "left": "16920",
+          "top": "1080",
+          "width": "1440",
+          "height": "228",
+          "text": "13TH MONTH"
+        },
+        {
+          "name": "Text16",
+          "kind": "TextObject",
+          "left": "15240",
+          "top": "1080",
+          "width": "1680",
+          "height": "228",
+          "text": "TOTAL BASIC"
+        },
+        {
+          "name": "Text17",
+          "kind": "TextObject",
+          "left": "2040",
+          "top": "1080",
+          "width": "480",
+          "height": "228",
+          "text": "DAYS"
+        },
+        {
+          "name": "SetVariable1",
+          "kind": "FieldObject",
+          "left": "12840",
+          "top": "600",
+          "width": "885",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@SetVariable}"
+        },
+        {
+          "name": "Text18",
+          "kind": "TextObject",
+          "left": "14040",
+          "top": "1080",
+          "width": "1200",
+          "height": "228",
+          "text": "CURRENT"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "393",
+      "objects": [
+        {
+          "name": "GroupNamedepartment1",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "120",
+          "width": "3480",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.GroupNameFieldDefinition",
+          "fieldName": "GroupName ({Employee.department})"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "255",
+      "objects": [
+        {
+          "name": "Employee1",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "0",
+          "width": "2070",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Employee}"
+        },
+        {
+          "name": "Jan1",
+          "kind": "FieldObject",
+          "left": "2520",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Jan}"
+        },
+        {
+          "name": "Feb1",
+          "kind": "FieldObject",
+          "left": "3480",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Feb}"
+        },
+        {
+          "name": "Mar1",
+          "kind": "FieldObject",
+          "left": "4440",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Mar}"
+        },
+        {
+          "name": "Apr1",
+          "kind": "FieldObject",
+          "left": "5400",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Apr}"
+        },
+        {
+          "name": "May1",
+          "kind": "FieldObject",
+          "left": "6345",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#May}"
+        },
+        {
+          "name": "Jun1",
+          "kind": "FieldObject",
+          "left": "7320",
+          "top": "0",
+          "width": "960",
+          "height": "255",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Jun}"
+        },
+        {
+          "name": "Jul1",
+          "kind": "FieldObject",
+          "left": "8280",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Jul}"
+        },
+        {
+          "name": "Aug1",
+          "kind": "FieldObject",
+          "left": "9240",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Aug}"
+        },
+        {
+          "name": "Sep1",
+          "kind": "FieldObject",
+          "left": "10200",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Sep}"
+        },
+        {
+          "name": "Oct1",
+          "kind": "FieldObject",
+          "left": "11160",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Oct}"
+        },
+        {
+          "name": "Nov1",
+          "kind": "FieldObject",
+          "left": "12120",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Nov}"
+        },
+        {
+          "name": "Dec1",
+          "kind": "FieldObject",
+          "left": "13065",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Dec}"
+        },
+        {
+          "name": "Est13thMonth1",
+          "kind": "FieldObject",
+          "left": "16920",
+          "top": "0",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Est13thMonth}"
+        },
+        {
+          "name": "AddEst13thMonth1",
+          "kind": "FieldObject",
+          "left": "11280",
+          "top": "0",
+          "width": "1680",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@AddEst13thMonth}"
+        },
+        {
+          "name": "TotalBasic1",
+          "kind": "FieldObject",
+          "left": "15240",
+          "top": "0",
+          "width": "1680",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#TotalBasic}"
+        },
+        {
+          "name": "noofday1",
+          "kind": "FieldObject",
+          "left": "2040",
+          "top": "0",
+          "width": "480",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.no_of_day}"
+        },
+        {
+          "name": "Current1",
+          "kind": "FieldObject",
+          "left": "14040",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Current}"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "465",
+      "objects": [
+        {
+          "name": "SubJan1",
+          "kind": "FieldObject",
+          "left": "2520",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubJan}"
+        },
+        {
+          "name": "SubFeb1",
+          "kind": "FieldObject",
+          "left": "3480",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubFeb}"
+        },
+        {
+          "name": "SubMar1",
+          "kind": "FieldObject",
+          "left": "4440",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubMar}"
+        },
+        {
+          "name": "SubApr1",
+          "kind": "FieldObject",
+          "left": "5400",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubApr}"
+        },
+        {
+          "name": "SubMay1",
+          "kind": "FieldObject",
+          "left": "6360",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubMay}"
+        },
+        {
+          "name": "SubJun1",
+          "kind": "FieldObject",
+          "left": "7320",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubJun}"
+        },
+        {
+          "name": "SubJul1",
+          "kind": "FieldObject",
+          "left": "8280",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubJul}"
+        },
+        {
+          "name": "SubAug1",
+          "kind": "FieldObject",
+          "left": "9240",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubAug}"
+        },
+        {
+          "name": "SubSep1",
+          "kind": "FieldObject",
+          "left": "10200",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubSep}"
+        },
+        {
+          "name": "SubOct1",
+          "kind": "FieldObject",
+          "left": "11160",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubOct}"
+        },
+        {
+          "name": "SubNov1",
+          "kind": "FieldObject",
+          "left": "12120",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubNov}"
+        },
+        {
+          "name": "SubDec1",
+          "kind": "FieldObject",
+          "left": "13080",
+          "top": "120",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubDec}"
+        },
+        {
+          "name": "SubCurrent1",
+          "kind": "FieldObject",
+          "left": "14040",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubCurrent}"
+        },
+        {
+          "name": "SubBasic1",
+          "kind": "FieldObject",
+          "left": "15240",
+          "top": "120",
+          "width": "1680",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubBasic}"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "660",
+      "objects": [
+        {
+          "name": "Text15",
+          "kind": "TextObject",
+          "left": "15240",
+          "top": "120",
+          "width": "1680",
+          "height": "228",
+          "text": "TOTAL"
+        },
+        {
+          "name": "GrandTotal1",
+          "kind": "FieldObject",
+          "left": "16920",
+          "top": "120",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@GrandTotal}"
+        }
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

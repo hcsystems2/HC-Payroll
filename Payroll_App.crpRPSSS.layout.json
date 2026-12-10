@@ -1,0 +1,316 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPSSS.rpt",
+  "tables": [
+    {
+      "name": "RPSSS",
+      "location": "RPSSS"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "MI",
+      "text": "Left({RPSSS.middle_name}, 1)"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{RPSSS.last_name}"
+    },
+    {
+      "conditionField": "{RPSSS.first_name}"
+    },
+    {
+      "conditionField": "{RPSSS.middle_name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "630",
+      "objects": [
+        {
+          "name": "txtDate",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "360",
+          "width": "600",
+          "height": "221",
+          "text": "Date:"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "0",
+          "width": "5040",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtFilename",
+          "kind": "FieldHeadingObject",
+          "left": "5040",
+          "top": "0",
+          "width": "4335",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "600",
+          "top": "360",
+          "width": "2400",
+          "height": "211",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        }
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "540",
+      "objects": [
+        {
+          "name": "txtFirstname",
+          "kind": "FieldHeadingObject",
+          "left": "2520",
+          "top": "120",
+          "width": "2400",
+          "height": "221",
+          "text": "GIVEN NAME"
+        },
+        {
+          "name": "txtLastname",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "120",
+          "width": "2400",
+          "height": "221",
+          "text": "FAMILY NAME"
+        },
+        {
+          "name": "txtMI",
+          "kind": "FieldHeadingObject",
+          "left": "5040",
+          "top": "120",
+          "width": "240",
+          "height": "221",
+          "text": "MI"
+        },
+        {
+          "name": "txtSSSNumber",
+          "kind": "FieldHeadingObject",
+          "left": "5400",
+          "top": "120",
+          "width": "1440",
+          "height": "221",
+          "text": "SS NUMBER"
+        },
+        {
+          "name": "txtSSSAmount",
+          "kind": "FieldHeadingObject",
+          "left": "6960",
+          "top": "120",
+          "width": "1440",
+          "height": "221",
+          "text": "S.S."
+        },
+        {
+          "name": "txtEC",
+          "kind": "FieldHeadingObject",
+          "left": "8520",
+          "top": "120",
+          "width": "1080",
+          "height": "221",
+          "text": "E.C."
+        },
+        {
+          "name": "txtRemark",
+          "kind": "FieldHeadingObject",
+          "left": "9600",
+          "top": "120",
+          "width": "720",
+          "height": "221",
+          "text": "RMRK"
+        },
+        {
+          "name": "txtHired",
+          "kind": "FieldHeadingObject",
+          "left": "10320",
+          "top": "120",
+          "width": "1155",
+          "height": "221",
+          "text": "DTHRD"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection3",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "221",
+      "objects": [
+        {
+          "name": "firstname1",
+          "kind": "FieldObject",
+          "left": "2520",
+          "top": "0",
+          "width": "2400",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSS.first_name}"
+        },
+        {
+          "name": "lastname1",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "0",
+          "width": "2400",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSS.last_name}"
+        },
+        {
+          "name": "MI1",
+          "kind": "FieldObject",
+          "left": "5040",
+          "top": "0",
+          "width": "240",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@MI}"
+        },
+        {
+          "name": "sssno1",
+          "kind": "FieldObject",
+          "left": "5400",
+          "top": "0",
+          "width": "1440",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSS.sss_no}"
+        },
+        {
+          "name": "sssamount1",
+          "kind": "FieldObject",
+          "left": "6960",
+          "top": "0",
+          "width": "1440",
+          "height": "211",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSS.sss_amount}"
+        },
+        {
+          "name": "ec1",
+          "kind": "FieldObject",
+          "left": "8520",
+          "top": "0",
+          "width": "1080",
+          "height": "211",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSS.ec}"
+        },
+        {
+          "name": "remark1",
+          "kind": "FieldObject",
+          "left": "9600",
+          "top": "0",
+          "width": "720",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSS.remark}"
+        },
+        {
+          "name": "hiresepdate1",
+          "kind": "FieldObject",
+          "left": "10320",
+          "top": "0",
+          "width": "1155",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSS.hire_sep_date}"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection3",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "574",
+      "objects": [
+        {
+          "name": "Text9",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "240",
+          "width": "3120",
+          "height": "221",
+          "text": "Total Number of Employee:"
+        },
+        {
+          "name": "RecordNumber1",
+          "kind": "FieldObject",
+          "left": "3120",
+          "top": "240",
+          "width": "1193",
+          "height": "211",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "RecordNumber"
+        }
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPBIR1601C.rpt",
+  "tables": [
+    {
+      "name": "RP1601C",
+      "location": "RP1601C"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "TotalNonTaxable",
+      "text": "{RP1601C.mwe_salary} + {RP1601C.mwe_ot} + {RP1601C.other_benefit} + {RP1601C.de_minimis} + {RP1601C.contribution} + {RP1601C.non_taxable_compensation}"
+    },
+    {
+      "name": "Item22",
+      "text": "{RP1601C.total_compensation} - {@TotalNonTaxable}"
+    },
+    {
+      "name": "Item24",
+      "text": "{@Item22} - {RP1601C.less_other_not_mwe}"
+    },
+    {
+      "name": "Month",
+      "text": "Mid({RP1601C.period},1,2)"
+    },
+    {
+      "name": "Year",
+      "text": "Mid({RP1601C.period},3,4)"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "18466",
+      "objects": [
+        {
+          "name": "Picture1",
+          "kind": "PictureObject",
+          "left": "120",
+          "top": "5560",
+          "width": "11574",
+          "height": "8358"
+        },
+        {
+          "name": "Picture4",
+          "kind": "PictureObject",
+          "left": "120",
+          "top": "120",
+          "width": "11584",
+          "height": "5468"
+        },
+        {
+          "name": "txtTin1",
+          "kind": "TextObject",
+          "left": "4440",
+          "top": "2800",
+          "width": "840",
+          "height": "228",
+          "text": "123"
+        },
+        {
+          "name": "txtTin2",
+          "kind": "TextObject",
+          "left": "5600",
+          "top": "2800",
+          "width": "840",
+          "height": "228",
+          "text": "123"
+        },
+        {
+          "name": "txtTin3",
+          "kind": "TextObject",
+          "left": "6760",
+          "top": "2800",
+          "width": "840",
+          "height": "228",
+          "text": "123"
+        },
+        {
+          "name": "txtName",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "3360",
+          "width": "11280",
+          "height": "240",
+          "text": "123"
+        },
+        {
+          "name": "txtAddress",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "3840",
+          "width": "11280",
+          "height": "600",
+          "text": "123"
+        },
+        {
+          "name": "txtRDOCode",
+          "kind": "TextObject",
+          "left": "10800",
+          "top": "2800",
+          "width": "840",
+          "height": "228",
+          "text": "123"
+        },
+        {
+          "name": "txtZIPCode",
+          "kind": "TextObject",
+          "left": "10480",
+          "top": "4200",
+          "width": "1200",
+          "height": "228",
+          "text": "123"
+        },
+        {
+          "name": "txtPrivate",
+          "kind": "TextObject",
+          "left": "8760",
+          "top": "4560",
+          "width": "240",
+          "height": "228",
+          "text": "x"
+        },
+        {
+          "name": "totalcompensation1",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "5880",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.total_compensation}"
+        },
+        {
+          "name": "mwesalary1",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "6360",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.mwe_salary}"
+        },
+        {
+          "name": "mweot1",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "6720",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.mwe_ot}"
+        },
+        {
+          "name": "thmonth1",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "7040",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.other_benefit}"
+        },
+        {
+          "name": "deminimis1",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "7320",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.de_minimis}"
+        },
+        {
+          "name": "contribution1",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "7640",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.contribution}"
+        },
+        {
+          "name": "nontaxablecompensation1",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "8000",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.non_taxable_compensation}"
+        },
+        {
+          "name": "TotalNonTaxable1",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "8280",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@TotalNonTaxable}"
+        },
+        {
+          "name": "Item221",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "8640",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Item22}"
+        },
+        {
+          "name": "Item241",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "9240",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Item24}"
+        },
+        {
+          "name": "taxwithheld1",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "9600",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.tax_withheld}"
+        },
+        {
+          "name": "lessothernotmwe1",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "8920",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.less_other_not_mwe}"
+        },
+        {
+          "name": "Picture6",
+          "kind": "PictureObject",
+          "left": "120",
+          "top": "13920",
+          "width": "11574",
+          "height": "4546"
+        },
+        {
+          "name": "txtIndividual",
+          "kind": "TextObject",
+          "left": "1200",
+          "top": "14160",
+          "width": "4560",
+          "height": "240",
+          "text": "123"
+        },
+        {
+          "name": "txtNonIndividual",
+          "kind": "TextObject",
+          "left": "7200",
+          "top": "14160",
+          "width": "4440",
+          "height": "240",
+          "text": "123"
+        },
+        {
+          "name": "Month1",
+          "kind": "FieldObject",
+          "left": "720",
+          "top": "2160",
+          "width": "525",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Month}"
+        },
+        {
+          "name": "Year1",
+          "kind": "FieldObject",
+          "left": "1320",
+          "top": "2160",
+          "width": "1080",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Year}"
+        }
+      ]
+    },
+    {
+      "name": "PageHeaderSection2",
+      "kind": "PageHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

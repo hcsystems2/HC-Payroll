@@ -1,0 +1,485 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPSSSCertificate.rpt",
+  "tables": [
+    {
+      "name": "RPSSS",
+      "location": "RPSSS"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "GrandTotal",
+      "text": "{#TotalSSSAmount} + {#TotalEC}"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "6226",
+      "objects": [
+        {
+          "name": "RecordNumber1",
+          "kind": "FieldObject",
+          "left": "6600",
+          "top": "4200",
+          "width": "1193",
+          "height": "211",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "RecordNumber"
+        },
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "1560",
+          "top": "720",
+          "width": "1560",
+          "height": "221",
+          "text": "Employer Name"
+        },
+        {
+          "name": "Text2",
+          "kind": "TextObject",
+          "left": "1560",
+          "top": "960",
+          "width": "1440",
+          "height": "221",
+          "text": "Employer No"
+        },
+        {
+          "name": "Text3",
+          "kind": "TextObject",
+          "left": "3120",
+          "top": "480",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "3120",
+          "top": "720",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "3120",
+          "top": "960",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "3480",
+          "top": "1680",
+          "width": "4200",
+          "height": "221",
+          "text": "PAYMENT INFORMATION"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "3480",
+          "top": "1920",
+          "width": "1560",
+          "height": "221",
+          "text": "TR/SBR NUMBER"
+        },
+        {
+          "name": "Text8",
+          "kind": "TextObject",
+          "left": "3480",
+          "top": "2160",
+          "width": "1320",
+          "height": "221",
+          "text": "DATE PAID"
+        },
+        {
+          "name": "Text10",
+          "kind": "TextObject",
+          "left": "3480",
+          "top": "2400",
+          "width": "1560",
+          "height": "221",
+          "text": "TOTAL AMOUNT"
+        },
+        {
+          "name": "Text11",
+          "kind": "TextObject",
+          "left": "5160",
+          "top": "1920",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text12",
+          "kind": "TextObject",
+          "left": "5160",
+          "top": "2160",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text13",
+          "kind": "TextObject",
+          "left": "5160",
+          "top": "2400",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text15",
+          "kind": "TextObject",
+          "left": "3480",
+          "top": "2880",
+          "width": "4200",
+          "height": "221",
+          "text": "ENCODED INFORMATION"
+        },
+        {
+          "name": "Text16",
+          "kind": "TextObject",
+          "left": "3480",
+          "top": "3240",
+          "width": "1560",
+          "height": "221",
+          "text": "SSS AMOUNT"
+        },
+        {
+          "name": "Text17",
+          "kind": "TextObject",
+          "left": "3480",
+          "top": "3480",
+          "width": "1560",
+          "height": "221",
+          "text": "EC AMOUNT"
+        },
+        {
+          "name": "Text18",
+          "kind": "TextObject",
+          "left": "3480",
+          "top": "3720",
+          "width": "1560",
+          "height": "221",
+          "text": "TOTAL AMOUNT"
+        },
+        {
+          "name": "Text19",
+          "kind": "TextObject",
+          "left": "5160",
+          "top": "3240",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text20",
+          "kind": "TextObject",
+          "left": "5160",
+          "top": "3480",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text21",
+          "kind": "TextObject",
+          "left": "5160",
+          "top": "3720",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text22",
+          "kind": "TextObject",
+          "left": "3480",
+          "top": "4200",
+          "width": "3120",
+          "height": "221",
+          "text": "Total number of Employees:\n"
+        },
+        {
+          "name": "txtDate",
+          "kind": "TextObject",
+          "left": "7920",
+          "top": "720",
+          "width": "480",
+          "height": "221",
+          "text": "Date"
+        },
+        {
+          "name": "Text23",
+          "kind": "TextObject",
+          "left": "6720",
+          "top": "960",
+          "width": "1680",
+          "height": "221",
+          "text": "App Period No"
+        },
+        {
+          "name": "Text24",
+          "kind": "TextObject",
+          "left": "8400",
+          "top": "720",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text25",
+          "kind": "TextObject",
+          "left": "8400",
+          "top": "960",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "8520",
+          "top": "720",
+          "width": "1920",
+          "height": "211",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "txtSSSFileName",
+          "kind": "TextObject",
+          "left": "3240",
+          "top": "480",
+          "width": "3360",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtSSSBusinessName",
+          "kind": "TextObject",
+          "left": "3240",
+          "top": "720",
+          "width": "3360",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtSSSNo",
+          "kind": "TextObject",
+          "left": "3240",
+          "top": "960",
+          "width": "3360",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtSSSPeriod",
+          "kind": "TextObject",
+          "left": "8520",
+          "top": "960",
+          "width": "2760",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtSSSSBRNo",
+          "kind": "TextObject",
+          "left": "5400",
+          "top": "1920",
+          "width": "2160",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtDatePaid",
+          "kind": "TextObject",
+          "left": "5400",
+          "top": "2160",
+          "width": "2160",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtSSSAmount",
+          "kind": "TextObject",
+          "left": "5400",
+          "top": "2400",
+          "width": "2160",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "TotalSSSAmount1",
+          "kind": "FieldObject",
+          "left": "6120",
+          "top": "3240",
+          "width": "1440",
+          "height": "211",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#TotalSSSAmount}"
+        },
+        {
+          "name": "TotalEC1",
+          "kind": "FieldObject",
+          "left": "6120",
+          "top": "3480",
+          "width": "1440",
+          "height": "211",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#TotalEC}"
+        },
+        {
+          "name": "GrandTotal1",
+          "kind": "FieldObject",
+          "left": "6120",
+          "top": "3720",
+          "width": "1440",
+          "height": "211",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@GrandTotal}"
+        },
+        {
+          "name": "Text32",
+          "kind": "TextObject",
+          "left": "1680",
+          "top": "5040",
+          "width": "1560",
+          "height": "221",
+          "text": "RECEIVED BY"
+        },
+        {
+          "name": "Text33",
+          "kind": "TextObject",
+          "left": "1680",
+          "top": "5280",
+          "width": "1560",
+          "height": "221",
+          "text": "DATE RECEIVED"
+        },
+        {
+          "name": "Text34",
+          "kind": "TextObject",
+          "left": "1680",
+          "top": "5520",
+          "width": "1680",
+          "height": "221",
+          "text": "TRANSACTION NO"
+        },
+        {
+          "name": "Text35",
+          "kind": "TextObject",
+          "left": "1680",
+          "top": "4800",
+          "width": "4320",
+          "height": "221",
+          "text": "CERTIFIED CORRECT AND PAID"
+        },
+        {
+          "name": "Text36",
+          "kind": "TextObject",
+          "left": "3360",
+          "top": "5040",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text37",
+          "kind": "TextObject",
+          "left": "3360",
+          "top": "5280",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text38",
+          "kind": "TextObject",
+          "left": "3360",
+          "top": "5520",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "3600",
+          "top": "5280",
+          "width": "3060",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line2",
+          "kind": "LineObject",
+          "left": "3600",
+          "top": "5520",
+          "width": "3060",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "3600",
+          "top": "5760",
+          "width": "3060",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text40",
+          "kind": "TextObject",
+          "left": "1560",
+          "top": "480",
+          "width": "1560",
+          "height": "221",
+          "text": "File Name"
+        }
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

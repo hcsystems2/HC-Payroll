@@ -1,0 +1,437 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPPaymentContributionPhilhealth.rpt",
+  "tables": [
+    {
+      "name": "Employee",
+      "location": "Employee"
+    },
+    {
+      "name": "RPIndividualPayment",
+      "location": "RPIndividualPayment"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Employee",
+      "text": "' ' + RTRIM({Employee.last_name}) + ', ' + RTRIM({Employee.first_name}) + ' ' + RTRIM({Employee.middle_name}) + ' ' + RTRIM({Employee.suffix})"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Employee}"
+    },
+    {
+      "conditionField": "{RPIndividualPayment.date}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1470",
+      "objects": [
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1320",
+          "width": "17280",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "16200",
+          "top": "120",
+          "width": "880",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "16200",
+          "top": "360",
+          "width": "905",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtTitle",
+          "kind": "TextObject",
+          "left": "4320",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "CONTRIBUTION PHILHEALTH REPORT"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "4320",
+          "top": "600",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text2",
+          "kind": "TextObject",
+          "left": "8760",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "JUN"
+        },
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "7800",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "MAY"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "6840",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "APR"
+        },
+        {
+          "name": "Text9",
+          "kind": "TextObject",
+          "left": "5880",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "MAR"
+        },
+        {
+          "name": "Text8",
+          "kind": "TextObject",
+          "left": "4920",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "FEB"
+        },
+        {
+          "name": "Text13",
+          "kind": "TextObject",
+          "left": "3960",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "JAN."
+        },
+        {
+          "name": "Text14",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "840",
+          "width": "3960",
+          "height": "228",
+          "text": "EMPLOYEE"
+        },
+        {
+          "name": "Text16",
+          "kind": "TextObject",
+          "left": "14520",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "DEC"
+        },
+        {
+          "name": "Text17",
+          "kind": "TextObject",
+          "left": "13560",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "NOV"
+        },
+        {
+          "name": "Text18",
+          "kind": "TextObject",
+          "left": "12600",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "OCT"
+        },
+        {
+          "name": "Text19",
+          "kind": "TextObject",
+          "left": "11640",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "SEP"
+        },
+        {
+          "name": "Text20",
+          "kind": "TextObject",
+          "left": "10680",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "AUG"
+        },
+        {
+          "name": "Text21",
+          "kind": "TextObject",
+          "left": "9720",
+          "top": "840",
+          "width": "960",
+          "height": "228",
+          "text": "JUL"
+        },
+        {
+          "name": "Text22",
+          "kind": "TextObject",
+          "left": "15480",
+          "top": "840",
+          "width": "1560",
+          "height": "228",
+          "text": "TOTAL"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "236",
+      "objects": [
+        {
+          "name": "Employee2",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "0",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Employee}"
+        },
+        {
+          "name": "PhilhealthJan1",
+          "kind": "FieldObject",
+          "left": "3960",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#PhilhealthJan}"
+        },
+        {
+          "name": "FebPhilhealth1",
+          "kind": "FieldObject",
+          "left": "4920",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#FebPhilhealth}"
+        },
+        {
+          "name": "MarPhilhealth1",
+          "kind": "FieldObject",
+          "left": "5880",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MarPhilhealth}"
+        },
+        {
+          "name": "AprPhilhealth1",
+          "kind": "FieldObject",
+          "left": "6840",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AprPhilhealth}"
+        },
+        {
+          "name": "MayPhilhealth1",
+          "kind": "FieldObject",
+          "left": "7800",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#MayPhilhealth}"
+        },
+        {
+          "name": "JunPhilhealth1",
+          "kind": "FieldObject",
+          "left": "8760",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JunPhilhealth}"
+        },
+        {
+          "name": "JulPhilhealth1",
+          "kind": "FieldObject",
+          "left": "9720",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#JulPhilhealth}"
+        },
+        {
+          "name": "AugPhilhealth1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#AugPhilhealth}"
+        },
+        {
+          "name": "SepPhilhealth1",
+          "kind": "FieldObject",
+          "left": "11640",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SepPhilhealth}"
+        },
+        {
+          "name": "OctPhillhealth1",
+          "kind": "FieldObject",
+          "left": "12600",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#OctPhillhealth}"
+        },
+        {
+          "name": "NovPhilhealth1",
+          "kind": "FieldObject",
+          "left": "13560",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#NovPhilhealth}"
+        },
+        {
+          "name": "DecPhilhealth1",
+          "kind": "FieldObject",
+          "left": "14520",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#DecPhilhealth}"
+        },
+        {
+          "name": "SubPhilhealth1",
+          "kind": "FieldObject",
+          "left": "15480",
+          "top": "0",
+          "width": "1560",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubPhilhealth}"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "495",
+      "objects": [
+        {
+          "name": "TotalPhilhealth1",
+          "kind": "FieldObject",
+          "left": "15480",
+          "top": "120",
+          "width": "1560",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#TotalPhilhealth}"
+        }
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "390",
+      "objects": [
+        {
+          "name": "PageNofM1",
+          "kind": "FieldObject",
+          "left": "15120",
+          "top": "120",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PageNofM"
+        }
+      ]
+    }
+  ]
+}

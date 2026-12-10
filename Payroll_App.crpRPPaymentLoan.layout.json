@@ -1,0 +1,244 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPPaymentLoan.rpt",
+  "tables": [
+    {
+      "name": "RPPayment",
+      "location": "RPPayment"
+    }
+  ],
+  "formulas": [
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1470",
+      "objects": [
+        {
+          "name": "Text1",
+          "kind": "FieldHeadingObject",
+          "left": "960",
+          "top": "1080",
+          "width": "1320",
+          "height": "228",
+          "text": "DATE"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "6720",
+          "top": "1080",
+          "width": "1440",
+          "height": "228",
+          "text": "SSS LOAN"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "8280",
+          "top": "1080",
+          "width": "2640",
+          "height": "228",
+          "text": "SSS LOAN PAYMENT"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1320",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "120",
+          "width": "880",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "360",
+          "width": "905",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtTitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "LOAN & PAYMENT REPORT"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "600",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "3960",
+          "top": "1080",
+          "width": "2640",
+          "height": "228",
+          "text": "PAGIBIG LOAN PAYMENT"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "2400",
+          "top": "1080",
+          "width": "1440",
+          "height": "228",
+          "text": "PAGIBIG LOAN"
+        }
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "236",
+      "objects": [
+        {
+          "name": "date1",
+          "kind": "FieldObject",
+          "left": "960",
+          "top": "0",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.date}"
+        },
+        {
+          "name": "pagibigloan1",
+          "kind": "FieldObject",
+          "left": "2400",
+          "top": "0",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.pagibig_loan}"
+        },
+        {
+          "name": "sssloan1",
+          "kind": "FieldObject",
+          "left": "6720",
+          "top": "0",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.sss_loan}"
+        },
+        {
+          "name": "pagibigloanpayment1",
+          "kind": "FieldObject",
+          "left": "3960",
+          "top": "0",
+          "width": "2640",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.pagibig_loan_payment}"
+        },
+        {
+          "name": "sssloanpayment1",
+          "kind": "FieldObject",
+          "left": "8280",
+          "top": "0",
+          "width": "2640",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.sss_loan_payment}"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "600",
+      "objects": [
+        {
+          "name": "PagibigLoanPayment2",
+          "kind": "FieldObject",
+          "left": "3960",
+          "top": "120",
+          "width": "2640",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#PagibigLoanPayment}"
+        },
+        {
+          "name": "SSSLoanPayment2",
+          "kind": "FieldObject",
+          "left": "8280",
+          "top": "120",
+          "width": "2640",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SSSLoanPayment}"
+        },
+        {
+          "name": "PagibigLoan2",
+          "kind": "FieldObject",
+          "left": "2400",
+          "top": "120",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#PagibigLoan}"
+        },
+        {
+          "name": "SSSLoan2",
+          "kind": "FieldObject",
+          "left": "6720",
+          "top": "120",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SSSLoan}"
+        }
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

@@ -1,0 +1,870 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPPhilhealth.rpt",
+  "tables": [
+    {
+      "name": "RPPhilhealth",
+      "location": "RPPhilhealth"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "GrandTotal",
+      "text": "{#TotalES} + {#TotalPS}"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{RPPhilhealth.last_name}"
+    },
+    {
+      "conditionField": "{RPPhilhealth.first_name}"
+    },
+    {
+      "conditionField": "{RPPhilhealth.middle_name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "1320",
+      "objects": [
+        {
+          "name": "Text17",
+          "kind": "FieldHeadingObject",
+          "left": "1440",
+          "top": "0",
+          "width": "12240",
+          "height": "221",
+          "text": "PHILHEALTH EMPLOYER'S MONTHLY REMITTANCE REPORT"
+        },
+        {
+          "name": "Text18",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "600",
+          "width": "1680",
+          "height": "221",
+          "text": "PHILHEALTH NO"
+        },
+        {
+          "name": "Text19",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "960",
+          "width": "1680",
+          "height": "221",
+          "text": "EMPLOYER TIN"
+        },
+        {
+          "name": "Text20",
+          "kind": "FieldHeadingObject",
+          "left": "4080",
+          "top": "600",
+          "width": "1920",
+          "height": "221",
+          "text": "EMPLOYER NAME"
+        },
+        {
+          "name": "Text21",
+          "kind": "FieldHeadingObject",
+          "left": "4080",
+          "top": "960",
+          "width": "2160",
+          "height": "221",
+          "text": "EMPLOYER ADDRESS"
+        },
+        {
+          "name": "Text22",
+          "kind": "FieldHeadingObject",
+          "left": "1920",
+          "top": "600",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text23",
+          "kind": "FieldHeadingObject",
+          "left": "1920",
+          "top": "960",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "txtPhilhealthNo",
+          "kind": "FieldHeadingObject",
+          "left": "2040",
+          "top": "600",
+          "width": "1920",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtTIN",
+          "kind": "FieldHeadingObject",
+          "left": "2040",
+          "top": "960",
+          "width": "1920",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "FieldHeadingObject",
+          "left": "6480",
+          "top": "600",
+          "width": "5520",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtBusinessAddress",
+          "kind": "FieldHeadingObject",
+          "left": "6480",
+          "top": "960",
+          "width": "5520",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "Text28",
+          "kind": "FieldHeadingObject",
+          "left": "6360",
+          "top": "600",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text29",
+          "kind": "FieldHeadingObject",
+          "left": "6360",
+          "top": "960",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text30",
+          "kind": "FieldHeadingObject",
+          "left": "12240",
+          "top": "240",
+          "width": "2760",
+          "height": "221",
+          "text": "APPLICABLE PERIOD"
+        },
+        {
+          "name": "txtApplicablePeriod",
+          "kind": "FieldHeadingObject",
+          "left": "12240",
+          "top": "600",
+          "width": "2760",
+          "height": "600",
+          "text": "xxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "Box1",
+          "kind": "BoxObject",
+          "left": "120",
+          "top": "560",
+          "width": "11970",
+          "height": "670",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "480",
+      "objects": [
+        {
+          "name": "Text6",
+          "kind": "FieldHeadingObject",
+          "left": "480",
+          "top": "200",
+          "width": "1600",
+          "height": "221",
+          "text": "SURNAME"
+        },
+        {
+          "name": "Text7",
+          "kind": "FieldHeadingObject",
+          "left": "2160",
+          "top": "200",
+          "width": "1600",
+          "height": "221",
+          "text": "GIVEN NAME"
+        },
+        {
+          "name": "Text8",
+          "kind": "FieldHeadingObject",
+          "left": "3840",
+          "top": "200",
+          "width": "1600",
+          "height": "221",
+          "text": "MIDDLE NAME"
+        },
+        {
+          "name": "Text9",
+          "kind": "FieldHeadingObject",
+          "left": "7440",
+          "top": "200",
+          "width": "1400",
+          "height": "221",
+          "text": "BRACKET (MSB)"
+        },
+        {
+          "name": "Text10",
+          "kind": "FieldHeadingObject",
+          "left": "5520",
+          "top": "200",
+          "width": "1800",
+          "height": "221",
+          "text": "PHILHEALTH NO."
+        },
+        {
+          "name": "Text11",
+          "kind": "FieldHeadingObject",
+          "left": "9000",
+          "top": "200",
+          "width": "1200",
+          "height": "221",
+          "text": "SALARY"
+        },
+        {
+          "name": "Text12",
+          "kind": "FieldHeadingObject",
+          "left": "10320",
+          "top": "200",
+          "width": "1080",
+          "height": "221",
+          "text": "PS"
+        },
+        {
+          "name": "Text13",
+          "kind": "FieldHeadingObject",
+          "left": "11400",
+          "top": "200",
+          "width": "1200",
+          "height": "221",
+          "text": "ES"
+        },
+        {
+          "name": "Text14",
+          "kind": "FieldHeadingObject",
+          "left": "12600",
+          "top": "200",
+          "width": "840",
+          "height": "221",
+          "text": "STATUS"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "480",
+          "width": "15050",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text1",
+          "kind": "FieldHeadingObject",
+          "left": "13440",
+          "top": "200",
+          "width": "1600",
+          "height": "221",
+          "text": "DATE EFFECTIVITY"
+        },
+        {
+          "name": "Text2",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "200",
+          "width": "400",
+          "height": "221",
+          "text": "NO."
+        },
+        {
+          "name": "Line2",
+          "kind": "LineObject",
+          "left": "2115",
+          "top": "120",
+          "width": "0",
+          "height": "1840",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "3780",
+          "top": "120",
+          "width": "0",
+          "height": "1840",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line4",
+          "kind": "LineObject",
+          "left": "5520",
+          "top": "120",
+          "width": "0",
+          "height": "1840",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "7320",
+          "top": "120",
+          "width": "0",
+          "height": "1840",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line6",
+          "kind": "LineObject",
+          "left": "8880",
+          "top": "120",
+          "width": "0",
+          "height": "1840",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line7",
+          "kind": "LineObject",
+          "left": "10320",
+          "top": "120",
+          "width": "0",
+          "height": "1840",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line21",
+          "kind": "LineObject",
+          "left": "11400",
+          "top": "120",
+          "width": "0",
+          "height": "1840",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line22",
+          "kind": "LineObject",
+          "left": "12600",
+          "top": "120",
+          "width": "0",
+          "height": "1840",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line24",
+          "kind": "LineObject",
+          "left": "13440",
+          "top": "120",
+          "width": "0",
+          "height": "1840",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line25",
+          "kind": "LineObject",
+          "left": "15050",
+          "top": "120",
+          "width": "0",
+          "height": "1840",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line26",
+          "kind": "LineObject",
+          "left": "400",
+          "top": "120",
+          "width": "0",
+          "height": "1840",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line27",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "120",
+          "width": "15050",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line31",
+          "kind": "LineObject",
+          "left": "1",
+          "top": "120",
+          "width": "0",
+          "height": "1840",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection3",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "280",
+      "objects": [
+        {
+          "name": "lastname1",
+          "kind": "FieldObject",
+          "left": "480",
+          "top": "40",
+          "width": "1600",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPhilhealth.last_name}"
+        },
+        {
+          "name": "firstname1",
+          "kind": "FieldObject",
+          "left": "2160",
+          "top": "40",
+          "width": "1600",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPhilhealth.first_name}"
+        },
+        {
+          "name": "middlename1",
+          "kind": "FieldObject",
+          "left": "3840",
+          "top": "40",
+          "width": "1600",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPhilhealth.middle_name}"
+        },
+        {
+          "name": "bracket1",
+          "kind": "FieldObject",
+          "left": "7440",
+          "top": "40",
+          "width": "1400",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPhilhealth.bracket}"
+        },
+        {
+          "name": "philhealthno1",
+          "kind": "FieldObject",
+          "left": "5520",
+          "top": "40",
+          "width": "1800",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPhilhealth.philhealth_no}"
+        },
+        {
+          "name": "salary1",
+          "kind": "FieldObject",
+          "left": "9000",
+          "top": "40",
+          "width": "1200",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPhilhealth.salary}"
+        },
+        {
+          "name": "ps1",
+          "kind": "FieldObject",
+          "left": "10320",
+          "top": "40",
+          "width": "1000",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPhilhealth.ps}"
+        },
+        {
+          "name": "es1",
+          "kind": "FieldObject",
+          "left": "11520",
+          "top": "40",
+          "width": "1000",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPhilhealth.es}"
+        },
+        {
+          "name": "status1",
+          "kind": "FieldObject",
+          "left": "12600",
+          "top": "40",
+          "width": "840",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPhilhealth.status}"
+        },
+        {
+          "name": "RecordNumber1",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "40",
+          "width": "400",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "RecordNumber"
+        },
+        {
+          "name": "dateeffectivity1",
+          "kind": "FieldObject",
+          "left": "13440",
+          "top": "40",
+          "width": "1590",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPhilhealth.date_effectivity}"
+        },
+        {
+          "name": "Line28",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "280",
+          "width": "15050",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection3",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "980",
+      "objects": [
+        {
+          "name": "TotalPS1",
+          "kind": "FieldObject",
+          "left": "10360",
+          "top": "240",
+          "width": "1000",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#TotalPS}"
+        },
+        {
+          "name": "TotalES1",
+          "kind": "FieldObject",
+          "left": "11520",
+          "top": "240",
+          "width": "1000",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#TotalES}"
+        },
+        {
+          "name": "GrandTotal1",
+          "kind": "FieldObject",
+          "left": "10320",
+          "top": "600",
+          "width": "2200",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@GrandTotal}"
+        },
+        {
+          "name": "lblApplicablePeriod",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "120",
+          "width": "1319",
+          "height": "360",
+          "text": "APPLICABLE \nPERIOD"
+        },
+        {
+          "name": "Text33",
+          "kind": "FieldHeadingObject",
+          "left": "1320",
+          "top": "120",
+          "width": "1320",
+          "height": "360",
+          "text": "REMITTED\nAMOUNT"
+        },
+        {
+          "name": "Text34",
+          "kind": "FieldHeadingObject",
+          "left": "2640",
+          "top": "120",
+          "width": "1680",
+          "height": "360",
+          "text": "ACKNOWLEDGEMENT\nRECEIPT NO"
+        },
+        {
+          "name": "Text35",
+          "kind": "FieldHeadingObject",
+          "left": "4320",
+          "top": "120",
+          "width": "1080",
+          "height": "360",
+          "text": "TRANSACTION DATE"
+        },
+        {
+          "name": "Text36",
+          "kind": "FieldHeadingObject",
+          "left": "5400",
+          "top": "120",
+          "width": "1920",
+          "height": "360",
+          "text": "NO. OF EMPLOYEE"
+        },
+        {
+          "name": "txtPaymentApplicablePeriod",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "600",
+          "width": "1319",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtRemittedAmount",
+          "kind": "FieldHeadingObject",
+          "left": "1320",
+          "top": "600",
+          "width": "1200",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtAcknowledgementReceiptNo",
+          "kind": "FieldHeadingObject",
+          "left": "2640",
+          "top": "600",
+          "width": "1680",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtTransactionDate",
+          "kind": "FieldHeadingObject",
+          "left": "4320",
+          "top": "600",
+          "width": "1080",
+          "height": "221",
+          "text": "xxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "RecordNumber2",
+          "kind": "FieldObject",
+          "left": "5400",
+          "top": "600",
+          "width": "1920",
+          "height": "185",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "RecordNumber"
+        },
+        {
+          "name": "Line8",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "840",
+          "width": "15050",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line9",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "120",
+          "width": "15050",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line10",
+          "kind": "LineObject",
+          "left": "7320",
+          "top": "120",
+          "width": "0",
+          "height": "720",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line11",
+          "kind": "LineObject",
+          "left": "5400",
+          "top": "120",
+          "width": "0",
+          "height": "720",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line12",
+          "kind": "LineObject",
+          "left": "4320",
+          "top": "120",
+          "width": "0",
+          "height": "720",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line13",
+          "kind": "LineObject",
+          "left": "2640",
+          "top": "120",
+          "width": "0",
+          "height": "720",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line14",
+          "kind": "LineObject",
+          "left": "1320",
+          "top": "120",
+          "width": "0",
+          "height": "720",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line15",
+          "kind": "LineObject",
+          "left": "1",
+          "top": "120",
+          "width": "0",
+          "height": "720",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line16",
+          "kind": "LineObject",
+          "left": "12600",
+          "top": "120",
+          "width": "0",
+          "height": "720",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line17",
+          "kind": "LineObject",
+          "left": "10320",
+          "top": "120",
+          "width": "0",
+          "height": "720",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line18",
+          "kind": "LineObject",
+          "left": "11400",
+          "top": "120",
+          "width": "0",
+          "height": "360",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line20",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "480",
+          "width": "7320",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line23",
+          "kind": "LineObject",
+          "left": "10320",
+          "top": "480",
+          "width": "2280",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line19",
+          "kind": "LineObject",
+          "left": "15050",
+          "top": "120",
+          "width": "0",
+          "height": "720",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text3",
+          "kind": "FieldHeadingObject",
+          "left": "12720",
+          "top": "600",
+          "width": "2280",
+          "height": "120",
+          "text": "SIGNATURE OVER PRINTED NAME"
+        },
+        {
+          "name": "txtAdminName",
+          "kind": "FieldHeadingObject",
+          "left": "12720",
+          "top": "240",
+          "width": "2280",
+          "height": "270",
+          "text": ""
+        },
+        {
+          "name": "txtAdminTitle",
+          "kind": "FieldHeadingObject",
+          "left": "12720",
+          "top": "720",
+          "width": "2280",
+          "height": "120",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

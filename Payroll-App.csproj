@@ -1,0 +1,1895 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{F951136D-D1A1-4457-9131-75E3A117C9CC}</ProjectGuid>
+    <ProjectTypeGuids>{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>WinExe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <AssemblyName>Payroll App</AssemblyName>
+    <TargetFrameworkIdentifier>.NETFramework</TargetFrameworkIdentifier>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Platform)' == 'AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="CrystalDecisions.CrystalReports.Engine" />
+    <Reference Include="CrystalDecisions.Shared" />
+    <Reference Include="CrystalDecisions.ReportSource" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="CrystalDecisions.Windows.Forms" />
+    <Reference Include="Microsoft.Office.Interop.Excel" />
+    <Reference Include="Microsoft.Office.Interop.Word" />
+    <Reference Include="Office" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationConfig Include="Payroll App.exe.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Payroll_App.My.Resources\Resources.cs" />
+    <Compile Include="Payroll_App.My\MyApplication.cs" />
+    <Compile Include="Payroll_App.My\MyComputer.cs" />
+    <Compile Include="Payroll_App.My\MyProject.cs" />
+    <Compile Include="Payroll_App.My\MySettings.cs" />
+    <Compile Include="Payroll_App.My\MySettingsProperty.cs" />
+    <Compile Include="Payroll_App\CachedcrpAdjustmentDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpAdjustmentSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpAnnexF.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpAnnexFNoLimit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpFormIssueItem.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpIncomeTaxAnnual1Left.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpIncomeTaxAnnual1Right.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpIncomeTaxAnnual2Left.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpIncomeTaxAnnual2Right.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpIncomeTaxAnnual71Short.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpIncomeTaxAnnual73Short.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpIncomeTaxAnnual74Left.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpIncomeTaxAnnual74Right.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpIncomeTaxAnnual75Left.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpIncomeTaxAnnual75Right.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpPD851.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPAdjustment.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPAttendanceAllSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPAttendanceDateSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPAttendanceIndividualDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPBasicSalarySortDepartment.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPBasicSalarySortEmployee.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPBenefit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPBenefitCompensation.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPBIR1601C.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPBIR1601CSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPBIR1601CSummaryFlip.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPBirthdate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPCurrent.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPCurrentDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPEmployeeDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPEmployeeEmploymentHistoryList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPEmployeeOutstandingLoanSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPEmployeeReference.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPEmployeeSalaryRateList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPEmployeeSummaryStyle1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPEmployeeSummaryStyle2.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPEmployeeSummaryStyleExcel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPExpenses.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIncompleteAttendanceAbsence.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIncompleteAttendanceAllTypeIndividualDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIncompleteAttendanceAllTypeIndividualSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIncompleteAttendanceAllTypeSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIncompleteAttendanceDateSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIncompleteAttendanceTardiness.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIncompleteAttendanceUndertime.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIndividualLoanDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIndividualOutstandingLoanDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIndividualOutstandingLoanSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIssuedItemByDate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIssuedItemByEmployee.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPIssuedItemByItem.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPItem.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPLeaveAnnualLeaveYTDAll.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPLeaveAnnualYTDIndividual.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPLeaveIndividualDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPLeaveSummaryByDate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPLeaveSummaryByEmployee.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPManagementIncentive.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPManagementIncentiveHorizontal.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPManagementIncentiveVertical.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPManagementIncentiveYear.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPManagementSortDepartment.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPOffPayrollHorizontalBasic.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPOffPayrollHorizontalBasicPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPOffPayrollPayslipHalf.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPOffPayrollPayslipHalfPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPOffPayrollPayslipVertical2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPOffPayrollPayslipVerticalPerDay2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPOffPayslipHalf.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPOffPayslipHalfPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPOffPayslipVertical.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPOffPayslipVertical2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPOffPayslipVerticalPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPOffPayslipVerticalPerDay2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPagibig.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPagibigLoan.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymenContributionList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentContribution.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentContributionIndividualDate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentContributionIndividualEmployee.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentContributionIndividualEmployeeEEER.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentContributionIndividualEmployeeStyle2.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentContributionPagibig.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentContributionPagibigLoan.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentContributionPhilhealth.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentContributionSSS.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentContributionSSSLoan.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentContributionWithheldTax.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentLoan.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPaymentWithholdingTax.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollHorizontal13th.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollHorizontalBasic.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollHorizontalBasicPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollHorizontalBasicPerDayNoSignature.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollHorizontalOtherBenefit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollHorizontalOtherBenefitPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollHorizontalSeparation.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollHorizontalSIL.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollPayslipHalf.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollPayslipHalfPPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollPayslipVertical2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollPayslipVerticalPerDay2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollVertical.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayrollVerticalPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayslipHalf.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayslipHalfPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayslipHalfPPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayslipVertical.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayslipVertical2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayslipVerticalPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPayslipVerticalPerDay2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPhilhealth.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPrevious.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPPreviousDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPSSS.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPSSSCertificate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPSSSContributionSalary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPSSSLoan.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPSSSLoanML1All.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPSSSLoanML1Individual.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpRPWithholdingTaxMonthly.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpSummary2316.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\CachedcrpTripSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\ccArrowDoubleDownButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\ccArrowDownButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\ccArrowGreenDarkButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\ccArrowGreenLightButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\ccArrowInsertButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\ccArrowUpButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\ccCombo.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\ccDocumentButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\ccNumericUpDown.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\ccPreviewPayslipButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\ccSearchButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\ccTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpAdjustmentDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpAdjustmentSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpAnnexF.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpAnnexFNoLimit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpFormIssueItem.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpIncomeTaxAnnual1Left.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpIncomeTaxAnnual1Right.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpIncomeTaxAnnual2Left.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpIncomeTaxAnnual2Right.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpIncomeTaxAnnual71Short.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpIncomeTaxAnnual73Short.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpIncomeTaxAnnual74Left.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpIncomeTaxAnnual74Right.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpIncomeTaxAnnual75Left.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpIncomeTaxAnnual75Right.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpPD851.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPAdjustment.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPAttendanceAllSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPAttendanceDateSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPAttendanceIndividualDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPBasicSalarySortDepartment.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPBasicSalarySortEmployee.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPBenefit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPBenefitCompensation.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPBIR1601C.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPBIR1601CSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPBIR1601CSummaryFlip.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPBirthdate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPCurrent.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPCurrentDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPEmployeeDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPEmployeeEmploymentHistoryList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPEmployeeOutstandingLoanSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPEmployeeReference.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPEmployeeSalaryRateList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPEmployeeSummaryStyle1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPEmployeeSummaryStyle2.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPEmployeeSummaryStyleExcel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPExpenses.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIncompleteAttendanceAbsence.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIncompleteAttendanceAllTypeIndividualDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIncompleteAttendanceAllTypeIndividualSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIncompleteAttendanceAllTypeSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIncompleteAttendanceDateSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIncompleteAttendanceTardiness.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIncompleteAttendanceUndertime.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIndividualLoanDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIndividualOutstandingLoanDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIndividualOutstandingLoanSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIssuedItemByDate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIssuedItemByEmployee.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPIssuedItemByItem.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPItem.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPLeaveAnnualLeaveYTDAll.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPLeaveAnnualYTDIndividual.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPLeaveIndividualDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPLeaveSummaryByDate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPLeaveSummaryByEmployee.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPManagementIncentive.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPManagementIncentiveHorizontal.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPManagementIncentiveVertical.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPManagementIncentiveYear.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPManagementSortDepartment.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPOffPayrollHorizontalBasic.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPOffPayrollHorizontalBasicPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPOffPayrollPayslipHalf.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPOffPayrollPayslipHalfPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPOffPayrollPayslipVertical2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPOffPayrollPayslipVerticalPerDay2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPOffPayslipHalf.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPOffPayslipHalfPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPOffPayslipVertical.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPOffPayslipVertical2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPOffPayslipVerticalPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPOffPayslipVerticalPerDay2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPagibig.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPagibigLoan.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymenContributionList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentContribution.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentContributionIndividualDate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentContributionIndividualEmployee.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentContributionIndividualEmployeeEEER.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentContributionIndividualEmployeeStyle2.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentContributionPagibig.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentContributionPagibigLoan.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentContributionPhilhealth.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentContributionSSS.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentContributionSSSLoan.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentContributionWithheldTax.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentLoan.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPaymentWithholdingTax.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollHorizontal13th.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollHorizontalBasic.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollHorizontalBasicPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollHorizontalBasicPerDayNoSignature.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollHorizontalOtherBenefit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollHorizontalOtherBenefitPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollHorizontalSeparation.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollHorizontalSIL.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollPayslipHalf.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollPayslipHalfPPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollPayslipVertical2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollPayslipVerticalPerDay2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollVertical.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayrollVerticalPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayslipHalf.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayslipHalfPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayslipHalfPPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayslipVertical.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayslipVertical2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayslipVerticalPerDay.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPayslipVerticalPerDay2Column.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPhilhealth.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPrevious.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPPreviousDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPSSS.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPSSSCertificate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPSSSContributionSalary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPSSSLoan.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPSSSLoanML1All.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPSSSLoanML1Individual.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpRPWithholdingTaxMonthly.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpSummary2316.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\crpTripSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\DSAttendance.cs" />
+    <Compile Include="Payroll_App\DSBIR1601C.cs" />
+    <Compile Include="Payroll_App\DSCurrentPreviousEmployment.cs" />
+    <Compile Include="Payroll_App\DSExpenses.cs" />
+    <Compile Include="Payroll_App\DSPayrollPayslip.cs" />
+    <Compile Include="Payroll_App\DSReportAbsenceTardiness.cs" />
+    <Compile Include="Payroll_App\DSReportAdjustment.cs" />
+    <Compile Include="Payroll_App\DSReportAlphalist.cs" />
+    <Compile Include="Payroll_App\DSReportBasicSalary.cs" />
+    <Compile Include="Payroll_App\DSReportEmployeeLoan.cs" />
+    <Compile Include="Payroll_App\DSReportIssuedItem.cs" />
+    <Compile Include="Payroll_App\DSReportLeave.cs" />
+    <Compile Include="Payroll_App\DSReportListing.cs" />
+    <Compile Include="Payroll_App\DSReportManagementIncentive.cs" />
+    <Compile Include="Payroll_App\DSReportOtherBenefit.cs" />
+    <Compile Include="Payroll_App\DSReportPagibig.cs" />
+    <Compile Include="Payroll_App\DSReportPayment.cs" />
+    <Compile Include="Payroll_App\DSReportPayroll.cs" />
+    <Compile Include="Payroll_App\DSReportPayslip.cs" />
+    <Compile Include="Payroll_App\DSReportPhilhealth.cs" />
+    <Compile Include="Payroll_App\DSReportSSS.cs" />
+    <Compile Include="Payroll_App\DSTrip.cs" />
+    <Compile Include="Payroll_App\frmAUD.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmAUV.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmDetail.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmDialogOK.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmMessageLongOK.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmMessageOK.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmMessageYesNo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmOK.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmOK.Designer.cs">
+      <DependentUpon>frmOK.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll_App\frmPassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmPasswordAccess.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmPasswordAUD.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFAdjustment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFBenefit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFBenefitUO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFDayTypeRate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFDayTypeRateUO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFDefaultAttendance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFDepartment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFDestination.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeAdjustment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeBenefit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeBenefitUO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeChildren.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeDeMinimisBenefit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeDocuments.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeEmployment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeFile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeFileInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeInsurance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeIssuedItemInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeLeave.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeLoanInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeManualBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeOther.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeReference.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeSalaryRate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeSalaryRateEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFEmployeeTaxStatus.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFGrouping.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFOtherCompany.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFOtherFormCompensation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFServiceIncentiveLeave.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFTableAnnualIncomeTax.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFTableBenefit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFTablePagibig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFTablePagibig2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFTablePhilhealth.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFTableSSS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFTableWithholdingTax.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFTableWithholdingTaxType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFTaxStatus.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRFTripRate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPAdjustment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPAttendance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPBasicSalary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPBenefitOFC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPBIR1601C.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPBIRAlphalist1604CF.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPCurrentPreviousEmployment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPEmployeeLoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPEmployeeMissing.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPExpenses.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPIncompleteAttendance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPIssuedItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPLeave.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPListing.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPManagementIncentive.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPOffPayroll.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPOffPayrollIndividual.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPPagibig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPPagibigLoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPPayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPPayroll.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPPayrollIndividual.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPPhilhealth.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPSSS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPSSSLoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPTrip.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPViewerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmRPViewerReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmSearch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmSearchEmployee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmSearchEmployeePeriod.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmSearchOffEmployeePeriod.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmSearchReference.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmSearchTransaction.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSBatchAdjustment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSBatchAdjustmentDate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSBatchAdjustmentSalaryRate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSBatchAdjustmentSalaryRateDate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSCompanyLoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSCurrentEmployment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSCurrentEmploymentYear.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSDate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSDayRecordInsertBenefit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSDTRDownload.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSEmployee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSEmployeeExplanation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSEmployeeStatus.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSEmployeeStatusList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSFindMemo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSIssueItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSLoanApproval.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSMemo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSMemoWord.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSOffEmployee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSOffPayroll.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSOffPayrollDate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSOffPayrollPayslip.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSOffPayrollPost.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSOffPayslip.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSOffPayslip13thMonth.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSOffPayslip13thMonthDate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSOffPayslipDate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSOffPayslipSIL.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSOffPayslipSILMonthDate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPagibigLoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPagibigPayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPaymentInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayroll.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayrollDate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayrollIssuedPayslipInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayrollPayslip.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayrollPost.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayrollPostCalendarPeriod.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayrollPostEmployee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayslip.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayslip13thMonth.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayslip13thMonthDate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayslipDate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayslipExcelConsolidation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayslipSIL.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayslipSILMonthDate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPayslipTransactionEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPhilhealthPayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPreviousEmployment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSPreviousEmploymentYear.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSSSSLoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSSSSPayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmTSWithholdingTaxPayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTChangePassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTCity.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTCompanyProfile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTDatabaseBackUp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTDatabaseRestore.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTDayType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTMemoWriter.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTModule.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTMonitor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTPosition.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTProvince.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTTransactionPost.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTTransactionUnpost.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\frmUTUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll_App\modCipher.cs" />
+    <Compile Include="Payroll_App\modCode.cs" />
+    <Compile Include="Payroll_App\modFileProperty.cs" />
+    <Compile Include="Payroll_App\modFunctions.cs" />
+    <Compile Include="Payroll_App\modMessages.cs" />
+    <Compile Include="Payroll_App\modMessagesReturn.cs" />
+    <Compile Include="Payroll_App\modValidation.cs" />
+    <Compile Include="Payroll_App\modVariable.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Payroll_App.crpAdjustmentDetail.rpt">
+      <LogicalName>Payroll_App.crpAdjustmentDetail.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpAdjustmentSummary.rpt">
+      <LogicalName>Payroll_App.crpAdjustmentSummary.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpAnnexF.rpt">
+      <LogicalName>Payroll_App.crpAnnexF.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpAnnexFNoLimit.rpt">
+      <LogicalName>Payroll_App.crpAnnexFNoLimit.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpFormIssueItem.rpt">
+      <LogicalName>Payroll_App.crpFormIssueItem.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpIncomeTaxAnnual1Left.rpt">
+      <LogicalName>Payroll_App.crpIncomeTaxAnnual1Left.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpIncomeTaxAnnual1Right.rpt">
+      <LogicalName>Payroll_App.crpIncomeTaxAnnual1Right.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpIncomeTaxAnnual2Left.rpt">
+      <LogicalName>Payroll_App.crpIncomeTaxAnnual2Left.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpIncomeTaxAnnual2Right.rpt">
+      <LogicalName>Payroll_App.crpIncomeTaxAnnual2Right.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpIncomeTaxAnnual71Short.rpt">
+      <LogicalName>Payroll_App.crpIncomeTaxAnnual71Short.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpIncomeTaxAnnual73Short.rpt">
+      <LogicalName>Payroll_App.crpIncomeTaxAnnual73Short.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpIncomeTaxAnnual74Left.rpt">
+      <LogicalName>Payroll_App.crpIncomeTaxAnnual74Left.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpIncomeTaxAnnual74Right.rpt">
+      <LogicalName>Payroll_App.crpIncomeTaxAnnual74Right.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpIncomeTaxAnnual75Left.rpt">
+      <LogicalName>Payroll_App.crpIncomeTaxAnnual75Left.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpIncomeTaxAnnual75Right.rpt">
+      <LogicalName>Payroll_App.crpIncomeTaxAnnual75Right.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpPD851.rpt">
+      <LogicalName>Payroll_App.crpPD851.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPAdjustment.rpt">
+      <LogicalName>Payroll_App.crpRPAdjustment.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPAttendanceAllSummary.rpt">
+      <LogicalName>Payroll_App.crpRPAttendanceAllSummary.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPAttendanceDateSummary.rpt">
+      <LogicalName>Payroll_App.crpRPAttendanceDateSummary.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPAttendanceIndividualDetail.rpt">
+      <LogicalName>Payroll_App.crpRPAttendanceIndividualDetail.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPBasicSalarySortDepartment.rpt">
+      <LogicalName>Payroll_App.crpRPBasicSalarySortDepartment.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPBasicSalarySortEmployee.rpt">
+      <LogicalName>Payroll_App.crpRPBasicSalarySortEmployee.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPBenefit.rpt">
+      <LogicalName>Payroll_App.crpRPBenefit.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPBenefitCompensation.rpt">
+      <LogicalName>Payroll_App.crpRPBenefitCompensation.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPBIR1601C.rpt">
+      <LogicalName>Payroll_App.crpRPBIR1601C.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPBIR1601CSummary.rpt">
+      <LogicalName>Payroll_App.crpRPBIR1601CSummary.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPBIR1601CSummaryFlip.rpt">
+      <LogicalName>Payroll_App.crpRPBIR1601CSummaryFlip.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPBirthdate.rpt">
+      <LogicalName>Payroll_App.crpRPBirthdate.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPCurrent.rpt">
+      <LogicalName>Payroll_App.crpRPCurrent.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPCurrentDetail.rpt">
+      <LogicalName>Payroll_App.crpRPCurrentDetail.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPEmployeeDetail.rpt">
+      <LogicalName>Payroll_App.crpRPEmployeeDetail.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPEmployeeEmploymentHistoryList.rpt">
+      <LogicalName>Payroll_App.crpRPEmployeeEmploymentHistoryList.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPEmployeeOutstandingLoanSummary.rpt">
+      <LogicalName>Payroll_App.crpRPEmployeeOutstandingLoanSummary.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPEmployeeReference.rpt">
+      <LogicalName>Payroll_App.crpRPEmployeeReference.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPEmployeeSalaryRateList.rpt">
+      <LogicalName>Payroll_App.crpRPEmployeeSalaryRateList.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPEmployeeSummaryStyle1.rpt">
+      <LogicalName>Payroll_App.crpRPEmployeeSummaryStyle1.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPEmployeeSummaryStyle2.rpt">
+      <LogicalName>Payroll_App.crpRPEmployeeSummaryStyle2.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPEmployeeSummaryStyleExcel.rpt">
+      <LogicalName>Payroll_App.crpRPEmployeeSummaryStyleExcel.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPExpenses.rpt">
+      <LogicalName>Payroll_App.crpRPExpenses.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIncompleteAttendanceAbsence.rpt">
+      <LogicalName>Payroll_App.crpRPIncompleteAttendanceAbsence.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIncompleteAttendanceAllTypeIndividualDetail.rpt">
+      <LogicalName>Payroll_App.crpRPIncompleteAttendanceAllTypeIndividualDetail.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIncompleteAttendanceAllTypeIndividualSummary.rpt">
+      <LogicalName>Payroll_App.crpRPIncompleteAttendanceAllTypeIndividualSummary.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIncompleteAttendanceAllTypeSummary.rpt">
+      <LogicalName>Payroll_App.crpRPIncompleteAttendanceAllTypeSummary.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIncompleteAttendanceDateSummary.rpt">
+      <LogicalName>Payroll_App.crpRPIncompleteAttendanceDateSummary.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIncompleteAttendanceTardiness.rpt">
+      <LogicalName>Payroll_App.crpRPIncompleteAttendanceTardiness.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIncompleteAttendanceUndertime.rpt">
+      <LogicalName>Payroll_App.crpRPIncompleteAttendanceUndertime.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIndividualLoanDetail.rpt">
+      <LogicalName>Payroll_App.crpRPIndividualLoanDetail.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIndividualOutstandingLoanDetail.rpt">
+      <LogicalName>Payroll_App.crpRPIndividualOutstandingLoanDetail.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIndividualOutstandingLoanSummary.rpt">
+      <LogicalName>Payroll_App.crpRPIndividualOutstandingLoanSummary.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIssuedItemByDate.rpt">
+      <LogicalName>Payroll_App.crpRPIssuedItemByDate.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIssuedItemByEmployee.rpt">
+      <LogicalName>Payroll_App.crpRPIssuedItemByEmployee.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPIssuedItemByItem.rpt">
+      <LogicalName>Payroll_App.crpRPIssuedItemByItem.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPItem.rpt">
+      <LogicalName>Payroll_App.crpRPItem.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPLeaveAnnualLeaveYTDAll.rpt">
+      <LogicalName>Payroll_App.crpRPLeaveAnnualLeaveYTDAll.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPLeaveAnnualYTDIndividual.rpt">
+      <LogicalName>Payroll_App.crpRPLeaveAnnualYTDIndividual.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPLeaveIndividualDetail.rpt">
+      <LogicalName>Payroll_App.crpRPLeaveIndividualDetail.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPLeaveSummaryByDate.rpt">
+      <LogicalName>Payroll_App.crpRPLeaveSummaryByDate.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPLeaveSummaryByEmployee.rpt">
+      <LogicalName>Payroll_App.crpRPLeaveSummaryByEmployee.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPManagementIncentive.rpt">
+      <LogicalName>Payroll_App.crpRPManagementIncentive.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPManagementIncentiveHorizontal.rpt">
+      <LogicalName>Payroll_App.crpRPManagementIncentiveHorizontal.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPManagementIncentiveVertical.rpt">
+      <LogicalName>Payroll_App.crpRPManagementIncentiveVertical.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPManagementIncentiveYear.rpt">
+      <LogicalName>Payroll_App.crpRPManagementIncentiveYear.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPManagementSortDepartment.rpt">
+      <LogicalName>Payroll_App.crpRPManagementSortDepartment.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPOffPayrollHorizontalBasic.rpt">
+      <LogicalName>Payroll_App.crpRPOffPayrollHorizontalBasic.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPOffPayrollHorizontalBasicPerDay.rpt">
+      <LogicalName>Payroll_App.crpRPOffPayrollHorizontalBasicPerDay.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPOffPayrollPayslipHalf.rpt">
+      <LogicalName>Payroll_App.crpRPOffPayrollPayslipHalf.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPOffPayrollPayslipHalfPerDay.rpt">
+      <LogicalName>Payroll_App.crpRPOffPayrollPayslipHalfPerDay.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPOffPayrollPayslipVertical2Column.rpt">
+      <LogicalName>Payroll_App.crpRPOffPayrollPayslipVertical2Column.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPOffPayrollPayslipVerticalPerDay2Column.rpt">
+      <LogicalName>Payroll_App.crpRPOffPayrollPayslipVerticalPerDay2Column.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPOffPayslipHalf.rpt">
+      <LogicalName>Payroll_App.crpRPOffPayslipHalf.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPOffPayslipHalfPerDay.rpt">
+      <LogicalName>Payroll_App.crpRPOffPayslipHalfPerDay.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPOffPayslipVertical.rpt">
+      <LogicalName>Payroll_App.crpRPOffPayslipVertical.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPOffPayslipVertical2Column.rpt">
+      <LogicalName>Payroll_App.crpRPOffPayslipVertical2Column.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPOffPayslipVerticalPerDay.rpt">
+      <LogicalName>Payroll_App.crpRPOffPayslipVerticalPerDay.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPOffPayslipVerticalPerDay2Column.rpt">
+      <LogicalName>Payroll_App.crpRPOffPayslipVerticalPerDay2Column.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPagibig.rpt">
+      <LogicalName>Payroll_App.crpRPPagibig.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPagibigLoan.rpt">
+      <LogicalName>Payroll_App.crpRPPagibigLoan.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymenContributionList.rpt">
+      <LogicalName>Payroll_App.crpRPPaymenContributionList.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentContribution.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentContribution.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentContributionIndividualDate.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentContributionIndividualDate.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentContributionIndividualEmployee.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentContributionIndividualEmployee.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentContributionIndividualEmployeeEEER.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentContributionIndividualEmployeeEEER.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentContributionIndividualEmployeeStyle2.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentContributionIndividualEmployeeStyle2.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentContributionPagibig.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentContributionPagibig.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentContributionPagibigLoan.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentContributionPagibigLoan.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentContributionPhilhealth.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentContributionPhilhealth.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentContributionSSS.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentContributionSSS.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentContributionSSSLoan.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentContributionSSSLoan.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentContributionWithheldTax.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentContributionWithheldTax.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentLoan.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentLoan.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPaymentWithholdingTax.rpt">
+      <LogicalName>Payroll_App.crpRPPaymentWithholdingTax.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollHorizontal13th.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollHorizontal13th.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollHorizontalBasic.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollHorizontalBasic.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollHorizontalBasicPerDay.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollHorizontalBasicPerDay.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollHorizontalBasicPerDayNoSignature.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollHorizontalBasicPerDayNoSignature.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollHorizontalOtherBenefit.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollHorizontalOtherBenefit.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollHorizontalOtherBenefitPerDay.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollHorizontalOtherBenefitPerDay.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollHorizontalSeparation.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollHorizontalSeparation.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollHorizontalSIL.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollHorizontalSIL.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollPayslipHalf.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollPayslipHalf.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollPayslipHalfPPerDay.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollPayslipHalfPPerDay.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollPayslipVertical2Column.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollPayslipVertical2Column.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollPayslipVerticalPerDay2Column.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollPayslipVerticalPerDay2Column.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollVertical.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollVertical.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayrollVerticalPerDay.rpt">
+      <LogicalName>Payroll_App.crpRPPayrollVerticalPerDay.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayslipHalf.rpt">
+      <LogicalName>Payroll_App.crpRPPayslipHalf.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayslipHalfPerDay.rpt">
+      <LogicalName>Payroll_App.crpRPPayslipHalfPerDay.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayslipHalfPPerDay.rpt">
+      <LogicalName>Payroll_App.crpRPPayslipHalfPPerDay.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayslipVertical.rpt">
+      <LogicalName>Payroll_App.crpRPPayslipVertical.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayslipVertical2Column.rpt">
+      <LogicalName>Payroll_App.crpRPPayslipVertical2Column.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayslipVerticalPerDay.rpt">
+      <LogicalName>Payroll_App.crpRPPayslipVerticalPerDay.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPayslipVerticalPerDay2Column.rpt">
+      <LogicalName>Payroll_App.crpRPPayslipVerticalPerDay2Column.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPhilhealth.rpt">
+      <LogicalName>Payroll_App.crpRPPhilhealth.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPrevious.rpt">
+      <LogicalName>Payroll_App.crpRPPrevious.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPPreviousDetail.rpt">
+      <LogicalName>Payroll_App.crpRPPreviousDetail.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPSSS.rpt">
+      <LogicalName>Payroll_App.crpRPSSS.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPSSSCertificate.rpt">
+      <LogicalName>Payroll_App.crpRPSSSCertificate.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPSSSContributionSalary.rpt">
+      <LogicalName>Payroll_App.crpRPSSSContributionSalary.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPSSSLoan.rpt">
+      <LogicalName>Payroll_App.crpRPSSSLoan.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPSSSLoanML1All.rpt">
+      <LogicalName>Payroll_App.crpRPSSSLoanML1All.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPSSSLoanML1Individual.rpt">
+      <LogicalName>Payroll_App.crpRPSSSLoanML1Individual.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpRPWithholdingTaxMonthly.rpt">
+      <LogicalName>Payroll_App.crpRPWithholdingTaxMonthly.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpSummary2316.rpt">
+      <LogicalName>Payroll_App.crpSummary2316.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.crpTripSummary.rpt">
+      <LogicalName>Payroll_App.crpTripSummary.rpt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmAUD.resx">
+      <LogicalName>Payroll_App.frmAUD.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmAUV.resx">
+      <LogicalName>Payroll_App.frmAUV.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmDetail.resx">
+      <LogicalName>Payroll_App.frmDetail.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmDialog.resx">
+      <LogicalName>Payroll_App.frmDialog.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmDialogOK.resx">
+      <LogicalName>Payroll_App.frmDialogOK.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmMain.resx">
+      <LogicalName>Payroll_App.frmMain.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmMessageLongOK.resx">
+      <LogicalName>Payroll_App.frmMessageLongOK.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmMessageOK.resx">
+      <LogicalName>Payroll_App.frmMessageOK.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmMessageYesNo.resx">
+      <LogicalName>Payroll_App.frmMessageYesNo.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmOK.resx">
+      <LogicalName>Payroll_App.frmOK.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmPassword.resx">
+      <LogicalName>Payroll_App.frmPassword.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmPasswordAccess.resx">
+      <LogicalName>Payroll_App.frmPasswordAccess.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmPasswordAUD.resx">
+      <LogicalName>Payroll_App.frmPasswordAUD.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeAdjustment.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeAdjustment.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeBenefit.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeBenefit.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeBenefitUO.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeBenefitUO.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeChildren.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeChildren.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeDeMinimisBenefit.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeDeMinimisBenefit.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeDocuments.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeDocuments.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeEmployment.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeEmployment.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeFile.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeFile.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeInsurance.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeInsurance.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeLeave.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeLeave.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeManualBase.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeManualBase.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeReference.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeReference.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeSalaryRate.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeSalaryRate.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRFEmployeeTaxStatus.resx">
+      <LogicalName>Payroll_App.frmRFEmployeeTaxStatus.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRPEmployeeLoan.resx">
+      <LogicalName>Payroll_App.frmRPEmployeeLoan.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRPIssuedItem.resx">
+      <LogicalName>Payroll_App.frmRPIssuedItem.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmRPListing.resx">
+      <LogicalName>Payroll_App.frmRPListing.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmSearch.resx">
+      <LogicalName>Payroll_App.frmSearch.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSCompanyLoan.resx">
+      <LogicalName>Payroll_App.frmTSCompanyLoan.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSCurrentEmployment.resx">
+      <LogicalName>Payroll_App.frmTSCurrentEmployment.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSEmployee.resx">
+      <LogicalName>Payroll_App.frmTSEmployee.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSEmployeeStatus.resx">
+      <LogicalName>Payroll_App.frmTSEmployeeStatus.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSEmployeeStatusList.resx">
+      <LogicalName>Payroll_App.frmTSEmployeeStatusList.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSIssueItem.resx">
+      <LogicalName>Payroll_App.frmTSIssueItem.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSMemo.resx">
+      <LogicalName>Payroll_App.frmTSMemo.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSOffEmployee.resx">
+      <LogicalName>Payroll_App.frmTSOffEmployee.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSOffPayroll.resx">
+      <LogicalName>Payroll_App.frmTSOffPayroll.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSOffPayslip.resx">
+      <LogicalName>Payroll_App.frmTSOffPayslip.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSOffPayslip13thMonth.resx">
+      <LogicalName>Payroll_App.frmTSOffPayslip13thMonth.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSOffPayslipSIL.resx">
+      <LogicalName>Payroll_App.frmTSOffPayslipSIL.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSPagibigLoan.resx">
+      <LogicalName>Payroll_App.frmTSPagibigLoan.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSPagibigPayment.resx">
+      <LogicalName>Payroll_App.frmTSPagibigPayment.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSPayroll.resx">
+      <LogicalName>Payroll_App.frmTSPayroll.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSPayslip.resx">
+      <LogicalName>Payroll_App.frmTSPayslip.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSPayslip13thMonth.resx">
+      <LogicalName>Payroll_App.frmTSPayslip13thMonth.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSPayslipSIL.resx">
+      <LogicalName>Payroll_App.frmTSPayslipSIL.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSPhilhealthPayment.resx">
+      <LogicalName>Payroll_App.frmTSPhilhealthPayment.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSPreviousEmployment.resx">
+      <LogicalName>Payroll_App.frmTSPreviousEmployment.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSSSSLoan.resx">
+      <LogicalName>Payroll_App.frmTSSSSLoan.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSSSSPayment.resx">
+      <LogicalName>Payroll_App.frmTSSSSPayment.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmTSWithholdingTaxPayment.resx">
+      <LogicalName>Payroll_App.frmTSWithholdingTaxPayment.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.frmUTChangePassword.resx">
+      <LogicalName>Payroll_App.frmUTChangePassword.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll_App.Resources.resx">
+      <LogicalName>Payroll_App.Resources.resources</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

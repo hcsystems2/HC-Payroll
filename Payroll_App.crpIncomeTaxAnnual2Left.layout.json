@@ -1,0 +1,1079 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpIncomeTaxAnnual2Left.rpt",
+  "tables": [
+    {
+      "name": "Employee",
+      "location": "Employee"
+    },
+    {
+      "name": "EmployeeCalendar",
+      "location": "EmployeeCalendar"
+    },
+    {
+      "name": "RPAlphalist71",
+      "location": "RPAlphalist2"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Name",
+      "text": "RTRIM(RTRIM({Employee.last_name}) + ', ' + RTRIM({Employee.first_name}) + ' ' + RTRIM({Employee.middle_name}) + ' ' + RTRIM({Employee.suffix}))"
+    },
+    {
+      "name": "TotalGross",
+      "text": "{@TotalPVNT} + {@TotalPVT}"
+    },
+    {
+      "name": "TotalPVNT",
+      "text": "{RPAlphalist71.PVNTBasic} + {RPAlphalist71.PVNTHoliday} + {RPAlphalist71.PVNTOvertime} + {RPAlphalist71.PVNTND} + {RPAlphalist71.PVNTHazard} +\r\n{RPAlphalist71.PVNT13THMonth} + {RPAlphalist71.PVNTDeMinimis} + {RPAlphalist71.PVNTContribution} + {RPAlphalist71.PVNTOtherForm}"
+    },
+    {
+      "name": "TotalPVT",
+      "text": "{RPAlphalist71.PVT13THMonth} + {RPAlphalist71.PVTOtherForm}"
+    },
+    {
+      "name": "TotalPresent",
+      "text": "{RPAlphalist71.NTHoliday} + {RPAlphalist71.NTOvertime} + {RPAlphalist71.NTND} + {RPAlphalist71.NTHazard} +{RPAlphalist71.NTBasicSalary} +\r\n{RPAlphalist71.NT13THMonth} + {RPAlphalist71.NTDeMinimis} + {RPAlphalist71.NTContribution} + {RPAlphalist71.NTOtherForm} +\r\n{RPAlphalist71.T13THMonth} + {RPAlphalist71.TOtherForm}"
+    },
+    {
+      "name": "BasicYear",
+      "text": "if {EmployeeCalendar.salary_type} = 'M' then\r\n    {EmployeeCalendar.salary} * 12    \r\nelse\r\n    {EmployeeCalendar.salary} * {EmployeeCalendar.eemr}\r\n\r\n"
+    },
+    {
+      "name": "BasicMonth",
+      "text": "if {EmployeeCalendar.salary_type} = 'M' then\r\n    {EmployeeCalendar.salary}     \r\nelse\r\n    ({EmployeeCalendar.salary} * {EmployeeCalendar.eemr}) / 12\r\n\r\n"
+    },
+    {
+      "name": "BasicDay",
+      "text": "if {EmployeeCalendar.salary_type} = 'M' then\r\n    ({EmployeeCalendar.salary} * 12) / {EmployeeCalendar.eemr}\r\nelse\r\n    {EmployeeCalendar.salary} \r\n\r\n"
+    },
+    {
+      "name": "TotalPresentNon",
+      "text": "{RPAlphalist71.NTHoliday} + {RPAlphalist71.NTOvertime} + {RPAlphalist71.NTND} + {RPAlphalist71.NTHazard} +\r\n{RPAlphalist71.NTBasicSalary} + {RPAlphalist71.NT13THMonth} + {RPAlphalist71.NTDeMinimis} + {RPAlphalist71.NTContribution} +\r\n{RPAlphalist71.NTOtherForm}"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "1300",
+      "objects": [
+        {
+          "name": "txt71",
+          "kind": "TextObject",
+          "left": "135",
+          "top": "0",
+          "width": "10800",
+          "height": "360",
+          "text": "BIR FORM 1604CF -SCHEDULE 2\nALPHABETICAL LIST OF MINIMUM WAGE EARNERS (Declared and Certified using BIR Form No. 2316)"
+        },
+        {
+          "name": "txtTIN",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "720",
+          "width": "600",
+          "height": "194",
+          "text": "TIN :"
+        },
+        {
+          "name": "txtWithholdingAgent",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "960",
+          "width": "2760",
+          "height": "240",
+          "text": "WITHHOLDING AGENT'S NAME :"
+        },
+        {
+          "name": "txtEmployer",
+          "kind": "TextObject",
+          "left": "2880",
+          "top": "960",
+          "width": "6000",
+          "height": "226",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtEmployerTin",
+          "kind": "TextObject",
+          "left": "720",
+          "top": "720",
+          "width": "3120",
+          "height": "226",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "txtSubTitle",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "360",
+          "width": "5640",
+          "height": "226",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1680",
+      "objects": [
+        {
+          "name": "txtSequence",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "720",
+          "width": "360",
+          "height": "480",
+          "text": "SEQ NO"
+        },
+        {
+          "name": "txtLastName",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "960",
+          "width": "3480",
+          "height": "194",
+          "text": "(Last Name, First Name, Middle Name)"
+        },
+        {
+          "name": "txtNameEmployee",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "720",
+          "width": "3480",
+          "height": "194",
+          "text": "NAME OF EMPLOYEES"
+        },
+        {
+          "name": "txtGrossCompensation",
+          "kind": "TextObject",
+          "left": "6480",
+          "top": "240",
+          "width": "13320",
+          "height": "194",
+          "text": "PRESENT EMPLOYER"
+        },
+        {
+          "name": "txt3a",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "1440",
+          "width": "3480",
+          "height": "194",
+          "text": "(2a)(2b)(2c)"
+        },
+        {
+          "name": "txt1",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "1440",
+          "width": "360",
+          "height": "194",
+          "text": "(1)"
+        },
+        {
+          "name": "linHead",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1680",
+          "width": "19560",
+          "height": "0",
+          "lineStyle": "DotLine"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "4200",
+          "top": "720",
+          "width": "480",
+          "height": "600",
+          "text": "REGION NO. WHERE ASSIGN"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "4200",
+          "top": "1440",
+          "width": "480",
+          "height": "194",
+          "text": "(4)"
+        },
+        {
+          "name": "txt4a",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "1440",
+          "width": "720",
+          "height": "194",
+          "text": "5(a)"
+        },
+        {
+          "name": "txtFrom",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "960",
+          "width": "720",
+          "height": "194",
+          "text": "From"
+        },
+        {
+          "name": "txtEmployment",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "720",
+          "width": "1440",
+          "height": "194",
+          "text": "EMPLOYMENT"
+        },
+        {
+          "name": "txt4b",
+          "kind": "TextObject",
+          "left": "5400",
+          "top": "1440",
+          "width": "720",
+          "height": "194",
+          "text": "5(b)"
+        },
+        {
+          "name": "txtTo",
+          "kind": "TextObject",
+          "left": "5400",
+          "top": "960",
+          "width": "720",
+          "height": "194",
+          "text": "To"
+        },
+        {
+          "name": "txtTBenefit",
+          "kind": "TextObject",
+          "left": "13920",
+          "top": "720",
+          "width": "840",
+          "height": "600",
+          "text": "13th MONTH PAY & OTHER BENEFITS"
+        },
+        {
+          "name": "txt5h",
+          "kind": "TextObject",
+          "left": "13920",
+          "top": "1440",
+          "width": "840",
+          "height": "194",
+          "text": "(7k)"
+        },
+        {
+          "name": "txt5i",
+          "kind": "TextObject",
+          "left": "16440",
+          "top": "1440",
+          "width": "840",
+          "height": "194",
+          "text": "(7n)"
+        },
+        {
+          "name": "Text28",
+          "kind": "TextObject",
+          "left": "16440",
+          "top": "720",
+          "width": "840",
+          "height": "600",
+          "text": "SALARIES & OTHER FORMS OF COMPENSATION"
+        },
+        {
+          "name": "Text9",
+          "kind": "TextObject",
+          "left": "6480",
+          "top": "720",
+          "width": "960",
+          "height": "600",
+          "text": "GROSS COMPENSATION PRESENT EMPLOYER"
+        },
+        {
+          "name": "Text19",
+          "kind": "TextObject",
+          "left": "13200",
+          "top": "720",
+          "width": "720",
+          "height": "600",
+          "text": "HAZARD \nPAY"
+        },
+        {
+          "name": "Text21",
+          "kind": "TextObject",
+          "left": "10920",
+          "top": "1440",
+          "width": "720",
+          "height": "194",
+          "text": "(7g)"
+        },
+        {
+          "name": "Text5e",
+          "kind": "TextObject",
+          "left": "11640",
+          "top": "1440",
+          "width": "720",
+          "height": "194",
+          "text": "(7h)"
+        },
+        {
+          "name": "Text22",
+          "kind": "TextObject",
+          "left": "12360",
+          "top": "720",
+          "width": "840",
+          "height": "600",
+          "text": "NIGHT \nSHIFT DIFFERENTIAL"
+        },
+        {
+          "name": "Text23",
+          "kind": "TextObject",
+          "left": "11640",
+          "top": "720",
+          "width": "720",
+          "height": "600",
+          "text": "OVERTIME"
+        },
+        {
+          "name": "Text5d",
+          "kind": "TextObject",
+          "left": "8760",
+          "top": "1440",
+          "width": "840",
+          "height": "194",
+          "text": "(7d)"
+        },
+        {
+          "name": "txt5c",
+          "kind": "TextObject",
+          "left": "9600",
+          "top": "1440",
+          "width": "600",
+          "height": "194",
+          "text": "(7e)"
+        },
+        {
+          "name": "Text5b",
+          "kind": "TextObject",
+          "left": "7440",
+          "top": "1440",
+          "width": "600",
+          "height": "194",
+          "text": "(7b)"
+        },
+        {
+          "name": "Text24",
+          "kind": "TextObject",
+          "left": "10920",
+          "top": "720",
+          "width": "720",
+          "height": "600",
+          "text": "HOLIDAY"
+        },
+        {
+          "name": "Text25",
+          "kind": "TextObject",
+          "left": "7440",
+          "top": "720",
+          "width": "600",
+          "height": "600",
+          "text": "BASIC / SMW\nPER DAY"
+        },
+        {
+          "name": "Text26",
+          "kind": "TextObject",
+          "left": "6480",
+          "top": "1440",
+          "width": "960",
+          "height": "194",
+          "text": "7a=(7o+7r)"
+        },
+        {
+          "name": "Text29",
+          "kind": "TextObject",
+          "left": "8040",
+          "top": "720",
+          "width": "720",
+          "height": "600",
+          "text": "BASIC / SMW PER MONTH"
+        },
+        {
+          "name": "Text30",
+          "kind": "TextObject",
+          "left": "8760",
+          "top": "720",
+          "width": "840",
+          "height": "600",
+          "text": "BASIC / SMW PER YEAR"
+        },
+        {
+          "name": "Text31",
+          "kind": "TextObject",
+          "left": "8040",
+          "top": "1440",
+          "width": "720",
+          "height": "194",
+          "text": "(7c)"
+        },
+        {
+          "name": "Text32",
+          "kind": "TextObject",
+          "left": "9600",
+          "top": "720",
+          "width": "600",
+          "height": "600",
+          "text": "FACTOR USED (NO OF DAYS/YEAR)"
+        },
+        {
+          "name": "Text33",
+          "kind": "TextObject",
+          "left": "12360",
+          "top": "1440",
+          "width": "840",
+          "height": "194",
+          "text": "(7i)"
+        },
+        {
+          "name": "Text34",
+          "kind": "TextObject",
+          "left": "13200",
+          "top": "1440",
+          "width": "720",
+          "height": "194",
+          "text": "(7j)"
+        },
+        {
+          "name": "Text35",
+          "kind": "TextObject",
+          "left": "14760",
+          "top": "720",
+          "width": "840",
+          "height": "600",
+          "text": "DE MINIMIS BENEFIT"
+        },
+        {
+          "name": "Text36",
+          "kind": "TextObject",
+          "left": "14760",
+          "top": "1440",
+          "width": "840",
+          "height": "194",
+          "text": "(7l)"
+        },
+        {
+          "name": "Text37",
+          "kind": "TextObject",
+          "left": "15600",
+          "top": "1440",
+          "width": "840",
+          "height": "194",
+          "text": "(7m)"
+        },
+        {
+          "name": "txtContribution",
+          "kind": "TextObject",
+          "left": "15600",
+          "top": "720",
+          "width": "840",
+          "height": "600",
+          "text": "SSS, GSIS,PHIC & \nPAG-IBIG CONTRIBUTIONS AND UNION DUES"
+        },
+        {
+          "name": "Text45",
+          "kind": "TextObject",
+          "left": "7440",
+          "top": "480",
+          "width": "9840",
+          "height": "194",
+          "text": "NON-TAXABLE"
+        },
+        {
+          "name": "Text13",
+          "kind": "TextObject",
+          "left": "6120",
+          "top": "720",
+          "width": "360",
+          "height": "480",
+          "text": "REASON FOR SEPARATION"
+        },
+        {
+          "name": "Text15",
+          "kind": "TextObject",
+          "left": "3840",
+          "top": "1440",
+          "width": "360",
+          "height": "194",
+          "text": "(3)"
+        },
+        {
+          "name": "Text2",
+          "kind": "TextObject",
+          "left": "3840",
+          "top": "720",
+          "width": "360",
+          "height": "480",
+          "text": "CURRENT EMPLOYMENT STATUS"
+        },
+        {
+          "name": "Text43",
+          "kind": "TextObject",
+          "left": "18240",
+          "top": "1440",
+          "width": "720",
+          "height": "194",
+          "text": "(7p)"
+        },
+        {
+          "name": "Text44",
+          "kind": "TextObject",
+          "left": "18240",
+          "top": "720",
+          "width": "720",
+          "height": "600",
+          "text": "13th MONTH PAY & OTHER BENEFITS"
+        },
+        {
+          "name": "Text3",
+          "kind": "TextObject",
+          "left": "17280",
+          "top": "1440",
+          "width": "960",
+          "height": "194",
+          "text": "(7o)"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "17280",
+          "top": "720",
+          "width": "960",
+          "height": "600",
+          "text": "TOTAL NON-TAXABLE/EXEMPT (PRESENT EMPLOYER)"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "10200",
+          "top": "720",
+          "width": "720",
+          "height": "600",
+          "text": "BASIC/ SMW"
+        },
+        {
+          "name": "Text8",
+          "kind": "TextObject",
+          "left": "10200",
+          "top": "1440",
+          "width": "720",
+          "height": "194",
+          "text": "(7f)"
+        },
+        {
+          "name": "Text39",
+          "kind": "TextObject",
+          "left": "18960",
+          "top": "720",
+          "width": "840",
+          "height": "600",
+          "text": "SALARIES & OTHER FORMS OF COMPENSATION"
+        },
+        {
+          "name": "Text38",
+          "kind": "TextObject",
+          "left": "18960",
+          "top": "1440",
+          "width": "840",
+          "height": "194",
+          "text": "(7q)"
+        },
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "6120",
+          "top": "1440",
+          "width": "360",
+          "height": "194",
+          "text": "(6)"
+        },
+        {
+          "name": "txtTaxable",
+          "kind": "TextObject",
+          "left": "18240",
+          "top": "480",
+          "width": "1560",
+          "height": "194",
+          "text": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "236",
+      "objects": [
+        {
+          "name": "Name1",
+          "kind": "FieldObject",
+          "left": "360",
+          "top": "0",
+          "width": "3480",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Name}"
+        },
+        {
+          "name": "RecordNumber1",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "0",
+          "width": "360",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "RecordNumber"
+        },
+        {
+          "name": "region1",
+          "kind": "FieldObject",
+          "left": "4200",
+          "top": "0",
+          "width": "480",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{EmployeeCalendar.region}"
+        },
+        {
+          "name": "fromdate1",
+          "kind": "FieldObject",
+          "left": "4680",
+          "top": "0",
+          "width": "720",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{EmployeeCalendar.from_date}"
+        },
+        {
+          "name": "todate1",
+          "kind": "FieldObject",
+          "left": "5400",
+          "top": "0",
+          "width": "720",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{EmployeeCalendar.to_date}"
+        },
+        {
+          "name": "NTHoliday1",
+          "kind": "FieldObject",
+          "left": "10920",
+          "top": "0",
+          "width": "720",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist71.NTHoliday}"
+        },
+        {
+          "name": "NTOvertime1",
+          "kind": "FieldObject",
+          "left": "11640",
+          "top": "0",
+          "width": "720",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist71.NTOvertime}"
+        },
+        {
+          "name": "NTND1",
+          "kind": "FieldObject",
+          "left": "12360",
+          "top": "0",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist71.NTND}"
+        },
+        {
+          "name": "NTHazard1",
+          "kind": "FieldObject",
+          "left": "13200",
+          "top": "0",
+          "width": "720",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist71.NTHazard}"
+        },
+        {
+          "name": "NTDeMinimis1",
+          "kind": "FieldObject",
+          "left": "14760",
+          "top": "0",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist71.NTDeMinimis}"
+        },
+        {
+          "name": "NTContribution1",
+          "kind": "FieldObject",
+          "left": "15600",
+          "top": "0",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist71.NTContribution}"
+        },
+        {
+          "name": "TotalPresent1",
+          "kind": "FieldObject",
+          "left": "6480",
+          "top": "0",
+          "width": "960",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@TotalPresent}"
+        },
+        {
+          "name": "NTOtherForm1",
+          "kind": "FieldObject",
+          "left": "16440",
+          "top": "0",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist71.NTOtherForm}"
+        },
+        {
+          "name": "NT13THMonth1",
+          "kind": "FieldObject",
+          "left": "13920",
+          "top": "0",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist71.NT13THMonth}"
+        },
+        {
+          "name": "eemr1",
+          "kind": "FieldObject",
+          "left": "9600",
+          "top": "0",
+          "width": "600",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{EmployeeCalendar.eemr}"
+        },
+        {
+          "name": "BasicYear1",
+          "kind": "FieldObject",
+          "left": "8760",
+          "top": "0",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@BasicYear}"
+        },
+        {
+          "name": "BasicMonth1",
+          "kind": "FieldObject",
+          "left": "8040",
+          "top": "0",
+          "width": "720",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@BasicMonth}"
+        },
+        {
+          "name": "BasicDay1",
+          "kind": "FieldObject",
+          "left": "7440",
+          "top": "0",
+          "width": "600",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@BasicDay}"
+        },
+        {
+          "name": "T13THMonth2",
+          "kind": "FieldObject",
+          "left": "18240",
+          "top": "0",
+          "width": "720",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist71.T13THMonth}"
+        },
+        {
+          "name": "TOtherForm2",
+          "kind": "FieldObject",
+          "left": "18960",
+          "top": "0",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist71.TOtherForm}"
+        },
+        {
+          "name": "NTBasicSalary1",
+          "kind": "FieldObject",
+          "left": "10200",
+          "top": "0",
+          "width": "720",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist71.NTBasicSalary}"
+        },
+        {
+          "name": "reasonseparation1",
+          "kind": "FieldObject",
+          "left": "6120",
+          "top": "0",
+          "width": "360",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{EmployeeCalendar.reason_separation}"
+        },
+        {
+          "name": "employmentstatus1",
+          "kind": "FieldObject",
+          "left": "3840",
+          "top": "0",
+          "width": "360",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{EmployeeCalendar.employment_status}"
+        },
+        {
+          "name": "TotalPresentNon1",
+          "kind": "FieldObject",
+          "left": "17280",
+          "top": "0",
+          "width": "960",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@TotalPresentNon}"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "708",
+      "objects": [
+        {
+          "name": "line2",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "349",
+          "width": "19560",
+          "height": "0",
+          "lineStyle": "DotLine"
+        },
+        {
+          "name": "lin1",
+          "kind": "LineObject",
+          "left": "1",
+          "top": "0",
+          "width": "19559",
+          "height": "0",
+          "lineStyle": "DotLine"
+        },
+        {
+          "name": "Line4",
+          "kind": "LineObject",
+          "left": "1",
+          "top": "380",
+          "width": "19559",
+          "height": "0",
+          "lineStyle": "DotLine"
+        },
+        {
+          "name": "txtTotal",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "1320",
+          "height": "226",
+          "text": "Grand Total :"
+        },
+        {
+          "name": "txtEndofReport",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "480",
+          "width": "1320",
+          "height": "226",
+          "text": "END OF REPORT"
+        },
+        {
+          "name": "GTNTDeMinimis1",
+          "kind": "FieldObject",
+          "left": "14760",
+          "top": "120",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTNTDeMinimis}"
+        },
+        {
+          "name": "GTNTContribution1",
+          "kind": "FieldObject",
+          "left": "15600",
+          "top": "120",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTNTContribution}"
+        },
+        {
+          "name": "GTNTOtherForm1",
+          "kind": "FieldObject",
+          "left": "16440",
+          "top": "120",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTNTOtherForm}"
+        },
+        {
+          "name": "GTNT13thMonth1",
+          "kind": "FieldObject",
+          "left": "13920",
+          "top": "120",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTNT13THMonth}"
+        },
+        {
+          "name": "GTNTHoliday1",
+          "kind": "FieldObject",
+          "left": "10920",
+          "top": "120",
+          "width": "720",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTNTHoliday}"
+        },
+        {
+          "name": "GTNTOvertime1",
+          "kind": "FieldObject",
+          "left": "11640",
+          "top": "120",
+          "width": "720",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTNTOvertime}"
+        },
+        {
+          "name": "GTNTND1",
+          "kind": "FieldObject",
+          "left": "12360",
+          "top": "120",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTNTND}"
+        },
+        {
+          "name": "GTNTHazard1",
+          "kind": "FieldObject",
+          "left": "13200",
+          "top": "120",
+          "width": "720",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTNTHazard}"
+        },
+        {
+          "name": "GTTotalPresent1",
+          "kind": "FieldObject",
+          "left": "6480",
+          "top": "120",
+          "width": "960",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTTotalPresent}"
+        },
+        {
+          "name": "GTT13thMonth1",
+          "kind": "FieldObject",
+          "left": "18240",
+          "top": "120",
+          "width": "720",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTT13thMonth}"
+        },
+        {
+          "name": "GTTOtherForm1",
+          "kind": "FieldObject",
+          "left": "18960",
+          "top": "120",
+          "width": "840",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTTOtherForm}"
+        },
+        {
+          "name": "GTNTBasicSalary1",
+          "kind": "FieldObject",
+          "left": "9600",
+          "top": "120",
+          "width": "1320",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTNTBasicSalary}"
+        },
+        {
+          "name": "GTPresentNon1",
+          "kind": "FieldObject",
+          "left": "17280",
+          "top": "120",
+          "width": "960",
+          "height": "188",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GTPresentNon}"
+        }
+      ]
+    },
+    {
+      "name": "Section6",
+      "kind": "PageFooter",
+      "height": "400",
+      "objects": [
+        {
+          "name": "fldPage",
+          "kind": "FieldObject",
+          "left": "13920",
+          "top": "120",
+          "width": "5616",
+          "height": "230",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PageNofM"
+        }
+      ]
+    }
+  ]
+}

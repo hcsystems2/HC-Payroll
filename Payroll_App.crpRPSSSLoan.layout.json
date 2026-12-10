@@ -1,0 +1,614 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPSSSLoan.rpt",
+  "tables": [
+    {
+      "name": "RPSSSLoan",
+      "location": "RPSSSLoan"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "MI",
+      "text": "Left({RPSSSLoan.middle_name}, 1)"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{RPSSSLoan.last_name}"
+    },
+    {
+      "conditionField": "{RPSSSLoan.first_name}"
+    },
+    {
+      "conditionField": "{RPSSSLoan.middle_name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "1470",
+      "objects": [
+        {
+          "name": "Text14",
+          "kind": "FieldHeadingObject",
+          "left": "2880",
+          "top": "0",
+          "width": "9375",
+          "height": "228",
+          "text": "SOCIAL SECURITY SYSTEM"
+        },
+        {
+          "name": "Text15",
+          "kind": "FieldHeadingObject",
+          "left": "2880",
+          "top": "240",
+          "width": "9375",
+          "height": "228",
+          "text": "LOAN COLLECTION FILE"
+        },
+        {
+          "name": "Text16",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "600",
+          "width": "1440",
+          "height": "221",
+          "text": "ER ID Number"
+        },
+        {
+          "name": "Text17",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "1080",
+          "width": "1440",
+          "height": "221",
+          "text": "Billing Month"
+        },
+        {
+          "name": "Text18",
+          "kind": "TextObject",
+          "left": "2880",
+          "top": "600",
+          "width": "960",
+          "height": "221",
+          "text": "ER Name"
+        },
+        {
+          "name": "Text19",
+          "kind": "TextObject",
+          "left": "2880",
+          "top": "1080",
+          "width": "960",
+          "height": "221",
+          "text": "ER Count"
+        },
+        {
+          "name": "Text20",
+          "kind": "TextObject",
+          "left": "10800",
+          "top": "600",
+          "width": "1440",
+          "height": "221",
+          "text": "Total Amount Paid"
+        },
+        {
+          "name": "Text21",
+          "kind": "TextObject",
+          "left": "10800",
+          "top": "1080",
+          "width": "1440",
+          "height": "221",
+          "text": "Total Amount Due"
+        },
+        {
+          "name": "txtERIDNumber",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "600",
+          "width": "1440",
+          "height": "221",
+          "text": "XXXXXXXXXX"
+        },
+        {
+          "name": "txtBillingMonth",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "1080",
+          "width": "1440",
+          "height": "221",
+          "text": "XXXXXXXXXX"
+        },
+        {
+          "name": "txtERCount",
+          "kind": "TextObject",
+          "left": "3840",
+          "top": "1080",
+          "width": "1440",
+          "height": "221",
+          "text": "XXXXXXXXXX"
+        },
+        {
+          "name": "txtERName",
+          "kind": "TextObject",
+          "left": "3840",
+          "top": "600",
+          "width": "6600",
+          "height": "221",
+          "text": "XXXXXXXXXX"
+        },
+        {
+          "name": "txtAmountPaid",
+          "kind": "TextObject",
+          "left": "12240",
+          "top": "600",
+          "width": "1440",
+          "height": "221",
+          "text": "XXXXXXXXXX"
+        },
+        {
+          "name": "txtAmountDue",
+          "kind": "TextObject",
+          "left": "12240",
+          "top": "1080",
+          "width": "1440",
+          "height": "221",
+          "text": "XXXXXXXXXX"
+        }
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "570",
+      "objects": [
+        {
+          "name": "Text1",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "120",
+          "width": "1680",
+          "height": "228",
+          "text": "SSS NUMBER"
+        },
+        {
+          "name": "Text2",
+          "kind": "FieldHeadingObject",
+          "left": "1680",
+          "top": "120",
+          "width": "1800",
+          "height": "228",
+          "text": "LAST NAME"
+        },
+        {
+          "name": "Text3",
+          "kind": "FieldHeadingObject",
+          "left": "3600",
+          "top": "120",
+          "width": "1680",
+          "height": "228",
+          "text": "FIRST NAME"
+        },
+        {
+          "name": "Text4",
+          "kind": "FieldHeadingObject",
+          "left": "5280",
+          "top": "120",
+          "width": "360",
+          "height": "221",
+          "text": "MI"
+        },
+        {
+          "name": "Text5",
+          "kind": "FieldHeadingObject",
+          "left": "5640",
+          "top": "120",
+          "width": "480",
+          "height": "221",
+          "text": "LT"
+        },
+        {
+          "name": "Text6",
+          "kind": "FieldHeadingObject",
+          "left": "6120",
+          "top": "120",
+          "width": "975",
+          "height": "221",
+          "text": "LN DATE"
+        },
+        {
+          "name": "Text7",
+          "kind": "FieldHeadingObject",
+          "left": "7080",
+          "top": "120",
+          "width": "1230",
+          "height": "221",
+          "text": "LN AMOUNT"
+        },
+        {
+          "name": "Text8",
+          "kind": "FieldHeadingObject",
+          "left": "8280",
+          "top": "120",
+          "width": "915",
+          "height": "221",
+          "text": "PENALTY"
+        },
+        {
+          "name": "Text9",
+          "kind": "FieldHeadingObject",
+          "left": "9240",
+          "top": "120",
+          "width": "1200",
+          "height": "221",
+          "text": "AMOUNT DUE"
+        },
+        {
+          "name": "Text10",
+          "kind": "FieldHeadingObject",
+          "left": "10440",
+          "top": "120",
+          "width": "1290",
+          "height": "221",
+          "text": "AMOUNT PAID"
+        },
+        {
+          "name": "Text11",
+          "kind": "FieldHeadingObject",
+          "left": "11760",
+          "top": "120",
+          "width": "840",
+          "height": "221",
+          "text": "AMPSDG"
+        },
+        {
+          "name": "Text12",
+          "kind": "FieldHeadingObject",
+          "left": "12600",
+          "top": "120",
+          "width": "960",
+          "height": "221",
+          "text": "STATUS"
+        },
+        {
+          "name": "Text13",
+          "kind": "TextObject",
+          "left": "13560",
+          "top": "120",
+          "width": "1560",
+          "height": "221",
+          "text": "EFFECTIVITY DATE"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "360",
+          "width": "15120",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line2",
+          "kind": "LineObject",
+          "left": "11745",
+          "top": "1",
+          "width": "0",
+          "height": "2129",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1",
+          "width": "15120",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line4",
+          "kind": "LineObject",
+          "left": "1680",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line6",
+          "kind": "LineObject",
+          "left": "3480",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line7",
+          "kind": "LineObject",
+          "left": "5280",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line8",
+          "kind": "LineObject",
+          "left": "7080",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line9",
+          "kind": "LineObject",
+          "left": "6105",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line10",
+          "kind": "LineObject",
+          "left": "5640",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line11",
+          "kind": "LineObject",
+          "left": "8280",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line12",
+          "kind": "LineObject",
+          "left": "10440",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line13",
+          "kind": "LineObject",
+          "left": "9240",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line14",
+          "kind": "LineObject",
+          "left": "12600",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line15",
+          "kind": "LineObject",
+          "left": "13560",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line16",
+          "kind": "LineObject",
+          "left": "15100",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line17",
+          "kind": "LineObject",
+          "left": "1",
+          "top": "0",
+          "width": "0",
+          "height": "2130",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection3",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "360",
+      "objects": [
+        {
+          "name": "sssno1",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "60",
+          "width": "1680",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSSLoan.sss_no}"
+        },
+        {
+          "name": "lastname1",
+          "kind": "FieldObject",
+          "left": "1800",
+          "top": "60",
+          "width": "1680",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSSLoan.last_name}"
+        },
+        {
+          "name": "firstname1",
+          "kind": "FieldObject",
+          "left": "3600",
+          "top": "60",
+          "width": "1680",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSSLoan.first_name}"
+        },
+        {
+          "name": "MI1",
+          "kind": "FieldObject",
+          "left": "5280",
+          "top": "60",
+          "width": "360",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@MI}"
+        },
+        {
+          "name": "loantype1",
+          "kind": "FieldObject",
+          "left": "5640",
+          "top": "60",
+          "width": "480",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSSLoan.loan_type}"
+        },
+        {
+          "name": "loandate1",
+          "kind": "FieldObject",
+          "left": "6105",
+          "top": "60",
+          "width": "975",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSSLoan.loan_date}"
+        },
+        {
+          "name": "loanamount1",
+          "kind": "FieldObject",
+          "left": "7080",
+          "top": "60",
+          "width": "1230",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSSLoan.loan_amount}"
+        },
+        {
+          "name": "penalty1",
+          "kind": "FieldObject",
+          "left": "8295",
+          "top": "60",
+          "width": "915",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSSLoan.penalty}"
+        },
+        {
+          "name": "amountdue1",
+          "kind": "FieldObject",
+          "left": "9240",
+          "top": "60",
+          "width": "1200",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSSLoan.amount_due}"
+        },
+        {
+          "name": "amountpaid1",
+          "kind": "FieldObject",
+          "left": "10440",
+          "top": "60",
+          "width": "1290",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSSLoan.amount_paid}"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "360",
+          "width": "15120",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection3",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "600",
+      "objects": [
+        {
+          "name": "TotalPaid1",
+          "kind": "FieldObject",
+          "left": "10440",
+          "top": "240",
+          "width": "1290",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#TotalPaid}"
+        }
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

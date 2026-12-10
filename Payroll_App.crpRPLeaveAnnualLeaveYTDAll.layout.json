@@ -1,0 +1,336 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPLeaveAnnualLeaveYTDAll.rpt",
+  "tables": [
+    {
+      "name": "Employee_Leave",
+      "location": "Employee_Leave"
+    },
+    {
+      "name": "Employee_Leave_Detail",
+      "location": "Employee_Leave_Detail"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Name",
+      "text": "RTRIM(RTRIM({Employee_Leave.last_name}) + ', ' + RTRIM({Employee_Leave.first_name}) + ' ' + RTRIM({Employee_Leave.middle_name}) + ' ' + RTRIM({Employee_Leave.suffix}))"
+    },
+    {
+      "name": "Balance",
+      "text": "if IsNull({#LeaveWithPay}) then\r\n    {Employee_Leave.leave_day}\r\nelse if IsNull( {Employee_Leave.leave_day}) then\r\n    - {#LeaveWithPay}\r\nelse\r\n    {Employee_Leave.leave_day} - {#LeaveWithPay}"
+    },
+    {
+      "name": "DailyRate",
+      "text": "if {Employee_Leave.salary_type} = 'M' then\r\n    ({Employee_Leave.salary_rate} * 12 ) / {Employee_Leave.eemr}\r\nelse\r\n    {Employee_Leave.salary_rate}"
+    },
+    {
+      "name": "MonthlyRate",
+      "text": "if {Employee_Leave.salary_type} = 'M' then\r\n    {Employee_Leave.salary_rate}\r\nelse\r\n    0\r\n\r\n"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1615",
+      "objects": [
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "13320",
+          "top": "120",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "13320",
+          "top": "360",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "FieldHeadingObject",
+          "left": "2760",
+          "top": "600",
+          "width": "8640",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1440",
+          "width": "14400",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text1",
+          "kind": "FieldHeadingObject",
+          "left": "2760",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "ANNUAL LEAVE REPORT"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "FieldHeadingObject",
+          "left": "120",
+          "top": "120",
+          "width": "4440",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "Text9",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "1080",
+          "width": "3840",
+          "height": "228",
+          "text": "EMPLOYEE"
+        },
+        {
+          "name": "Text2",
+          "kind": "TextObject",
+          "left": "3840",
+          "top": "1080",
+          "width": "2760",
+          "height": "228",
+          "text": "DEPARTMENT"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "10560",
+          "top": "1080",
+          "width": "1440",
+          "height": "228",
+          "text": "ENTITLEMENT"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "12000",
+          "top": "1080",
+          "width": "1080",
+          "height": "228",
+          "text": "LWP"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "13080",
+          "top": "1080",
+          "width": "1080",
+          "height": "228",
+          "text": "BALANCE"
+        },
+        {
+          "name": "Text8",
+          "kind": "TextObject",
+          "left": "8040",
+          "top": "1080",
+          "width": "1320",
+          "height": "228",
+          "text": "MONTHLY RATE"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "6600",
+          "top": "1080",
+          "width": "600",
+          "height": "228",
+          "text": "TYPE"
+        },
+        {
+          "name": "Text10",
+          "kind": "TextObject",
+          "left": "7200",
+          "top": "1080",
+          "width": "840",
+          "height": "228",
+          "text": "EEMR"
+        },
+        {
+          "name": "Text11",
+          "kind": "TextObject",
+          "left": "9360",
+          "top": "1080",
+          "width": "1200",
+          "height": "228",
+          "text": "DAILY RATE"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "236",
+      "objects": [
+        {
+          "name": "Name2",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "0",
+          "width": "3840",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Name}"
+        },
+        {
+          "name": "Balance1",
+          "kind": "FieldObject",
+          "left": "13080",
+          "top": "0",
+          "width": "1080",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Balance}"
+        },
+        {
+          "name": "departmentname1",
+          "kind": "FieldObject",
+          "left": "3840",
+          "top": "0",
+          "width": "2760",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Leave.department_name}"
+        },
+        {
+          "name": "leaveday1",
+          "kind": "FieldObject",
+          "left": "10560",
+          "top": "0",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Leave.leave_day}"
+        },
+        {
+          "name": "LeaveWithPay1",
+          "kind": "FieldObject",
+          "left": "12000",
+          "top": "0",
+          "width": "1080",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#LeaveWithPay}"
+        },
+        {
+          "name": "eemr1",
+          "kind": "FieldObject",
+          "left": "7200",
+          "top": "0",
+          "width": "840",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Leave.eemr}"
+        },
+        {
+          "name": "salarytype1",
+          "kind": "FieldObject",
+          "left": "6600",
+          "top": "0",
+          "width": "600",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Leave.salary_type}"
+        },
+        {
+          "name": "DailyRate1",
+          "kind": "FieldObject",
+          "left": "9360",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@DailyRate}"
+        },
+        {
+          "name": "MonthlyRate1",
+          "kind": "FieldObject",
+          "left": "8040",
+          "top": "0",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@MonthlyRate}"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "600",
+      "objects": [
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "120",
+          "width": "14400",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PageNofM1",
+          "kind": "FieldObject",
+          "left": "12240",
+          "top": "240",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PageNofM"
+        }
+      ]
+    }
+  ]
+}

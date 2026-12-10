@@ -1,0 +1,364 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPPaymentContributionIndividualEmployee.rpt",
+  "tables": [
+    {
+      "name": "Employee",
+      "location": "Employee"
+    },
+    {
+      "name": "RPIndividualPayment",
+      "location": "RPIndividualPayment"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Employee",
+      "text": "' ' + RTRIM({Employee.last_name}) + ', ' + RTRIM({Employee.first_name}) + ' ' + RTRIM({Employee.middle_name}) + ' ' + RTRIM({Employee.suffix})"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Employee}"
+    },
+    {
+      "conditionField": "{RPIndividualPayment.date}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1470",
+      "objects": [
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text5",
+          "kind": "FieldHeadingObject",
+          "left": "4680",
+          "top": "1080",
+          "width": "1200",
+          "height": "228",
+          "text": "SSS"
+        },
+        {
+          "name": "Text6",
+          "kind": "FieldHeadingObject",
+          "left": "7200",
+          "top": "1080",
+          "width": "1200",
+          "height": "228",
+          "text": "SSS LOAN"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "2280",
+          "top": "1080",
+          "width": "1200",
+          "height": "228",
+          "text": "PAGIBIG"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1320",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "120",
+          "width": "880",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "360",
+          "width": "905",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtTitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "CONTRIBUTION & PAYMENT REPORT"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "600",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text11",
+          "kind": "FieldHeadingObject",
+          "left": "5880",
+          "top": "1080",
+          "width": "1320",
+          "height": "228",
+          "text": "PAG-IBIG LOAN"
+        },
+        {
+          "name": "Text12",
+          "kind": "FieldHeadingObject",
+          "left": "8400",
+          "top": "1080",
+          "width": "1320",
+          "height": "228",
+          "text": "WITHHELD TAX"
+        },
+        {
+          "name": "Text10",
+          "kind": "TextObject",
+          "left": "3480",
+          "top": "1080",
+          "width": "1200",
+          "height": "228",
+          "text": "PHILHEALTH"
+        },
+        {
+          "name": "Text15",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "1080",
+          "width": "840",
+          "height": "228",
+          "text": "MONTH"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "416",
+      "objects": [
+        {
+          "name": "Employee2",
+          "kind": "FieldObject",
+          "left": "240",
+          "top": "120",
+          "width": "3120",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Employee}"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "236",
+      "objects": [
+        {
+          "name": "pagibig1",
+          "kind": "FieldObject",
+          "left": "2280",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPIndividualPayment.pagibig}"
+        },
+        {
+          "name": "philheath1",
+          "kind": "FieldObject",
+          "left": "3480",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPIndividualPayment.philhealth}"
+        },
+        {
+          "name": "sss1",
+          "kind": "FieldObject",
+          "left": "4680",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPIndividualPayment.sss}"
+        },
+        {
+          "name": "pagibigloan1",
+          "kind": "FieldObject",
+          "left": "5880",
+          "top": "0",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPIndividualPayment.pagibig_loan}"
+        },
+        {
+          "name": "sssloan1",
+          "kind": "FieldObject",
+          "left": "7200",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPIndividualPayment.sss_loan}"
+        },
+        {
+          "name": "withheldtax1",
+          "kind": "FieldObject",
+          "left": "8400",
+          "top": "0",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPIndividualPayment.withheld_tax}"
+        },
+        {
+          "name": "date1",
+          "kind": "FieldObject",
+          "left": "1440",
+          "top": "0",
+          "width": "840",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPIndividualPayment.date}"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "495",
+      "objects": [
+        {
+          "name": "Pagibig2",
+          "kind": "FieldObject",
+          "left": "2280",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Pagibig}"
+        },
+        {
+          "name": "Philhealth1",
+          "kind": "FieldObject",
+          "left": "3480",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Philhealth}"
+        },
+        {
+          "name": "SSS2",
+          "kind": "FieldObject",
+          "left": "4680",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SSS}"
+        },
+        {
+          "name": "PagibigLoan2",
+          "kind": "FieldObject",
+          "left": "5880",
+          "top": "120",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#PagibigLoan}"
+        },
+        {
+          "name": "SSSLoan2",
+          "kind": "FieldObject",
+          "left": "7200",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SSSLoan}"
+        },
+        {
+          "name": "WithheldTax2",
+          "kind": "FieldObject",
+          "left": "8400",
+          "top": "120",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#WithheldTax}"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "390",
+      "objects": [
+        {
+          "name": "PageNofM1",
+          "kind": "FieldObject",
+          "left": "9600",
+          "top": "120",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PageNofM"
+        }
+      ]
+    }
+  ]
+}
