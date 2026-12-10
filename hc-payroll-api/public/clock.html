@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HC Clock</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f6fa;color:#1b2433;display:flex;justify-content:center}
+main{width:100%;max-width:380px;padding:24px}
+h1{font-size:20px;letter-spacing:.12em;margin:8px 0 18px}
+label{display:block;font-size:13px;color:#6a7587;margin:12px 0 4px}
+input,select,button{width:100%;box-sizing:border-box;font-size:18px;padding:12px;border:1px solid #cdd3de;border-radius:10px}
+button{background:#f59e0b;border:0;font-weight:700;margin-top:18px;color:#1b2433}
+button:disabled{opacity:.5}
+#msg{margin-top:16px;padding:12px;border-radius:10px;display:none;font-size:15px}
+.ok{background:#d9f7e8;display:block!important}.err{background:#fde2e2;display:block!important}
+small{color:#6a7587;display:block;margin-top:14px}
+</style></head><body><main>
+<h1>HC CLOCK</h1>
+<label>Employee code</label><input id="emp" autocomplete="username" autocapitalize="characters" placeholder="E01">
+<label>PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
+<label>Working at</label><select id="mode"><option value="OFFICE">Office</option><option value="SITE">Out sa Site</option></select>
+<button id="go">Punch</button>
+<div id="msg"></div>
+<small>Location is recorded with each punch. The server sets the time.</small>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('emp').value=localStorage.getItem('hc_emp')||'';
+function show(t,c){const m=$('msg');m.textContent=t;m.className=c}
+$('go').onclick=async()=>{
+  const b=$('go');b.disabled=true;show('Getting location…','');
+  const pos=await new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r({lat:p.coords.latitude,lng:p.coords.longitude}),()=>r({lat:null,lng:null}),{enableHighAccuracy:true,timeout:10000}):r({lat:null,lng:null}));
+  try{
+    const r=await fetch('/api/punch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({emp:$('emp').value,pin:$('pin').value,mode:$('mode').value,lat:pos.lat,lng:pos.lng,device:navigator.userAgent})});
+    const j=await r.json();
+    if(r.ok){localStorage.setItem('hc_emp',$('emp').value);$('pin').value='';show(`Time ${j.type} recorded at ${j.t}`+(j.status==='flag'?' (flagged for review)':''),'ok')}
+    else show(j.error||'Failed','err');
+  }catch(e){show('No connection. Try again.','err')}
+  b.disabled=false;
+};
+</script></body></html>

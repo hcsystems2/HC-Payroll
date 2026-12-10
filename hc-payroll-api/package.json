@@ -1,0 +1,15 @@
+{
+  "name": "hc-payroll",
+  "version": "0.1.0",
+  "description": "HC Payroll API + Postgres store for Railway. The payroll UI runs locally (WebView2); phones use the /clock page.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node scripts/smoke.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}
