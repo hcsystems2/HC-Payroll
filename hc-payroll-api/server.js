@@ -37,7 +37,7 @@ async function makeStore() {
       async putState(d) { await pool.query('INSERT INTO app_state(id,data,updated_at) VALUES(1,$1,now()) ON CONFLICT(id) DO UPDATE SET data=$1, updated_at=now()', [d]); },
       async listPunches(since) { const r = await pool.query('SELECT * FROM punches WHERE id>$1 ORDER BY id', [since || 0]); return r.rows.map(rowToPunch); },
       async addPunch(p) { const r = await pool.query('INSERT INTO punches(emp,date,t,type,mode,method,site,status,device,lat,lng) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *', [p.emp, p.date, p.t, p.type, p.mode, p.method, p.site, p.status, p.device, p.lat, p.lng]); return rowToPunch(r.rows[0]); },
-      async setPunchStatus(id, status) { await pool.query('UPDATE punches SET status=$2 WHERE id=$1', [id, status]); },
+      async setPunchStatus(id, status, method) { await pool.query('UPDATE punches SET status=$2, method=COALESCE($3, method) WHERE id=$1', [id, status, method || null]); },
       async lastPunch(emp, date) { const r = await pool.query('SELECT * FROM punches WHERE emp=$1 AND date=$2 ORDER BY id DESC LIMIT 1', [emp, date]); return r.rows[0] ? rowToPunch(r.rows[0]) : null; },
       async getDevice(id) { const r = await pool.query('SELECT * FROM devices WHERE id=$1', [id]); return r.rows[0] || null; },
       async addDevice(d) { await pool.query('INSERT INTO devices(id,emp,pubkey,model,status) VALUES($1,$2,$3,$4,$5)', [d.id, d.emp, d.pubkey, d.model, d.status]); },
@@ -70,7 +70,7 @@ async function makeStore() {
     async putState(d) { db.state = d; db.updated = new Date().toISOString(); flush(); },
     async listPunches(since) { return db.punches.filter(p => p.id > (since || 0)); },
     async addPunch(p) { const q = Object.assign({}, p, { id: db.nid++ }); db.punches.push(q); flush(); return q; },
-    async setPunchStatus(id, status) { const p = db.punches.find(x => x.id === id); if (p) { p.status = status; flush(); } },
+    async setPunchStatus(id, status, method) { const p = db.punches.find(x => x.id === id); if (p) { p.status = status; if (method) p.method = method; flush(); } },
     async lastPunch(emp, date) { const a = db.punches.filter(p => p.emp === emp && p.date === date); return a[a.length - 1] || null; },
     async getDevice(id) { return db.devices.find(d => d.id === id) || null; },
     async addDevice(d) { db.devices.push(Object.assign({ created_at: new Date().toISOString() }, d)); flush(); },
@@ -231,7 +231,7 @@ async function cooldownLeft(store, emp, date, t) {
   app.post('/api/device/status', async (req, res) => {   // phone asks whether HR has linked it yet
     const d = await store.getDevice(String((req.body || {}).deviceId || '')); if (!d) return res.status(404).json({ error: 'phone not registered' });
     const s = await store.getState(), e = d.emp && s && (s.data.employees || []).find(x => x.id === d.emp);
-    res.json({ status: d.status, linked: d.status === 'approved' && !!d.emp, name: e ? e.name : null, code: d.id.slice(0, 6).toUpperCase() });
+    res.json({ status: d.status, linked: d.status === 'approved' && !!d.emp, pending: !!d.claim, name: e ? e.name : null, code: d.id.slice(0, 6).toUpperCase() });
   });
   app.post('/api/device/where', async (req, res) => {   // phone shows On-site / External site before scanning
     const lat = Number((req.body || {}).lat), lng = Number((req.body || {}).lng); if (!Number.isFinite(lat) || !Number.isFinite(lng)) return res.json({ known: false });
@@ -301,7 +301,7 @@ async function cooldownLeft(store, emp, date, t) {
   app.post('/api/devices/approve', adminOnly, async (req, res) => {   // bind the phone to the employee it claimed; earlier unverified Time In/Out become normal
     const d = await store.getDevice(String((req.body || {}).id || '')); if (!d || !d.claim) return res.status(404).json({ error: 'nothing to approve' });
     const emp = d.claim.emp; await store.approveDeviceClaim(d.id);
-    for (const p of await store.listPunches(0)) if (p.device === d.id && p.emp === emp && p.method === 'phone-bio-unverified' && p.status === 'flagged') await store.setPunchStatus(p.id, 'approved');
+    for (const p of await store.listPunches(0)) if (p.device === d.id && p.emp === emp && p.method === 'phone-bio-unverified' && p.status === 'flagged') await store.setPunchStatus(p.id, 'approved', 'phone-bio');
     res.json({ ok: true, emp });
   });
   app.post('/api/devices/remove', adminOnly, async (req, res) => {   // delete a phone record (test phones etc.); app data untouched
@@ -333,6 +333,7 @@ async function cooldownLeft(store, emp, date, t) {
       const inside = near.d <= near.x.radius; site = near.x.id;
       if (!inside || near.x.kind === 'SITE') { mode = 'SITE'; const tp = (S.travel || []).some(v => v.emp === ses.emp && v.date === date && v.status === 'approved'); if (S.policy && S.policy.requireTravelPass && !tp) status = 'flagged'; }
     }
+    if (ses.unverified) { const dv = await store.getDevice(ses.dev); if (dv && dv.status === 'approved' && dv.emp === ses.emp && !dv.claim) ses.unverified = false; }   // HR approved after the scan
     if (ses.unverified) status = 'flagged';   // phone not approved by HR yet: still recorded, waits for approval
     const p = await store.addPunch({ emp: ses.emp, date, t, type: b.type, mode, method: ses.unverified ? 'phone-bio-unverified' : 'phone-bio', site, status, device: ses.dev, lat: gps ? lat : null, lng: gps ? lng : null });
     res.json({ ok: true, type: p.type, t: p.t, date: p.date, mode: p.mode, flagged: status === 'flagged', unverified: !!ses.unverified });
