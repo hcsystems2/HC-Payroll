@@ -28,6 +28,18 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   ok((await j('POST', '/api/device/punch', { token: v.d.token, type: 'OUT' })).s === 401, 'session token single use');
   ch = (await j('POST', '/api/device/challenge', { deviceId: dev })).d.nonce; const v2 = await j('POST', '/api/device/verify', { deviceId: dev, nonce: ch, signature: sign('hc-verify|' + ch) });
   ok((await j('POST', '/api/device/punch', { token: v2.d.token, type: 'OUT', lat: 14.6, lng: 121 })).s === 429, 'cooldown blocks next punch');
+  // open enrolment: phone registers with no code, waits for HR, HR links it
+  const kp2 = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); const pub2 = kp2.publicKey.export({ type: 'spki', format: 'der' }).toString('base64');
+  const en = await j('POST', '/api/device/enroll', { publicKey: pub2, model: 'Open Phone' }); ok(en.s === 200 && en.d.deviceId && en.d.code, 'phone enrols without a code');
+  const ch0 = await j('POST', '/api/device/challenge', { deviceId: en.d.deviceId }); ok(ch0.s === 403 && ch0.d.pending, 'unlinked phone cannot scan');
+  ok((await j('POST', '/api/device/status', { deviceId: en.d.deviceId })).d.linked === false, 'phone sees it is not linked yet');
+  ok((await j('POST', '/api/devices/assign', { id: en.d.deviceId, emp: 'E01' })).s === 401, 'assign needs admin');
+  ok((await j('POST', '/api/devices/assign', { id: en.d.deviceId, emp: 'NOPE' }, t)).s === 404, 'assign rejects unknown employee');
+  ok((await j('POST', '/api/devices/assign', { id: en.d.deviceId, emp: 'E01' }, t)).s === 200, 'HR links phone to employee');
+  const st2 = (await j('POST', '/api/device/status', { deviceId: en.d.deviceId })).d; ok(st2.linked && st2.name === 'Maria Santos', 'phone now linked');
+  const ch2 = (await j('POST', '/api/device/challenge', { deviceId: en.d.deviceId })).d.nonce; const sg2 = crypto.sign('sha256', Buffer.from('hc-verify|' + ch2), kp2.privateKey).toString('base64');
+  ok((await j('POST', '/api/device/verify', { deviceId: en.d.deviceId, nonce: ch2, signature: sg2 })).s === 200, 'linked phone scans');
+  const wh = await j('POST', '/api/device/where', { lat: 14.6, lng: 121 }); ok(wh.s === 200 && wh.d.known && wh.d.mode === 'OFFICE', 'where: inside office');
   await j('POST', '/api/devices/status', { id: dev, status: 'revoked' }, t);
   ok((await j('POST', '/api/device/challenge', { deviceId: dev })).s === 403, 'revoked phone cannot punch');
   console.log(fail ? fail + ' FAILED' : 'ALL PASSED'); srv.kill(); try { fs.unlinkSync(data); } catch (e) { } process.exit(fail ? 1 : 0);

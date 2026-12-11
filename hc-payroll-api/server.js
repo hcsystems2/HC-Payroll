@@ -40,6 +40,7 @@ async function makeStore() {
       async addDevice(d) { await pool.query('INSERT INTO devices(id,emp,pubkey,model,status) VALUES($1,$2,$3,$4,$5)', [d.id, d.emp, d.pubkey, d.model, d.status]); },
       async listDevices() { const r = await pool.query('SELECT id,emp,model,status,created_at FROM devices ORDER BY created_at DESC'); return r.rows; },
       async setDeviceStatus(id, status) { await pool.query('UPDATE devices SET status=$2 WHERE id=$1', [id, status]); },
+      async setDeviceEmp(id, emp) { await pool.query("UPDATE devices SET emp=$2, status='approved' WHERE id=$1", [id, emp]); },
       async setEnrol(emp, salt, hash, expires) { await pool.query('INSERT INTO enrol_codes(emp,salt,hash,expires,tries) VALUES($1,$2,$3,$4,0) ON CONFLICT(emp) DO UPDATE SET salt=$2,hash=$3,expires=$4,tries=0', [emp, salt, hash, expires]); },
       async getEnrol(emp) { const r = await pool.query('SELECT * FROM enrol_codes WHERE emp=$1', [emp]); return r.rows[0] || null; },
       async enrolTry(emp) { await pool.query('UPDATE enrol_codes SET tries=tries+1 WHERE emp=$1', [emp]); },
@@ -68,6 +69,7 @@ async function makeStore() {
     async addDevice(d) { db.devices.push(Object.assign({ created_at: new Date().toISOString() }, d)); flush(); },
     async listDevices() { return db.devices.map(d => ({ id: d.id, emp: d.emp, model: d.model, status: d.status, created_at: d.created_at })); },
     async setDeviceStatus(id, status) { const d = db.devices.find(x => x.id === id); if (d) { d.status = status; flush(); } },
+    async setDeviceEmp(id, emp) { const d = db.devices.find(x => x.id === id); if (d) { d.emp = emp; d.status = 'approved'; flush(); } },
     async setEnrol(emp, salt, hash, expires) { db.enrol[emp] = { emp, salt, hash, expires, tries: 0 }; flush(); },
     async getEnrol(emp) { return db.enrol[emp] || null; },
     async enrolTry(emp) { if (db.enrol[emp]) { db.enrol[emp].tries++; flush(); } },
@@ -196,9 +198,38 @@ async function cooldownLeft(store, emp, date, t) {
     const id = crypto.randomUUID(); await store.addDevice({ id, emp, pubkey: b.publicKey, model: String(b.model || '').slice(0, 80), status: 'approved' }); await store.delEnrol(emp);
     res.json({ ok: true, deviceId: id });
   });
+  // Open enrolment: the phone creates its fingerprint-locked key and registers WITHOUT a code. It stays 'pending' (cannot punch) until HR links it to an employee.
+  const enrolHits = new Map();
+  app.post('/api/device/enroll', async (req, res) => {
+    const b = req.body || {}; if (typeof b.publicKey !== 'string' || b.publicKey.length < 80 || b.publicKey.length > 400) return res.status(400).json({ error: 'invalid request' });
+    const ip = req.ip || '', h = (enrolHits.get(ip) || []).filter(t => Date.now() - t < 3600e3); if (h.length >= 10) return res.status(429).json({ error: 'too many requests, try later' });
+    const pend = (await store.listDevices()).filter(d => d.status === 'pending').length; if (pend >= 200) return res.status(429).json({ error: 'too many phones waiting for HR' });
+    h.push(Date.now()); enrolHits.set(ip, h);
+    const id = crypto.randomUUID(); await store.addDevice({ id, emp: '', pubkey: b.publicKey, model: String(b.model || '').slice(0, 80), status: 'pending' });
+    res.json({ ok: true, deviceId: id, code: id.slice(0, 6).toUpperCase() });
+  });
+  app.post('/api/devices/assign', adminOnly, async (req, res) => {   // HR links a waiting phone to an employee
+    const b = req.body || {}, emp = String(b.emp || '').trim().toUpperCase(); const d = await store.getDevice(String(b.id || ''));
+    if (!d) return res.status(404).json({ error: 'phone not found' });
+    const s = await store.getState(); if (!/^[A-Z0-9_-]{1,20}$/.test(emp) || (s && !(s.data.employees || []).some(e => e.id === emp))) return res.status(404).json({ error: 'employee not found' });
+    await store.setDeviceEmp(d.id, emp); res.json({ ok: true });
+  });
+  app.post('/api/device/status', async (req, res) => {   // phone asks whether HR has linked it yet
+    const d = await store.getDevice(String((req.body || {}).deviceId || '')); if (!d) return res.status(404).json({ error: 'phone not registered' });
+    const s = await store.getState(), e = d.emp && s && (s.data.employees || []).find(x => x.id === d.emp);
+    res.json({ status: d.status, linked: d.status === 'approved' && !!d.emp, name: e ? e.name : null, code: d.id.slice(0, 6).toUpperCase() });
+  });
+  app.post('/api/device/where', async (req, res) => {   // phone shows On-site / External site before scanning
+    const lat = Number((req.body || {}).lat), lng = Number((req.body || {}).lng); if (!Number.isFinite(lat) || !Number.isFinite(lng)) return res.json({ known: false });
+    const st = await store.getState(), S = st ? st.data : {}; if (!(S.sites || []).length) return res.json({ known: true, mode: 'OFFICE', site: 'Head office', inside: true, meters: 0 });
+    let near = null; for (const x of S.sites) { const dm = meters(lat, lng, x.lat, x.lng); if (!near || dm < near.d) near = { x, d: dm }; }
+    const inside = near.d <= near.x.radius; res.json({ known: true, mode: (!inside || near.x.kind === 'SITE') ? 'SITE' : 'OFFICE', site: near.x.name || near.x.id, inside, meters: Math.round(near.d) });
+  });
   app.post('/api/device/challenge', async (req, res) => {
-    const d = await store.getDevice(String((req.body || {}).deviceId || '')); if (!d || d.status !== 'approved') return res.status(403).json({ error: 'device not registered' });
-    const nonce = crypto.randomBytes(24).toString('base64url'); nonces.set(nonce, { dev: d.id, exp: Date.now() + 120000 });
+    const d = await store.getDevice(String((req.body || {}).deviceId || '')); if (d && d.status === 'pending') return res.status(403).json({ error: 'not linked to an employee yet', pending: true });
+    if (!d || d.status !== 'approved') return res.status(403).json({ error: 'device not registered' });
+    if (!d.emp) return res.status(403).json({ error: 'not linked to an employee yet', pending: true });
+    const nonce =crypto.randomBytes(24).toString('base64url'); nonces.set(nonce, { dev: d.id, exp: Date.now() + 120000 });
     res.json({ nonce });
   });
   app.post('/api/device/verify', async (req, res) => {   // step 1: signed challenge proves the fingerprint on a registered phone
