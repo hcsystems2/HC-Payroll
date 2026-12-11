@@ -54,6 +54,11 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   ok((await j('POST', '/api/device/challenge', { deviceId: o_en.d.deviceId })).s === 403, 'revoked phone cannot scan');
   await j('POST', '/api/devices/status', { id: dev, status: 'revoked' }, t);
   ok((await j('POST', '/api/device/challenge', { deviceId: dev })).s === 403, 'revoked phone cannot punch');
+  // approval sync: phone status reports approval and today's entries; stale desktop copy cannot un-approve
+  const o_st = await j('POST', '/api/device/status', { deviceId: o_en.d.deviceId }); ok(o_st.s === 200 && o_st.d.pending === false && Array.isArray(o_st.d.today), 'phone status reports pending flag and today list');
+  const o_up2 = (await j('GET', '/api/punches', null, t)).d.punches.find(x => x.id === o_up.id); ok(o_up2.method === 'phone-bio' && o_up2.status === 'approved', 'approval flips punch method to phone-bio');
+  const o_stt = (await j('GET', '/api/state', null, t)).d; o_stt.state.punches = [Object.assign({}, o_up2, { status: 'flagged' })]; await j('PUT', '/api/state', { state: o_stt.state }, t);
+  ok((await j('GET', '/api/punches', null, t)).d.punches.find(x => x.id === o_up.id).status === 'approved', 'stale desktop copy cannot un-approve');
   // clean-up tools: app data is never touched
   ok((await j('POST', '/api/devices/remove', { id: o_en.d.deviceId })).s === 401, 'remove phone needs admin');
   ok((await j('POST', '/api/devices/remove', { id: o_en.d.deviceId }, t)).s === 200, 'admin removes a phone');

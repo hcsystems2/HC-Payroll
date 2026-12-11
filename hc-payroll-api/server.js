@@ -153,7 +153,7 @@ async function cooldownLeft(store, emp, date, t) {
     // seed: if server has no punches yet, import the client's (demo) punches once
     let punches = server;
     if (!server.length && Array.isArray(st.punches) && st.punches.length) { for (const p of st.punches) await store.addPunch({ emp: p.emp, date: p.date, t: p.t, type: p.type, mode: p.mode, method: p.method, site: p.site, status: p.status, device: p.device, lat: null, lng: null }); punches = await store.listPunches(0); }
-    else for (const p of (st.punches || [])) { const sp = server.find(x => x.id === p.id); if (sp && sp.status !== p.status) await store.setPunchStatus(p.id, p.status); }
+    else for (const p of (st.punches || [])) { const sp = server.find(x => x.id === p.id); if (sp && sp.status !== p.status && !(p.status === 'flagged' && sp.status !== 'flagged')) await store.setPunchStatus(p.id, p.status); }
     const copy = Object.assign({}, st); delete copy.punches; delete copy.pid;
     await store.putState(copy);
     res.json({ ok: true, punches: punches.length });
@@ -231,7 +231,9 @@ async function cooldownLeft(store, emp, date, t) {
   app.post('/api/device/status', async (req, res) => {   // phone asks whether HR has linked it yet
     const d = await store.getDevice(String((req.body || {}).deviceId || '')); if (!d) return res.status(404).json({ error: 'phone not registered' });
     const s = await store.getState(), e = d.emp && s && (s.data.employees || []).find(x => x.id === d.emp);
-    res.json({ status: d.status, linked: d.status === 'approved' && !!d.emp, pending: !!d.claim, name: e ? e.name : null, code: d.id.slice(0, 6).toUpperCase() });
+    const who = d.claim ? d.claim.emp : d.emp, { date } = phNow();
+    const today = who ? (await store.listPunches(0)).filter(p => p.emp === who && p.date === date).map(p => ({ t: p.t, type: p.type, mode: p.mode, status: p.status })) : [];
+    res.json({ status: d.status, linked: d.status === 'approved' && !!d.emp, pending: !!d.claim, name: e ? e.name : null, code: d.id.slice(0, 6).toUpperCase(), today });
   });
   app.post('/api/device/where', async (req, res) => {   // phone shows On-site / External site before scanning
     const lat = Number((req.body || {}).lat), lng = Number((req.body || {}).lng); if (!Number.isFinite(lat) || !Number.isFinite(lng)) return res.json({ known: false });

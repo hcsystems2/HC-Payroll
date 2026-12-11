@@ -46,13 +46,16 @@
   };
   pull();
   if (cloudEmpty) setTimeout(function () { if (typeof save === 'function') save(); }, 4000); // first run: seed the empty cloud with this PC's data
-  setInterval(function () {            // pick up phone punches without overwriting local edits
+  function pollPunches() {            // pick up phone punches, and HR/phone approvals made in the cloud
     if (!token) return;
     var x = xhr('GET', '/api/punches?since=0', null, true);
     x.onload = function () { if (x.status !== 200 || typeof S === 'undefined' || !S) return;
       var p = JSON.parse(x.responseText).punches, have = {}; (S.punches || []).forEach(function (q) { have[q.id] = 1; });
+      var changed = false; p.forEach(function (q) { var l = (S.punches || []).find(function (z) { return z.id === q.id; }); if (l && (l.status !== q.status || l.method !== q.method)) { l.status = q.status; l.method = q.method; changed = true; } });   // cloud is the source of truth for phone punches
       var add = p.filter(function (q) { return !have[q.id]; });
+      if (changed && !add.length) { setItem.call(localStorage, KEY, JSON.stringify(S)); if (typeof render === 'function') render(); }
       if (add.length) { S.punches = (S.punches || []).concat(add); S.pid = Math.max.apply(null, S.punches.map(function (q) { return q.id; })) + 1; setItem.call(localStorage, KEY, JSON.stringify(S)); if (typeof render === 'function') render(); } };
     x.send();
-  }, 20000);
+  }
+  window.hcPollPunches = pollPunches; setInterval(pollPunches, 10000);
 })();
