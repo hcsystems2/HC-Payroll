@@ -25,6 +25,7 @@ async function makeStore() {
       CREATE TABLE IF NOT EXISTS punches (id bigserial PRIMARY KEY, emp text NOT NULL, date text NOT NULL, t text NOT NULL, type text NOT NULL, mode text, method text, site text, status text, device text, lat double precision, lng double precision, created_at timestamptz NOT NULL DEFAULT now());
       CREATE INDEX IF NOT EXISTS punches_emp_date ON punches(emp, date);
       CREATE TABLE IF NOT EXISTS devices (id text PRIMARY KEY, emp text NOT NULL, pubkey text NOT NULL, model text, status text NOT NULL DEFAULT 'approved', created_at timestamptz NOT NULL DEFAULT now(), claim jsonb);
+      ALTER TABLE punches ADD COLUMN IF NOT EXISTS city text;
       ALTER TABLE devices ADD COLUMN IF NOT EXISTS claim jsonb;
       ALTER TABLE devices ADD COLUMN IF NOT EXISTS last_claim jsonb;
       CREATE TABLE IF NOT EXISTS enrol_codes (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, expires timestamptz NOT NULL, tries int NOT NULL DEFAULT 0);
@@ -38,6 +39,7 @@ async function makeStore() {
       async putState(d) { await pool.query('INSERT INTO app_state(id,data,updated_at) VALUES(1,$1,now()) ON CONFLICT(id) DO UPDATE SET data=$1, updated_at=now()', [d]); },
       async listPunches(since) { const r = await pool.query('SELECT * FROM punches WHERE id>$1 ORDER BY id', [since || 0]); return r.rows.map(rowToPunch); },
       async addPunch(p) { const r = await pool.query('INSERT INTO punches(emp,date,t,type,mode,method,site,status,device,lat,lng) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *', [p.emp, p.date, p.t, p.type, p.mode, p.method, p.site, p.status, p.device, p.lat, p.lng]); return rowToPunch(r.rows[0]); },
+      async setPunchCity(id, city) { await pool.query('UPDATE punches SET city=$2 WHERE id=$1', [id, city]); },
       async setPunchStatus(id, status, method) { await pool.query('UPDATE punches SET status=$2, method=COALESCE($3, method) WHERE id=$1', [id, status, method || null]); },
       async lastPunch(emp, date) { const r = await pool.query('SELECT * FROM punches WHERE emp=$1 AND date=$2 ORDER BY id DESC LIMIT 1', [emp, date]); return r.rows[0] ? rowToPunch(r.rows[0]) : null; },
       async getDevice(id) { const r = await pool.query('SELECT * FROM devices WHERE id=$1', [id]); return r.rows[0] || null; },
@@ -71,6 +73,7 @@ async function makeStore() {
     async putState(d) { db.state = d; db.updated = new Date().toISOString(); flush(); },
     async listPunches(since) { return db.punches.filter(p => p.id > (since || 0)); },
     async addPunch(p) { const q = Object.assign({}, p, { id: db.nid++ }); db.punches.push(q); flush(); return q; },
+    async setPunchCity(id, city) { const p = db.punches.find(x => x.id === id); if (p) { p.city = city; flush(); } },
     async setPunchStatus(id, status, method) { const p = db.punches.find(x => x.id === id); if (p) { p.status = status; if (method) p.method = method; flush(); } },
     async lastPunch(emp, date) { const a = db.punches.filter(p => p.emp === emp && p.date === date); return a[a.length - 1] || null; },
     async getDevice(id) { return db.devices.find(d => d.id === id) || null; },
@@ -90,7 +93,7 @@ async function makeStore() {
     async pinOk(emp) { const p = db.pins[emp]; if (p) { p.tries = 0; p.locked_until = null; flush(); } },
   };
 }
-function rowToPunch(r) { return { id: Number(r.id), emp: r.emp, date: r.date, t: r.t, type: r.type, mode: r.mode, method: r.method, site: r.site, status: r.status, device: r.device, lat: r.lat, lng: r.lng }; }
+function rowToPunch(r) { return { id: Number(r.id), emp: r.emp, date: r.date, t: r.t, type: r.type, mode: r.mode, method: r.method, site: r.site, status: r.status, device: r.device, lat: r.lat, lng: r.lng, city: r.city || null }; }
 
 // ---------- auth ----------
 const sign = s => crypto.createHmac('sha256', TOKEN_SECRET).update(s).digest('base64url');
@@ -339,6 +342,7 @@ async function cooldownLeft(store, emp, date, t, type) {   // only repeating the
     const siteFlag = status === 'flagged';
     if (ses.unverified) status = 'flagged';   // phone not approved by HR yet: still recorded, waits for approval
     const p = await store.addPunch({ emp: ses.emp, date, t, type: b.type, mode, method: ses.unverified ? 'phone-bio-unverified' : 'phone-bio', site, status, device: ses.dev, lat: gps ? lat : null, lng: gps ? lng : null });
+    if (gps) cityOf(lat, lng).then(c => c && store.setPunchCity(p.id, c)).catch(() => { });   // city lookup after replying, so the phone is never kept waiting
     res.json({ ok: true, type: p.type, t: p.t, date: p.date, mode: p.mode, flagged: status === 'flagged', unverified: !!ses.unverified, reason: ses.unverified ? 'phone' : siteFlag ? 'location' : '' });
   });
 
