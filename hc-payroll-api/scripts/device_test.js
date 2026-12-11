@@ -8,7 +8,7 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
 (async () => {
   await new Promise(r => setTimeout(r, 1200));
   const t = (await j('POST', '/api/login', { username: 'Admin', password: 'test-pass' })).d.token;
-  await j('PUT', '/api/state', { state: { v: 1, employees: [{ id: 'E01', name: 'Maria Santos' }], punches: [], sites: [{ id: 'HQ', name: 'HQ', lat: 14.6, lng: 121, radius: 150, kind: 'OFFICE' }], policy: { requireTravelPass: true, punchCooldownMin: 10 }, travel: [] } }, t);
+  await j('PUT', '/api/state', { state: { v: 1, employees: [{ id: 'E01', name: 'Maria Santos' }, { id: 'E02', name: 'Reyes, Ana B.' }], punches: [], sites: [{ id: 'HQ', name: 'HQ', lat: 14.6, lng: 121, radius: 150, kind: 'OFFICE' }], policy: { requireTravelPass: true, punchCooldownMin: 10 }, travel: [] } }, t);
   const kp = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); const pub = kp.publicKey.export({ type: 'spki', format: 'der' }).toString('base64');
   const sign = d => crypto.sign('sha256', Buffer.from(d), kp.privateKey).toString('base64');
   ok((await j('POST', '/api/device/register', { emp: 'E01', code: '12345678', publicKey: pub, model: 'T' })).s === 401, 'register without admin code rejected');
@@ -33,7 +33,7 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   const en = await j('POST', '/api/device/enroll', { publicKey: pub2, model: 'Open Phone' }); ok(en.s === 200 && en.d.deviceId && en.d.code, 'phone enrols without a code');
   const ch0 = await j('POST', '/api/device/challenge', { deviceId: en.d.deviceId }); ok(ch0.s === 200 && ch0.d.nonce, 'unlinked phone gets a challenge (fingerprint is checked first)');
   const sg0 = crypto.sign('sha256', Buffer.from('hc-verify|' + ch0.d.nonce), kp2.privateKey).toString('base64');
-  const v0 = await j('POST', '/api/device/verify', { deviceId: en.d.deviceId, nonce: ch0.d.nonce, signature: sg0 }); ok(v0.s === 200 && v0.d.needsName && v0.d.claimToken && v0.d.people.some(x => x.id === 'E01'), 'first scan asks who you are (no HR step)');
+  const v0 = await j('POST', '/api/device/verify', { deviceId: en.d.deviceId, nonce: ch0.d.nonce, signature: sg0 }); ok(v0.s === 200 && v0.d.needsName && v0.d.claimToken && v0.d.people.some(x => x.id === 'E02') && !v0.d.people.some(x => x.id === 'E01'), 'first scan asks who you are (no HR step)');
   ok((await j('POST', '/api/device/status', { deviceId: en.d.deviceId })).d.linked === false, 'phone sees it is not linked yet');
   ok((await j('POST', '/api/devices/assign', { id: en.d.deviceId, emp: 'E01' })).s === 401, 'assign needs admin');
   ok((await j('POST', '/api/devices/assign', { id: en.d.deviceId, emp: 'NOPE' }, t)).s === 404, 'assign rejects unknown employee');
@@ -50,8 +50,9 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   ok(v3.s === 200 && v3.d.needsName, 'new phone: fingerprint ok, asks name');
   ok((await j('POST', '/api/device/claim', { claimToken: 'bad', emp: 'E01' })).s === 401, 'claim needs a valid scan');
   ok((await j('POST', '/api/device/claim', { claimToken: v3.d.claimToken, emp: 'NOPE' })).s === 404, 'claim rejects unknown employee');
-  const cl = await j('POST', '/api/device/claim', { claimToken: v3.d.claimToken, emp: 'E01' }); ok(cl.s === 200 && cl.d.token && cl.d.name === 'Maria', 'claim links the phone and unlocks Time In/Out');
-  ok((await j('POST', '/api/device/claim', { claimToken: v3.d.claimToken, emp: 'E01' })).s === 401, 'claim token is single use');
+  ok((await j('POST', '/api/device/claim', { claimToken: v3.d.claimToken, emp: 'E01' })).s === 409, 'employee who already has a phone cannot be claimed again');
+  const cl = await j('POST', '/api/device/claim', { claimToken: v3.d.claimToken, emp: 'E02' }); ok(cl.s === 200 && cl.d.token && cl.d.name === 'Ana', 'claim links the phone and unlocks Time In/Out');
+  ok((await j('POST', '/api/device/claim', { claimToken: v3.d.claimToken, emp: 'E02' })).s === 401, 'claim token is single use');
   await j('POST', '/api/devices/status', { id: dev, status: 'revoked' }, t);
   ok((await j('POST', '/api/device/challenge', { deviceId: dev })).s === 403, 'revoked phone cannot punch');
   console.log(fail ? fail + ' FAILED' : 'ALL PASSED'); srv.kill(); try { fs.unlinkSync(data); } catch (e) { } process.exit(fail ? 1 : 0);

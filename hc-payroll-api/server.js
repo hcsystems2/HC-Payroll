@@ -243,7 +243,8 @@ async function cooldownLeft(store, emp, date, t) {
     const d = await store.getDevice(n.dev); if (!d || (d.status !== 'approved' && d.status !== 'pending')) return res.status(403).json({ error: 'device not registered' });
     if (!verifySig(d.pubkey, 'hc-verify|' + b.nonce, String(b.signature || ''))) return res.status(401).json({ error: 'fingerprint not accepted' });
     if (d.status !== 'approved' || !d.emp) {   // first scan on this phone: the fingerprint is proven, now the employee says who they are (no HR step)
-      const st0 = await store.getState(), emps = st0 ? (st0.data.employees || []).filter(e => e.active !== false) : [];
+      const st0 = await store.getState(), taken = new Set((await store.listDevices()).filter(x => x.status === 'approved' && x.emp).map(x => x.emp));   // one phone per employee
+      const emps = st0 ? (st0.data.employees || []).filter(e => e.active !== false && !taken.has(e.id)) : [];
       const ct = crypto.randomBytes(24).toString('base64url'); claims.set(ct, { dev: d.id, exp: Date.now() + 300000 });
       const label = e => { const n = String(e.name || '').trim(), sur = n.includes(',') ? n.split(',')[0].trim() : n.split(/\s+/).slice(-1)[0]; return shortName(e) + (sur && sur.toLowerCase() !== shortName(e).toLowerCase() ? ' ' + sur.charAt(0).toUpperCase() + '.' : ''); };
       return res.json({ needsName: true, claimToken: ct, people: emps.map(e => ({ id: e.id, label: label(e) })).sort((a, b) => a.label.localeCompare(b.label)) });
@@ -262,6 +263,7 @@ async function cooldownLeft(store, emp, date, t) {
     const d = await store.getDevice(c.dev); if (!d || d.status !== 'pending') return res.status(403).json({ error: 'device not registered' });
     const emp = String(b.emp || '').trim().toUpperCase(), st = await store.getState();
     if (!st || !(st.data.employees || []).some(e => e.id === emp)) return res.status(404).json({ error: 'employee not found' });
+    if ((await store.listDevices()).some(x => x.status === 'approved' && x.emp === emp)) return res.status(409).json({ error: 'That employee already has a phone. Ask HR to release it first.' });
     claims.delete(b.claimToken);
     await store.setDeviceEmp(d.id, emp); d.emp = emp; d.status = 'approved';
     res.json(await scanResult(d));
