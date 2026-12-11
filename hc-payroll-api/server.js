@@ -175,6 +175,11 @@ async function cooldownLeft(store, emp, date, t) {
   const sweep = () => { const n = Date.now(); for (const [k, v] of nonces) if (v.exp < n) nonces.delete(k); for (const [k, v] of sessions) if (v.exp < n) sessions.delete(k); };
   setInterval(sweep, 60000).unref();
   const toPem = b64 => '-----BEGIN PUBLIC KEY-----\n' + b64.match(/.{1,64}/g).join('\n') + '\n-----END PUBLIC KEY-----\n';
+  function shortName(e) {   // old-app rule: Alias, else first name
+    const al = String(e.alias || '').trim(); if (al) return al;
+    const n = String(e.name || '').trim(); const f = n.includes(',') ? ((n.split(',')[1] || '').trim().split(/\s+/)[0] || n.split(',')[0].trim()) : n.split(/\s+/)[0];
+    return f ? f.charAt(0).toUpperCase() + f.slice(1).toLowerCase() : e.id;
+  }
   function verifySig(pubB64, data, sigB64) { try { return crypto.verify('sha256', Buffer.from(data), toPem(pubB64), Buffer.from(sigB64, 'base64')); } catch (e) { return false; } }
 
   app.post('/api/devices/enrol-code', adminOnly, async (req, res) => {   // admin: one-time code to register one employee's phone
@@ -242,7 +247,7 @@ async function cooldownLeft(store, emp, date, t) {
     const { date } = phNow(); const last = await store.lastPunch(d.emp, date); const token = crypto.randomBytes(24).toString('base64url');
     sessions.set(token, { emp: d.emp, dev: d.id, exp: Date.now() + 60000 });
     const today = (await store.listPunches(0)).filter(p => p.emp === d.emp && p.date === date).map(p => ({ t: p.t, type: p.type, mode: p.mode, status: p.status }));
-    res.json({ token, name: e ? e.name : d.emp, emp: d.emp, next: last && last.type === 'IN' ? 'OUT' : 'IN', today, validSeconds: 60 });
+    res.json({ token, name: e ? shortName(e) : d.emp, emp: d.emp, next: last && last.type === 'IN' ? 'OUT' : 'IN', today, validSeconds: 60 });
   });
   app.post('/api/device/punch', async (req, res) => {   // step 2: choose IN/OUT within 60 s of the scan
     const b = req.body || {}, ses = sessions.get(String(b.token || ''));
