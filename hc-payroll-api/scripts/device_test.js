@@ -27,7 +27,10 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   const p = await j('POST', '/api/device/punch', { token: v.d.token, type: 'IN', lat: 14.6, lng: 121 }); ok(p.s === 200 && p.d.mode === 'OFFICE' && !p.d.flagged, 'punch IN inside office');
   ok((await j('POST', '/api/device/punch', { token: v.d.token, type: 'OUT' })).s === 401, 'session token single use');
   ch = (await j('POST', '/api/device/challenge', { deviceId: dev })).d.nonce; const v2 = await j('POST', '/api/device/verify', { deviceId: dev, nonce: ch, signature: sign('hc-verify|' + ch) });
-  ok((await j('POST', '/api/device/punch', { token: v2.d.token, type: 'OUT', lat: 14.6, lng: 121 })).s === 429, 'cooldown blocks next punch');
+  ok((await j('POST', '/api/device/punch', { token: v2.d.token, type: 'OUT', lat: 14.6, lng: 121 })).s === 200, 'Time Out right after Time In is allowed');
+  const scanAgain = async () => { const c = (await j('POST', '/api/device/challenge', { deviceId: dev })).d.nonce; return j('POST', '/api/device/verify', { deviceId: dev, nonce: c, signature: sign('hc-verify|' + c) }); };
+  ok((await j('POST', '/api/device/punch', { token: (await scanAgain()).d.token, type: 'IN', lat: 14.6, lng: 121 })).s === 200, 'Time In right after Time Out is allowed');
+  const dup = await j('POST', '/api/device/punch', { token: (await scanAgain()).d.token, type: 'IN', lat: 14.6, lng: 121 }); ok(dup.s === 429 && /Time In already recorded/.test(dup.d.error), 'repeating Time In is blocked (cooldown)');
   // ---- open enrolment: fingerprint gate -> type your name -> still records Time In/Out -> HR approves ----
   const mk = () => { const kp = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); return { kp, pub: kp.publicKey.export({ type: 'spki', format: 'der' }).toString('base64') }; };
   const scan = async (id, kp, extra) => { const nn = (await j('POST', '/api/device/challenge', { deviceId: id })).d.nonce; const sg = crypto.sign('sha256', Buffer.from('hc-verify|' + nn), kp.privateKey).toString('base64'); return j('POST', '/api/device/verify', Object.assign({ deviceId: id, nonce: nn, signature: sg }, extra || {})); };

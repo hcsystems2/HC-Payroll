@@ -110,9 +110,9 @@ function meters(a, b, c, d) { const R = 6371000, r = x => x * Math.PI / 180, dl 
 function mergePunches(clientP, serverP) { const m = new Map(serverP.map(p => [p.id, p])); (clientP || []).forEach(p => { if (m.has(p.id)) m.set(p.id, Object.assign({}, m.get(p.id), { status: p.status })); }); return [...m.values()].sort((a, b) => a.id - b.id); }
 
 // same-employee cooldown (minutes) from the app policy; blocks accidental double scans
-async function cooldownLeft(store, emp, date, t) {
+async function cooldownLeft(store, emp, date, t, type) {   // only repeating the SAME action (IN after IN) is blocked; IN then OUT is always allowed
   const st = await store.getState(); const gap = Number(process.env.PUNCH_COOLDOWN_MIN || (st && st.data.policy && st.data.policy.punchCooldownMin) || 10);
-  if (!gap || gap <= 0) return 0; const last = await store.lastPunch(emp, date); if (!last) return 0;
+  if (!gap || gap <= 0) return 0; const last = await store.lastPunch(emp, date); if (!last) return 0; if (type && last.type !== type) return 0;
   const toM = x => Number(x.slice(0, 2)) * 60 + Number(x.slice(3, 5)); const diff = toM(t) - toM(last.t);
   return diff >= 0 && diff < gap ? gap - diff : 0;
 }
@@ -164,7 +164,7 @@ async function cooldownLeft(store, emp, date, t) {
   app.post('/api/punch/kiosk', adminOnly, async (req, res) => {
     const b = req.body || {}; const emp = String(b.emp || '').trim().toUpperCase();
     if (!/^[A-Z0-9_-]{1,20}$/.test(emp) || !/^\d{4}-\d\d-\d\d$/.test(b.date || '') || !/^\d\d:\d\d$/.test(b.t || '') || !['IN', 'OUT'].includes(b.type)) return res.status(400).json({ error: 'invalid punch' });
-    const wait = await cooldownLeft(store, emp, b.date, b.t); if (wait) return res.status(429).json({ error: 'already punched, try again in ' + wait + ' min' });
+    const wait = await cooldownLeft(store, emp, b.date, b.t, b.type); if (wait) return res.status(429).json({ error: 'already punched, try again in ' + wait + ' min' });
     const p = await store.addPunch({ emp, date: b.date, t: b.t, type: b.type, mode: b.mode === 'SITE' ? 'SITE' : 'OFFICE', method: ['reader', 'manual', 'fp', 'face'].includes(b.method) ? b.method : 'reader', site: String(b.site || 'HQ').slice(0, 20), status: b.status === 'flagged' ? 'flag' : 'ok', device: 'kiosk', lat: null, lng: null });
     res.json({ ok: true, punch: p });
   });
@@ -325,8 +325,8 @@ async function cooldownLeft(store, emp, date, t) {
     if (!['IN', 'OUT'].includes(b.type)) return res.status(400).json({ error: 'type' });
     if (b.lat == null || b.lng == null || !Number.isFinite(Number(b.lat)) || !Number.isFinite(Number(b.lng))) return res.status(400).json({ error: 'Location is required to Time In/Out' });   // phone must send its location
     sessions.delete(b.token);
-    const { date, t } = phNow(); const wait = await cooldownLeft(store, ses.emp, date, t);
-    if (wait) return res.status(429).json({ error: 'Already recorded. Try again in ' + wait + ' min' });
+    const { date, t } = phNow(); const wait = await cooldownLeft(store, ses.emp, date, t, b.type);
+    if (wait) return res.status(429).json({ error: 'Time ' + (b.type === 'OUT' ? 'Out' : 'In') + ' already recorded. Try again in ' + wait + ' min' });
     const lat = Number(b.lat), lng = Number(b.lng), gps = b.lat != null && b.lng != null && Number.isFinite(lat) && Number.isFinite(lng);
     const st = await store.getState(), S = st ? st.data : {}; let mode = 'OFFICE', status = 'ok', site = 'HQ';
     if (!gps) status = 'flagged';
@@ -361,7 +361,7 @@ async function cooldownLeft(store, emp, date, t) {
     const s = await store.getState(); const known = s && (s.data.employees || []).some(e => e.id === emp);
     if (s && !known) return res.status(404).json({ error: 'employee not found' });
     const { date, t } = phNow(); const last = await store.lastPunch(emp, date);
-    const wait = await cooldownLeft(store, emp, date, t); if (wait) return res.status(429).json({ error: 'already punched, try again in ' + wait + ' min' });
+    const wait = await cooldownLeft(store, emp, date, t, req.body && req.body.type); if (wait) return res.status(429).json({ error: 'already punched, try again in ' + wait + ' min' });
     const type = last && last.type === 'IN' ? 'OUT' : 'IN';
     const lat = Number(b.lat), lng = Number(b.lng), hasGps = Number.isFinite(lat) && Number.isFinite(lng) && b.lat !== null;
     let status = 'ok', mode = ['OFFICE', 'SITE'].includes(b.mode) ? b.mode : 'OFFICE';
