@@ -248,6 +248,7 @@ async function cooldownLeft(store, emp, date, t) {
     const b = req.body || {}, ses = sessions.get(String(b.token || ''));
     if (!ses || ses.exp < Date.now()) return res.status(401).json({ error: 'scan again' });
     if (!['IN', 'OUT'].includes(b.type)) return res.status(400).json({ error: 'type' });
+    if (b.lat == null || b.lng == null || !Number.isFinite(Number(b.lat)) || !Number.isFinite(Number(b.lng))) return res.status(400).json({ error: 'Location is required to Time In/Out' });   // phone must send its location
     sessions.delete(b.token);
     const { date, t } = phNow(); const wait = await cooldownLeft(store, ses.emp, date, t);
     if (wait) return res.status(429).json({ error: 'Already recorded. Try again in ' + wait + ' min' });

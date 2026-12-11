@@ -38,7 +38,8 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   ok((await j('POST', '/api/devices/assign', { id: en.d.deviceId, emp: 'E01' }, t)).s === 200, 'HR links phone to employee');
   const st2 = (await j('POST', '/api/device/status', { deviceId: en.d.deviceId })).d; ok(st2.linked && st2.name === 'Maria Santos', 'phone now linked');
   const ch2 = (await j('POST', '/api/device/challenge', { deviceId: en.d.deviceId })).d.nonce; const sg2 = crypto.sign('sha256', Buffer.from('hc-verify|' + ch2), kp2.privateKey).toString('base64');
-  ok((await j('POST', '/api/device/verify', { deviceId: en.d.deviceId, nonce: ch2, signature: sg2 })).s === 200, 'linked phone scans');
+  const vv = await j('POST', '/api/device/verify', { deviceId: en.d.deviceId, nonce: ch2, signature: sg2 }); ok(vv.s === 200, 'linked phone scans');
+  ok((await j('POST', '/api/device/punch', { token: vv.d.token, type: 'IN' })).s === 400, 'Time In/Out without location rejected');
   const wh = await j('POST', '/api/device/where', { lat: 14.6, lng: 121 }); ok(wh.s === 200 && wh.d.known && wh.d.mode === 'OFFICE', 'where: inside office');
   await j('POST', '/api/devices/status', { id: dev, status: 'revoked' }, t);
   ok((await j('POST', '/api/device/challenge', { deviceId: dev })).s === 403, 'revoked phone cannot punch');
