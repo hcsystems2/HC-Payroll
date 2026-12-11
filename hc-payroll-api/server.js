@@ -226,9 +226,8 @@ async function cooldownLeft(store, emp, date, t) {
     const inside = near.d <= near.x.radius; res.json({ known: true, mode: (!inside || near.x.kind === 'SITE') ? 'SITE' : 'OFFICE', site: near.x.name || near.x.id, inside, meters: Math.round(near.d) });
   });
   app.post('/api/device/challenge', async (req, res) => {
-    const d = await store.getDevice(String((req.body || {}).deviceId || '')); if (d && d.status === 'pending') return res.status(403).json({ error: 'not linked to an employee yet', pending: true });
-    if (!d || d.status !== 'approved') return res.status(403).json({ error: 'device not registered' });
-    if (!d.emp) return res.status(403).json({ error: 'not linked to an employee yet', pending: true });
+    const d = await store.getDevice(String((req.body || {}).deviceId || ''));   // unlinked ('pending') phones still get a challenge so the fingerprint is checked first; /verify then says it is not linked
+    if (!d || (d.status !== 'approved' && d.status !== 'pending')) return res.status(403).json({ error: 'device not registered' });
     const nonce =crypto.randomBytes(24).toString('base64url'); nonces.set(nonce, { dev: d.id, exp: Date.now() + 120000 });
     res.json({ nonce });
   });
@@ -236,8 +235,9 @@ async function cooldownLeft(store, emp, date, t) {
     const b = req.body || {}, n = nonces.get(String(b.nonce || ''));
     if (!n || n.dev !== b.deviceId || n.exp < Date.now()) return res.status(401).json({ error: 'challenge expired, try again' });
     nonces.delete(b.nonce);
-    const d = await store.getDevice(n.dev); if (!d || d.status !== 'approved') return res.status(403).json({ error: 'device not registered' });
+    const d = await store.getDevice(n.dev); if (!d || (d.status !== 'approved' && d.status !== 'pending')) return res.status(403).json({ error: 'device not registered' });
     if (!verifySig(d.pubkey, 'hc-verify|' + b.nonce, String(b.signature || ''))) return res.status(401).json({ error: 'fingerprint not accepted' });
+    if (d.status !== 'approved' || !d.emp) return res.status(403).json({ error: 'not linked to an employee yet', pending: true });
     const st = await store.getState(); const e = st && (st.data.employees || []).find(x => x.id === d.emp);
     const { date } = phNow(); const last = await store.lastPunch(d.emp, date); const token = crypto.randomBytes(24).toString('base64url');
     sessions.set(token, { emp: d.emp, dev: d.id, exp: Date.now() + 60000 });

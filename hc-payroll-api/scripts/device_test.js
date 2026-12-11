@@ -31,7 +31,9 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   // open enrolment: phone registers with no code, waits for HR, HR links it
   const kp2 = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); const pub2 = kp2.publicKey.export({ type: 'spki', format: 'der' }).toString('base64');
   const en = await j('POST', '/api/device/enroll', { publicKey: pub2, model: 'Open Phone' }); ok(en.s === 200 && en.d.deviceId && en.d.code, 'phone enrols without a code');
-  const ch0 = await j('POST', '/api/device/challenge', { deviceId: en.d.deviceId }); ok(ch0.s === 403 && ch0.d.pending, 'unlinked phone cannot scan');
+  const ch0 = await j('POST', '/api/device/challenge', { deviceId: en.d.deviceId }); ok(ch0.s === 200 && ch0.d.nonce, 'unlinked phone gets a challenge (fingerprint is checked first)');
+  const sg0 = crypto.sign('sha256', Buffer.from('hc-verify|' + ch0.d.nonce), kp2.privateKey).toString('base64');
+  const v0 = await j('POST', '/api/device/verify', { deviceId: en.d.deviceId, nonce: ch0.d.nonce, signature: sg0 }); ok(v0.s === 403 && v0.d.pending, 'unlinked phone cannot Time In/Out');
   ok((await j('POST', '/api/device/status', { deviceId: en.d.deviceId })).d.linked === false, 'phone sees it is not linked yet');
   ok((await j('POST', '/api/devices/assign', { id: en.d.deviceId, emp: 'E01' })).s === 401, 'assign needs admin');
   ok((await j('POST', '/api/devices/assign', { id: en.d.deviceId, emp: 'NOPE' }, t)).s === 404, 'assign rejects unknown employee');
