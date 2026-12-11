@@ -24,7 +24,8 @@ async function makeStore() {
     await pool.query(`CREATE TABLE IF NOT EXISTS app_state (id int PRIMARY KEY, data jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
       CREATE TABLE IF NOT EXISTS punches (id bigserial PRIMARY KEY, emp text NOT NULL, date text NOT NULL, t text NOT NULL, type text NOT NULL, mode text, method text, site text, status text, device text, lat double precision, lng double precision, created_at timestamptz NOT NULL DEFAULT now());
       CREATE INDEX IF NOT EXISTS punches_emp_date ON punches(emp, date);
-      CREATE TABLE IF NOT EXISTS devices (id text PRIMARY KEY, emp text NOT NULL, pubkey text NOT NULL, model text, status text NOT NULL DEFAULT 'approved', created_at timestamptz NOT NULL DEFAULT now());
+      CREATE TABLE IF NOT EXISTS devices (id text PRIMARY KEY, emp text NOT NULL, pubkey text NOT NULL, model text, status text NOT NULL DEFAULT 'approved', created_at timestamptz NOT NULL DEFAULT now(), claim jsonb);
+      ALTER TABLE devices ADD COLUMN IF NOT EXISTS claim jsonb;
       CREATE TABLE IF NOT EXISTS enrol_codes (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, expires timestamptz NOT NULL, tries int NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS employee_pins (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, tries int NOT NULL DEFAULT 0, locked_until timestamptz);`);
     return {
@@ -38,7 +39,9 @@ async function makeStore() {
       async lastPunch(emp, date) { const r = await pool.query('SELECT * FROM punches WHERE emp=$1 AND date=$2 ORDER BY id DESC LIMIT 1', [emp, date]); return r.rows[0] ? rowToPunch(r.rows[0]) : null; },
       async getDevice(id) { const r = await pool.query('SELECT * FROM devices WHERE id=$1', [id]); return r.rows[0] || null; },
       async addDevice(d) { await pool.query('INSERT INTO devices(id,emp,pubkey,model,status) VALUES($1,$2,$3,$4,$5)', [d.id, d.emp, d.pubkey, d.model, d.status]); },
-      async listDevices() { const r = await pool.query('SELECT id,emp,model,status,created_at FROM devices ORDER BY created_at DESC'); return r.rows; },
+      async listDevices() { const r = await pool.query('SELECT id,emp,model,status,created_at,claim FROM devices ORDER BY created_at DESC'); return r.rows; },
+      async setDeviceClaim(id, claim) { await pool.query('UPDATE devices SET claim=$2 WHERE id=$1', [id, claim ? JSON.stringify(claim) : null]); },
+      async approveDeviceClaim(id) { await pool.query("UPDATE devices SET emp=claim->>'emp', claim=NULL, status='approved' WHERE id=$1 AND claim IS NOT NULL", [id]); },
       async setDeviceStatus(id, status) { await pool.query('UPDATE devices SET status=$2 WHERE id=$1', [id, status]); },
       async setDeviceEmp(id, emp) { await pool.query("UPDATE devices SET emp=$2, status='approved' WHERE id=$1", [id, emp]); },
       async setEnrol(emp, salt, hash, expires) { await pool.query('INSERT INTO enrol_codes(emp,salt,hash,expires,tries) VALUES($1,$2,$3,$4,0) ON CONFLICT(emp) DO UPDATE SET salt=$2,hash=$3,expires=$4,tries=0', [emp, salt, hash, expires]); },
@@ -67,7 +70,9 @@ async function makeStore() {
     async lastPunch(emp, date) { const a = db.punches.filter(p => p.emp === emp && p.date === date); return a[a.length - 1] || null; },
     async getDevice(id) { return db.devices.find(d => d.id === id) || null; },
     async addDevice(d) { db.devices.push(Object.assign({ created_at: new Date().toISOString() }, d)); flush(); },
-    async listDevices() { return db.devices.map(d => ({ id: d.id, emp: d.emp, model: d.model, status: d.status, created_at: d.created_at })); },
+    async listDevices() { return db.devices.map(d => ({ id: d.id, emp: d.emp, model: d.model, status: d.status, created_at: d.created_at, claim: d.claim || null })); },
+    async setDeviceClaim(id, claim) { const d = db.devices.find(x => x.id === id); if (d) { d.claim = claim || null; flush(); } },
+    async approveDeviceClaim(id) { const d = db.devices.find(x => x.id === id); if (d && d.claim) { d.emp = d.claim.emp; d.claim = null; d.status = 'approved'; flush(); } },
     async setDeviceStatus(id, status) { const d = db.devices.find(x => x.id === id); if (d) { d.status = status; flush(); } },
     async setDeviceEmp(id, emp) { const d = db.devices.find(x => x.id === id); if (d) { d.emp = emp; d.status = 'approved'; flush(); } },
     async setEnrol(emp, salt, hash, expires) { db.enrol[emp] = { emp, salt, hash, expires, tries: 0 }; flush(); },
@@ -242,31 +247,63 @@ async function cooldownLeft(store, emp, date, t) {
     nonces.delete(b.nonce);
     const d = await store.getDevice(n.dev); if (!d || (d.status !== 'approved' && d.status !== 'pending')) return res.status(403).json({ error: 'device not registered' });
     if (!verifySig(d.pubkey, 'hc-verify|' + b.nonce, String(b.signature || ''))) return res.status(401).json({ error: 'fingerprint not accepted' });
-    if (d.status !== 'approved' || !d.emp) {   // first scan on this phone: the fingerprint is proven, now the employee says who they are (no HR step)
-      const st0 = await store.getState(), taken = new Set((await store.listDevices()).filter(x => x.status === 'approved' && x.emp).map(x => x.emp));   // one phone per employee
-      const emps = st0 ? (st0.data.employees || []).filter(e => e.active !== false && !taken.has(e.id)) : [];
-      const ct = crypto.randomBytes(24).toString('base64url'); claims.set(ct, { dev: d.id, exp: Date.now() + 300000 });
-      const label = e => { const n = String(e.name || '').trim(), sur = n.includes(',') ? n.split(',')[0].trim() : n.split(/\s+/).slice(-1)[0]; return shortName(e) + (sur && sur.toLowerCase() !== shortName(e).toLowerCase() ? ' ' + sur.charAt(0).toUpperCase() + '.' : ''); };
-      return res.json({ needsName: true, claimToken: ct, people: emps.map(e => ({ id: e.id, label: label(e) })).sort((a, b) => a.label.localeCompare(b.label)) });
-    }
-    res.json(await scanResult(d));
+    const rename = b.rename === true;
+    if (!rename && d.status === 'approved' && d.emp && !d.claim) return res.json(await scanResult(d, d.emp, false));
+    if (!rename && d.claim) return res.json(await scanResult(d, d.claim.emp, true));   // name typed, waiting for HR: Time In/Out still recorded (unverified)
+    // fingerprint is proven (this is the gateway); now the person types their name. No list of names is ever sent to the phone.
+    const ct = crypto.randomBytes(24).toString('base64url'); claims.set(ct, { dev: d.id, exp: Date.now() + 300000, tries: 0 });
+    return res.json({ needsName: true, claimToken: ct });
   });
-  async function scanResult(d) {
-    const st = await store.getState(); const e = st && (st.data.employees || []).find(x => x.id === d.emp);
-    const { date } = phNow(); const last = await store.lastPunch(d.emp, date); const token = crypto.randomBytes(24).toString('base64url');
-    sessions.set(token, { emp: d.emp, dev: d.id, exp: Date.now() + 60000 });
-    const today = (await store.listPunches(0)).filter(p => p.emp === d.emp && p.date === date).map(p => ({ t: p.t, type: p.type, mode: p.mode, status: p.status }));
-    return { token, name: e ? shortName(e) : d.emp, emp: d.emp, next: last && last.type === 'IN' ? 'OUT' : 'IN', today, validSeconds: 60 };
+  async function scanResult(d, emp, unverified) {
+    const st = await store.getState(); const e = st && (st.data.employees || []).find(x => x.id === emp);
+    const { date } = phNow(); const last = await store.lastPunch(emp, date); const token = crypto.randomBytes(24).toString('base64url');
+    sessions.set(token, { emp, dev: d.id, unverified: !!unverified, exp: Date.now() + 60000 });
+    const today = (await store.listPunches(0)).filter(p => p.emp === emp && p.date === date).map(p => ({ t: p.t, type: p.type, mode: p.mode, status: p.status }));
+    return { token, name: e ? shortName(e) : emp, emp, next: last && last.type === 'IN' ? 'OUT' : 'IN', today, validSeconds: 60, unverified: !!unverified };
   }
-  app.post('/api/device/claim', async (req, res) => {   // first scan only: employee picks their name; the phone is remembered for that employee
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  function matchEmployee(emps, typed) {   // the typed name must match exactly one active employee (any order, "Last, First" or "First Last", alias, or ID)
+    const q = norm(typed); if (q.length < 2) return { error: 'Type your full name' };
+    const qt = q.split(' ').sort().join(' '), hits = [];
+    for (const e of emps) {
+      if (e.active === false) continue;
+      const n = norm(e.name), nt = n.split(' ').sort().join(' '), al = norm(e.alias), id = norm(e.id);
+      const ntoks = new Set(n.split(' ')), contains = q.split(' ').length >= 2 && q.split(' ').every(w => ntoks.has(w));
+      if (q === id || q === n || qt === nt || (al && q === al) || contains) hits.push(e);
+    }
+    if (hits.length === 1) return { emp: hits[0] };
+    return { error: hits.length ? 'More than one employee matches. Type your full name.' : 'No employee found with that name.' };
+  }
+  async function cityOf(lat, lng) {   // reverse lookup for HR: which city the phone is in
+    try {
+      const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 4000);
+      const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat=' + lat + '&lon=' + lng, { headers: { 'User-Agent': 'hc-payroll-cloud/1.0' }, signal: ac.signal }); clearTimeout(tm);
+      const a = (await r.json()).address || {}; return a.city || a.town || a.municipality || a.village || a.suburb || a.county || a.state || '';
+    } catch (e) { return ''; }
+  }
+  app.post('/api/device/claim', async (req, res) => {   // first scan (or "not you?"): the person types their name; HR approves later
     const b = req.body || {}, c = claims.get(String(b.claimToken || '')); if (!c || c.exp < Date.now()) return res.status(401).json({ error: 'scan again' });
-    const d = await store.getDevice(c.dev); if (!d || d.status !== 'pending') return res.status(403).json({ error: 'device not registered' });
-    const emp = String(b.emp || '').trim().toUpperCase(), st = await store.getState();
-    if (!st || !(st.data.employees || []).some(e => e.id === emp)) return res.status(404).json({ error: 'employee not found' });
-    if ((await store.listDevices()).some(x => x.status === 'approved' && x.emp === emp)) return res.status(409).json({ error: 'That employee already has a phone. Ask HR to release it first.' });
+    if (++c.tries > 5) { claims.delete(b.claimToken); return res.status(429).json({ error: 'Too many tries. Scan again.' }); }
+    const d = await store.getDevice(c.dev); if (!d || (d.status !== 'pending' && d.status !== 'approved')) return res.status(403).json({ error: 'device not registered' });
+    const lat = Number(b.lat), lng = Number(b.lng); if (!Number.isFinite(lat) || !Number.isFinite(lng)) return res.status(400).json({ error: 'Location is required' });
+    const st = await store.getState(), m = matchEmployee(st ? (st.data.employees || []) : [], b.name); if (m.error) return res.status(404).json({ error: m.error });
+    if (d.status === 'approved' && d.emp === m.emp.id) return res.status(409).json({ error: 'This phone is already approved for you.' });
     claims.delete(b.claimToken);
-    await store.setDeviceEmp(d.id, emp); d.emp = emp; d.status = 'approved';
-    res.json(await scanResult(d));
+    await store.setDeviceClaim(d.id, { emp: m.emp.id, lat, lng, city: await cityOf(lat, lng), at: new Date().toISOString() });
+    d.claim = { emp: m.emp.id };
+    res.json(await scanResult(d, m.emp.id, true));
+  });
+  // HR decisions
+  app.post('/api/devices/approve', adminOnly, async (req, res) => {   // bind the phone to the employee it claimed; earlier unverified Time In/Out become normal
+    const d = await store.getDevice(String((req.body || {}).id || '')); if (!d || !d.claim) return res.status(404).json({ error: 'nothing to approve' });
+    const emp = d.claim.emp; await store.approveDeviceClaim(d.id);
+    for (const p of await store.listPunches(0)) if (p.device === d.id && p.emp === emp && p.method === 'phone-bio-unverified' && p.status === 'flagged') await store.setPunchStatus(p.id, 'approved');
+    res.json({ ok: true, emp });
+  });
+  app.post('/api/devices/reject', adminOnly, async (req, res) => {   // decline the claim; an already-approved phone keeps its old employee
+    const d = await store.getDevice(String((req.body || {}).id || '')); if (!d) return res.status(404).json({ error: 'phone not found' });
+    await store.setDeviceClaim(d.id, null); if (d.status !== 'approved' || !d.emp) await store.setDeviceStatus(d.id, 'revoked');
+    res.json({ ok: true });
   });
   app.post('/api/device/punch', async (req, res) => {   // step 2: choose IN/OUT within 60 s of the scan
     const b = req.body || {}, ses = sessions.get(String(b.token || ''));
@@ -278,14 +315,15 @@ async function cooldownLeft(store, emp, date, t) {
     if (wait) return res.status(429).json({ error: 'Already recorded. Try again in ' + wait + ' min' });
     const lat = Number(b.lat), lng = Number(b.lng), gps = b.lat != null && b.lng != null && Number.isFinite(lat) && Number.isFinite(lng);
     const st = await store.getState(), S = st ? st.data : {}; let mode = 'OFFICE', status = 'ok', site = 'HQ';
-    if (!gps) status = 'flag';
+    if (!gps) status = 'flagged';
     else if ((S.sites || []).length) {
       let near = null; for (const x of S.sites) { const dm = meters(lat, lng, x.lat, x.lng); if (!near || dm < near.d) near = { x, d: dm }; }
       const inside = near.d <= near.x.radius; site = near.x.id;
-      if (!inside || near.x.kind === 'SITE') { mode = 'SITE'; const tp = (S.travel || []).some(v => v.emp === ses.emp && v.date === date && v.status === 'approved'); if (S.policy && S.policy.requireTravelPass && !tp) status = 'flag'; }
+      if (!inside || near.x.kind === 'SITE') { mode = 'SITE'; const tp = (S.travel || []).some(v => v.emp === ses.emp && v.date === date && v.status === 'approved'); if (S.policy && S.policy.requireTravelPass && !tp) status = 'flagged'; }
     }
-    const p = await store.addPunch({ emp: ses.emp, date, t, type: b.type, mode, method: 'phone-bio', site, status, device: ses.dev, lat: gps ? lat : null, lng: gps ? lng : null });
-    res.json({ ok: true, type: p.type, t: p.t, date: p.date, mode: p.mode, flagged: status === 'flag' });
+    if (ses.unverified) status = 'flagged';   // phone not approved by HR yet: still recorded, waits for approval
+    const p = await store.addPunch({ emp: ses.emp, date, t, type: b.type, mode, method: ses.unverified ? 'phone-bio-unverified' : 'phone-bio', site, status, device: ses.dev, lat: gps ? lat : null, lng: gps ? lng : null });
+    res.json({ ok: true, type: p.type, t: p.t, date: p.date, mode: p.mode, flagged: status === 'flagged', unverified: !!ses.unverified });
   });
 
   // PIN admin
@@ -312,8 +350,8 @@ async function cooldownLeft(store, emp, date, t) {
     const type = last && last.type === 'IN' ? 'OUT' : 'IN';
     const lat = Number(b.lat), lng = Number(b.lng), hasGps = Number.isFinite(lat) && Number.isFinite(lng) && b.lat !== null;
     let status = 'ok', mode = ['OFFICE', 'SITE'].includes(b.mode) ? b.mode : 'OFFICE';
-    if (!hasGps) status = 'flag';
-    else if (GEOFENCE_M > 0 && mode === 'OFFICE' && meters(lat, lng, SITE_LAT, SITE_LNG) > GEOFENCE_M) status = 'flag';
+    if (!hasGps) status = 'flagged';
+    else if (GEOFENCE_M > 0 && mode === 'OFFICE' && meters(lat, lng, SITE_LAT, SITE_LNG) > GEOFENCE_M) status = 'flagged';
     const p = await store.addPunch({ emp, date, t, type, mode, method: 'phone', site: 'HQ', status, device: String(b.device || '').slice(0, 80), lat: hasGps ? lat : null, lng: hasGps ? lng : null });
     res.json({ ok: true, type: p.type, date: p.date, t: p.t, status: p.status });
   });

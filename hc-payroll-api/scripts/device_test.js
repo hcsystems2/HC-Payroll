@@ -28,31 +28,30 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   ok((await j('POST', '/api/device/punch', { token: v.d.token, type: 'OUT' })).s === 401, 'session token single use');
   ch = (await j('POST', '/api/device/challenge', { deviceId: dev })).d.nonce; const v2 = await j('POST', '/api/device/verify', { deviceId: dev, nonce: ch, signature: sign('hc-verify|' + ch) });
   ok((await j('POST', '/api/device/punch', { token: v2.d.token, type: 'OUT', lat: 14.6, lng: 121 })).s === 429, 'cooldown blocks next punch');
-  // open enrolment: phone registers with no code, waits for HR, HR links it
-  const kp2 = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); const pub2 = kp2.publicKey.export({ type: 'spki', format: 'der' }).toString('base64');
-  const en = await j('POST', '/api/device/enroll', { publicKey: pub2, model: 'Open Phone' }); ok(en.s === 200 && en.d.deviceId && en.d.code, 'phone enrols without a code');
-  const ch0 = await j('POST', '/api/device/challenge', { deviceId: en.d.deviceId }); ok(ch0.s === 200 && ch0.d.nonce, 'unlinked phone gets a challenge (fingerprint is checked first)');
-  const sg0 = crypto.sign('sha256', Buffer.from('hc-verify|' + ch0.d.nonce), kp2.privateKey).toString('base64');
-  const v0 = await j('POST', '/api/device/verify', { deviceId: en.d.deviceId, nonce: ch0.d.nonce, signature: sg0 }); ok(v0.s === 200 && v0.d.needsName && v0.d.claimToken && v0.d.people.some(x => x.id === 'E02') && !v0.d.people.some(x => x.id === 'E01'), 'first scan asks who you are (no HR step)');
-  ok((await j('POST', '/api/device/status', { deviceId: en.d.deviceId })).d.linked === false, 'phone sees it is not linked yet');
-  ok((await j('POST', '/api/devices/assign', { id: en.d.deviceId, emp: 'E01' })).s === 401, 'assign needs admin');
-  ok((await j('POST', '/api/devices/assign', { id: en.d.deviceId, emp: 'NOPE' }, t)).s === 404, 'assign rejects unknown employee');
-  ok((await j('POST', '/api/devices/assign', { id: en.d.deviceId, emp: 'E01' }, t)).s === 200, 'HR links phone to employee');
-  const st2 = (await j('POST', '/api/device/status', { deviceId: en.d.deviceId })).d; ok(st2.linked && st2.name === 'Maria Santos', 'phone now linked');
-  const ch2 = (await j('POST', '/api/device/challenge', { deviceId: en.d.deviceId })).d.nonce; const sg2 = crypto.sign('sha256', Buffer.from('hc-verify|' + ch2), kp2.privateKey).toString('base64');
-  const vv = await j('POST', '/api/device/verify', { deviceId: en.d.deviceId, nonce: ch2, signature: sg2 }); ok(vv.s === 200, 'linked phone scans');
-  ok((await j('POST', '/api/device/punch', { token: vv.d.token, type: 'IN' })).s === 400, 'Time In/Out without location rejected');
-  const wh = await j('POST', '/api/device/where', { lat: 14.6, lng: 121 }); ok(wh.s === 200 && wh.d.known && wh.d.mode === 'OFFICE', 'where: inside office');
-  // self-claim: third phone picks its own name after the first fingerprint scan
-  const kp3 = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); const pub3 = kp3.publicKey.export({ type: 'spki', format: 'der' }).toString('base64');
-  const e3 = await j('POST', '/api/device/enroll', { publicKey: pub3, model: 'Self Phone' }); const c3 = (await j('POST', '/api/device/challenge', { deviceId: e3.d.deviceId })).d.nonce;
-  const s3 = crypto.sign('sha256', Buffer.from('hc-verify|' + c3), kp3.privateKey).toString('base64'); const v3 = await j('POST', '/api/device/verify', { deviceId: e3.d.deviceId, nonce: c3, signature: s3 });
-  ok(v3.s === 200 && v3.d.needsName, 'new phone: fingerprint ok, asks name');
-  ok((await j('POST', '/api/device/claim', { claimToken: 'bad', emp: 'E01' })).s === 401, 'claim needs a valid scan');
-  ok((await j('POST', '/api/device/claim', { claimToken: v3.d.claimToken, emp: 'NOPE' })).s === 404, 'claim rejects unknown employee');
-  ok((await j('POST', '/api/device/claim', { claimToken: v3.d.claimToken, emp: 'E01' })).s === 409, 'employee who already has a phone cannot be claimed again');
-  const cl = await j('POST', '/api/device/claim', { claimToken: v3.d.claimToken, emp: 'E02' }); ok(cl.s === 200 && cl.d.token && cl.d.name === 'Ana', 'claim links the phone and unlocks Time In/Out');
-  ok((await j('POST', '/api/device/claim', { claimToken: v3.d.claimToken, emp: 'E02' })).s === 401, 'claim token is single use');
+  // ---- open enrolment: fingerprint gate -> type your name -> still records Time In/Out -> HR approves ----
+  const mk = () => { const kp = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); return { kp, pub: kp.publicKey.export({ type: 'spki', format: 'der' }).toString('base64') }; };
+  const scan = async (id, kp, extra) => { const nn = (await j('POST', '/api/device/challenge', { deviceId: id })).d.nonce; const sg = crypto.sign('sha256', Buffer.from('hc-verify|' + nn), kp.privateKey).toString('base64'); return j('POST', '/api/device/verify', Object.assign({ deviceId: id, nonce: nn, signature: sg }, extra || {})); };
+  const o_P = mk(); const o_en = await j('POST', '/api/device/enroll', { publicKey: o_P.pub, model: 'Open Phone' }); ok(o_en.s === 200 && o_en.d.deviceId, 'phone enrols with no code');
+  const o_v0 = await scan(o_en.d.deviceId, o_P.kp); ok(o_v0.s === 200 && o_v0.d.needsName && o_v0.d.claimToken && !o_v0.d.people, 'first scan asks for a typed name, no list of names is sent');
+  ok((await j('POST', '/api/device/claim', { claimToken: o_v0.d.claimToken, name: 'Nobody Here', lat: 14.6, lng: 121 })).s === 404, 'name that matches no employee is refused');
+  ok((await j('POST', '/api/device/claim', { claimToken: o_v0.d.claimToken, name: 'Ana', lat: 14.6, lng: 121 })).s === 404, 'a lone first name is not enough');
+  ok((await j('POST', '/api/device/claim', { claimToken: o_v0.d.claimToken, name: 'Ana Reyes' })).s === 400, 'claim needs location');
+  const o_cl = await j('POST', '/api/device/claim', { claimToken: o_v0.d.claimToken, name: 'reyes, ana', lat: 14.6, lng: 121 }); ok(o_cl.s === 200 && o_cl.d.unverified && o_cl.d.name === 'Ana' && o_cl.d.token, 'typed name (any order) matches an employee and the phone works right away');
+  const o_pu = await j('POST', '/api/device/punch', { token: o_cl.d.token, type: 'IN', lat: 14.6, lng: 121 }); ok(o_pu.s === 200 && o_pu.d.unverified && o_pu.d.flagged, 'Time In is stored while not yet approved (unverified)');
+  let o_pl = (await j('GET', '/api/punches', null, t)).d.punches; const o_up = o_pl.find(x => x.emp === 'E02' && x.method === 'phone-bio-unverified'); ok(o_up && o_up.status === 'flagged', 'stored punch is flagged for HR');
+  let o_dl = (await j('GET', '/api/devices', null, t)).d.devices.find(x => x.id === o_en.d.deviceId); ok(o_dl && o_dl.claim && o_dl.claim.emp === 'E02' && o_dl.status === 'pending', 'HR sees the claimed employee and where the phone is (claim record)');
+  ok((await j('POST', '/api/devices/approve', { id: o_en.d.deviceId })).s === 401, 'approve needs admin');
+  ok((await j('POST', '/api/devices/approve', { id: o_en.d.deviceId }, t)).s === 200, 'HR approves: phone is bound to the employee');
+  o_pl = (await j('GET', '/api/punches', null, t)).d.punches; ok(o_pl.find(x => x.id === o_up.id).status === 'approved', 'earlier unverified Time In becomes approved');
+  const o_v1 = await scan(o_en.d.deviceId, o_P.kp); ok(o_v1.s === 200 && o_v1.d.emp === 'E02' && !o_v1.d.unverified, 'later scans are fingerprint only');
+  // typing a different name later goes back to approval
+  const o_v2 = await scan(o_en.d.deviceId, o_P.kp, { rename: true }); ok(o_v2.d.needsName, 'rename asks for a name again');
+  const o_c2 = await j('POST', '/api/device/claim', { claimToken: o_v2.d.claimToken, name: 'Maria Santos', lat: 14.6, lng: 121 }); ok(o_c2.s === 200 && o_c2.d.unverified && o_c2.d.emp === 'E01', 'switching to another employee is unverified until HR approves');
+  ok((await j('POST', '/api/devices/reject', { id: o_en.d.deviceId }, t)).s === 200, 'HR rejects the switch');
+  const o_v3 = await scan(o_en.d.deviceId, o_P.kp); ok(o_v3.d.emp === 'E02' && !o_v3.d.unverified, 'rejected switch: phone keeps its approved employee');
+  const o_wh = await j('POST', '/api/device/where', { lat: 14.6, lng: 121 }); ok(o_wh.s === 200 && o_wh.d.known && o_wh.d.mode === 'OFFICE', 'where: inside office');
+  await j('POST', '/api/devices/status', { id: o_en.d.deviceId, status: 'revoked' }, t);
+  ok((await j('POST', '/api/device/challenge', { deviceId: o_en.d.deviceId })).s === 403, 'revoked phone cannot scan');
   await j('POST', '/api/devices/status', { id: dev, status: 'revoked' }, t);
   ok((await j('POST', '/api/device/challenge', { deviceId: dev })).s === 403, 'revoked phone cannot punch');
   console.log(fail ? fail + ' FAILED' : 'ALL PASSED'); srv.kill(); try { fs.unlinkSync(data); } catch (e) { } process.exit(fail ? 1 : 0);
