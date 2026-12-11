@@ -31,6 +31,8 @@ async function makeStore() {
     return {
       kind: 'postgres',
       async resetAll() { await pool.query('DELETE FROM app_state; DELETE FROM punches;'); },
+      async removeDevice(id) { await pool.query('DELETE FROM devices WHERE id=$1', [id]); },
+      async clearPunches() { await pool.query('DELETE FROM punches'); },
       async getState() { const r = await pool.query('SELECT data, updated_at FROM app_state WHERE id=1'); return r.rows[0] ? { data: r.rows[0].data, updated: r.rows[0].updated_at } : null; },
       async putState(d) { await pool.query('INSERT INTO app_state(id,data,updated_at) VALUES(1,$1,now()) ON CONFLICT(id) DO UPDATE SET data=$1, updated_at=now()', [d]); },
       async listPunches(since) { const r = await pool.query('SELECT * FROM punches WHERE id>$1 ORDER BY id', [since || 0]); return r.rows.map(rowToPunch); },
@@ -62,6 +64,8 @@ async function makeStore() {
   return {
     kind: 'file',
     async resetAll() { db.state = null; db.updated = null; db.punches = []; db.nid = 1; flush(); },
+    async removeDevice(id) { db.devices = db.devices.filter(d => d.id !== id); flush(); },
+    async clearPunches() { db.punches = []; db.nid = 1; flush(); },
     async getState() { return db.state ? { data: db.state, updated: db.updated } : null; },
     async putState(d) { db.state = d; db.updated = new Date().toISOString(); flush(); },
     async listPunches(since) { return db.punches.filter(p => p.id > (since || 0)); },
@@ -299,6 +303,14 @@ async function cooldownLeft(store, emp, date, t) {
     const emp = d.claim.emp; await store.approveDeviceClaim(d.id);
     for (const p of await store.listPunches(0)) if (p.device === d.id && p.emp === emp && p.method === 'phone-bio-unverified' && p.status === 'flagged') await store.setPunchStatus(p.id, 'approved');
     res.json({ ok: true, emp });
+  });
+  app.post('/api/devices/remove', adminOnly, async (req, res) => {   // delete a phone record (test phones etc.); app data untouched
+    const d = await store.getDevice(String((req.body || {}).id || '')); if (!d) return res.status(404).json({ error: 'phone not found' });
+    await store.removeDevice(d.id); res.json({ ok: true });
+  });
+  app.post('/api/punches/clear', adminOnly, async (req, res) => {   // delete every Time In/Out record on the cloud; app data and phones untouched
+    if (!req.body || req.body.confirm !== 'CLEAR') return res.status(400).json({ error: 'send {"confirm":"CLEAR"}' });
+    await store.clearPunches(); res.json({ ok: true });
   });
   app.post('/api/devices/reject', adminOnly, async (req, res) => {   // decline the claim; an already-approved phone keeps its old employee
     const d = await store.getDevice(String((req.body || {}).id || '')); if (!d) return res.status(404).json({ error: 'phone not found' });

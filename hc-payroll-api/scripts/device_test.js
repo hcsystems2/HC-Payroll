@@ -54,5 +54,12 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   ok((await j('POST', '/api/device/challenge', { deviceId: o_en.d.deviceId })).s === 403, 'revoked phone cannot scan');
   await j('POST', '/api/devices/status', { id: dev, status: 'revoked' }, t);
   ok((await j('POST', '/api/device/challenge', { deviceId: dev })).s === 403, 'revoked phone cannot punch');
+  // clean-up tools: app data is never touched
+  ok((await j('POST', '/api/devices/remove', { id: o_en.d.deviceId })).s === 401, 'remove phone needs admin');
+  ok((await j('POST', '/api/devices/remove', { id: o_en.d.deviceId }, t)).s === 200, 'admin removes a phone');
+  ok(!(await j('GET', '/api/devices', null, t)).d.devices.some(x => x.id === o_en.d.deviceId), 'removed phone is gone');
+  ok((await j('POST', '/api/punches/clear', {}, t)).s === 400, 'clear punches needs confirm');
+  ok((await j('POST', '/api/punches/clear', { confirm: 'CLEAR' }, t)).s === 200 && (await j('GET', '/api/punches', null, t)).d.punches.length === 0, 'punches cleared');
+  ok((await j('GET', '/api/state', null, t)).d.state.employees.length > 0, 'app data untouched');
   console.log(fail ? fail + ' FAILED' : 'ALL PASSED'); srv.kill(); try { fs.unlinkSync(data); } catch (e) { } process.exit(fail ? 1 : 0);
 })();
