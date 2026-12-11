@@ -336,9 +336,10 @@ async function cooldownLeft(store, emp, date, t, type) {   // only repeating the
       if (!inside || near.x.kind === 'SITE') { mode = 'SITE'; const tp = (S.travel || []).some(v => v.emp === ses.emp && v.date === date && v.status === 'approved'); if (S.policy && S.policy.requireTravelPass && !tp) status = 'flagged'; }
     }
     if (ses.unverified) { const dv = await store.getDevice(ses.dev); if (dv && dv.status === 'approved' && dv.emp === ses.emp && !dv.claim) ses.unverified = false; }   // HR approved after the scan
+    const siteFlag = status === 'flagged';
     if (ses.unverified) status = 'flagged';   // phone not approved by HR yet: still recorded, waits for approval
     const p = await store.addPunch({ emp: ses.emp, date, t, type: b.type, mode, method: ses.unverified ? 'phone-bio-unverified' : 'phone-bio', site, status, device: ses.dev, lat: gps ? lat : null, lng: gps ? lng : null });
-    res.json({ ok: true, type: p.type, t: p.t, date: p.date, mode: p.mode, flagged: status === 'flagged', unverified: !!ses.unverified });
+    res.json({ ok: true, type: p.type, t: p.t, date: p.date, mode: p.mode, flagged: status === 'flagged', unverified: !!ses.unverified, reason: ses.unverified ? 'phone' : siteFlag ? 'location' : '' });
   });
 
   // PIN admin

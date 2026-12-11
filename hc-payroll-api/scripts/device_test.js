@@ -24,7 +24,7 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   ch = (await j('POST', '/api/device/challenge', { deviceId: dev })).d.nonce;
   const v = await j('POST', '/api/device/verify', { deviceId: dev, nonce: ch, signature: sign('hc-verify|' + ch) }); ok(v.s === 200 && v.d.next === 'IN' && v.d.name === 'Maria', 'fingerprint-signed verify accepted');
   ok((await j('POST', '/api/device/punch', { token: 'nope', type: 'IN' })).s === 401, 'punch without scan rejected');
-  const p = await j('POST', '/api/device/punch', { token: v.d.token, type: 'IN', lat: 14.6, lng: 121 }); ok(p.s === 200 && p.d.mode === 'OFFICE' && !p.d.flagged, 'punch IN inside office');
+  const p = await j('POST', '/api/device/punch', { token: v.d.token, type: 'IN', lat: 14.6, lng: 121 }); ok(p.s === 200 && p.d.mode === 'OFFICE' && !p.d.flagged && p.d.reason === '', 'punch IN inside office');
   ok((await j('POST', '/api/device/punch', { token: v.d.token, type: 'OUT' })).s === 401, 'session token single use');
   ch = (await j('POST', '/api/device/challenge', { deviceId: dev })).d.nonce; const v2 = await j('POST', '/api/device/verify', { deviceId: dev, nonce: ch, signature: sign('hc-verify|' + ch) });
   ok((await j('POST', '/api/device/punch', { token: v2.d.token, type: 'OUT', lat: 14.6, lng: 121 })).s === 200, 'Time Out right after Time In is allowed');
