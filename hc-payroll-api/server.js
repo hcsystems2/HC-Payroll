@@ -204,7 +204,7 @@ async function cooldownLeft(store, emp, date, t) {
     res.json({ ok: true, deviceId: id });
   });
   // Open enrolment: the phone creates its fingerprint-locked key and registers WITHOUT a code. It stays 'pending' (cannot punch) until HR links it to an employee.
-  const enrolHits = new Map();
+  const enrolHits = new Map(), claims = new Map();
   app.post('/api/device/enroll', async (req, res) => {
     const b = req.body || {}; if (typeof b.publicKey !== 'string' || b.publicKey.length < 80 || b.publicKey.length > 400) return res.status(400).json({ error: 'invalid request' });
     const ip = req.ip || '', h = (enrolHits.get(ip) || []).filter(t => Date.now() - t < 3600e3); if (h.length >= 10) return res.status(429).json({ error: 'too many requests, try later' });
@@ -242,12 +242,29 @@ async function cooldownLeft(store, emp, date, t) {
     nonces.delete(b.nonce);
     const d = await store.getDevice(n.dev); if (!d || (d.status !== 'approved' && d.status !== 'pending')) return res.status(403).json({ error: 'device not registered' });
     if (!verifySig(d.pubkey, 'hc-verify|' + b.nonce, String(b.signature || ''))) return res.status(401).json({ error: 'fingerprint not accepted' });
-    if (d.status !== 'approved' || !d.emp) return res.status(403).json({ error: 'not linked to an employee yet', pending: true });
+    if (d.status !== 'approved' || !d.emp) {   // first scan on this phone: the fingerprint is proven, now the employee says who they are (no HR step)
+      const st0 = await store.getState(), emps = st0 ? (st0.data.employees || []).filter(e => e.active !== false) : [];
+      const ct = crypto.randomBytes(24).toString('base64url'); claims.set(ct, { dev: d.id, exp: Date.now() + 300000 });
+      const label = e => { const n = String(e.name || '').trim(), sur = n.includes(',') ? n.split(',')[0].trim() : n.split(/\s+/).slice(-1)[0]; return shortName(e) + (sur && sur.toLowerCase() !== shortName(e).toLowerCase() ? ' ' + sur.charAt(0).toUpperCase() + '.' : ''); };
+      return res.json({ needsName: true, claimToken: ct, people: emps.map(e => ({ id: e.id, label: label(e) })).sort((a, b) => a.label.localeCompare(b.label)) });
+    }
+    res.json(await scanResult(d));
+  });
+  async function scanResult(d) {
     const st = await store.getState(); const e = st && (st.data.employees || []).find(x => x.id === d.emp);
     const { date } = phNow(); const last = await store.lastPunch(d.emp, date); const token = crypto.randomBytes(24).toString('base64url');
     sessions.set(token, { emp: d.emp, dev: d.id, exp: Date.now() + 60000 });
     const today = (await store.listPunches(0)).filter(p => p.emp === d.emp && p.date === date).map(p => ({ t: p.t, type: p.type, mode: p.mode, status: p.status }));
-    res.json({ token, name: e ? shortName(e) : d.emp, emp: d.emp, next: last && last.type === 'IN' ? 'OUT' : 'IN', today, validSeconds: 60 });
+    return { token, name: e ? shortName(e) : d.emp, emp: d.emp, next: last && last.type === 'IN' ? 'OUT' : 'IN', today, validSeconds: 60 };
+  }
+  app.post('/api/device/claim', async (req, res) => {   // first scan only: employee picks their name; the phone is remembered for that employee
+    const b = req.body || {}, c = claims.get(String(b.claimToken || '')); if (!c || c.exp < Date.now()) return res.status(401).json({ error: 'scan again' });
+    const d = await store.getDevice(c.dev); if (!d || d.status !== 'pending') return res.status(403).json({ error: 'device not registered' });
+    const emp = String(b.emp || '').trim().toUpperCase(), st = await store.getState();
+    if (!st || !(st.data.employees || []).some(e => e.id === emp)) return res.status(404).json({ error: 'employee not found' });
+    claims.delete(b.claimToken);
+    await store.setDeviceEmp(d.id, emp); d.emp = emp; d.status = 'approved';
+    res.json(await scanResult(d));
   });
   app.post('/api/device/punch', async (req, res) => {   // step 2: choose IN/OUT within 60 s of the scan
     const b = req.body || {}, ses = sessions.get(String(b.token || ''));
