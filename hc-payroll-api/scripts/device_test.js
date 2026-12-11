@@ -45,6 +45,7 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   let o_dl = (await j('GET', '/api/devices', null, t)).d.devices.find(x => x.id === o_en.d.deviceId); ok(o_dl && o_dl.claim && o_dl.claim.emp === 'E02' && o_dl.status === 'pending', 'HR sees the claimed employee and where the phone is (claim record)');
   ok((await j('POST', '/api/devices/approve', { id: o_en.d.deviceId })).s === 401, 'approve needs admin');
   ok((await j('POST', '/api/devices/approve', { id: o_en.d.deviceId }, t)).s === 200, 'HR approves: phone is bound to the employee');
+  { const dd = (await j('GET', '/api/devices', null, t)).d.devices.find(x => x.id === o_en.d.deviceId); ok(dd && !dd.claim && dd.last_claim && Number(dd.last_claim.lat) === 14.6, 'approved phone keeps its last location'); }
   o_pl = (await j('GET', '/api/punches', null, t)).d.punches; ok(o_pl.find(x => x.id === o_up.id).status === 'approved', 'earlier unverified Time In becomes approved');
   const o_v1 = await scan(o_en.d.deviceId, o_P.kp); ok(o_v1.s === 200 && o_v1.d.emp === 'E02' && !o_v1.d.unverified, 'later scans are fingerprint only');
   // typing a different name later goes back to approval

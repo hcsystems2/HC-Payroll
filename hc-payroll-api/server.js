@@ -26,6 +26,7 @@ async function makeStore() {
       CREATE INDEX IF NOT EXISTS punches_emp_date ON punches(emp, date);
       CREATE TABLE IF NOT EXISTS devices (id text PRIMARY KEY, emp text NOT NULL, pubkey text NOT NULL, model text, status text NOT NULL DEFAULT 'approved', created_at timestamptz NOT NULL DEFAULT now(), claim jsonb);
       ALTER TABLE devices ADD COLUMN IF NOT EXISTS claim jsonb;
+      ALTER TABLE devices ADD COLUMN IF NOT EXISTS last_claim jsonb;
       CREATE TABLE IF NOT EXISTS enrol_codes (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, expires timestamptz NOT NULL, tries int NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS employee_pins (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, tries int NOT NULL DEFAULT 0, locked_until timestamptz);`);
     return {
@@ -41,9 +42,9 @@ async function makeStore() {
       async lastPunch(emp, date) { const r = await pool.query('SELECT * FROM punches WHERE emp=$1 AND date=$2 ORDER BY id DESC LIMIT 1', [emp, date]); return r.rows[0] ? rowToPunch(r.rows[0]) : null; },
       async getDevice(id) { const r = await pool.query('SELECT * FROM devices WHERE id=$1', [id]); return r.rows[0] || null; },
       async addDevice(d) { await pool.query('INSERT INTO devices(id,emp,pubkey,model,status) VALUES($1,$2,$3,$4,$5)', [d.id, d.emp, d.pubkey, d.model, d.status]); },
-      async listDevices() { const r = await pool.query('SELECT id,emp,model,status,created_at,claim FROM devices ORDER BY created_at DESC'); return r.rows; },
+      async listDevices() { const r = await pool.query('SELECT id,emp,model,status,created_at,claim,last_claim FROM devices ORDER BY created_at DESC'); return r.rows; },
       async setDeviceClaim(id, claim) { await pool.query('UPDATE devices SET claim=$2 WHERE id=$1', [id, claim ? JSON.stringify(claim) : null]); },
-      async approveDeviceClaim(id) { await pool.query("UPDATE devices SET emp=claim->>'emp', claim=NULL, status='approved' WHERE id=$1 AND claim IS NOT NULL", [id]); },
+      async approveDeviceClaim(id) { await pool.query("UPDATE devices SET emp=claim->>'emp', last_claim=claim, claim=NULL, status='approved' WHERE id=$1 AND claim IS NOT NULL", [id]); },
       async setDeviceStatus(id, status) { await pool.query('UPDATE devices SET status=$2 WHERE id=$1', [id, status]); },
       async setDeviceEmp(id, emp) { await pool.query("UPDATE devices SET emp=$2, status='approved' WHERE id=$1", [id, emp]); },
       async setEnrol(emp, salt, hash, expires) { await pool.query('INSERT INTO enrol_codes(emp,salt,hash,expires,tries) VALUES($1,$2,$3,$4,0) ON CONFLICT(emp) DO UPDATE SET salt=$2,hash=$3,expires=$4,tries=0', [emp, salt, hash, expires]); },
@@ -74,9 +75,9 @@ async function makeStore() {
     async lastPunch(emp, date) { const a = db.punches.filter(p => p.emp === emp && p.date === date); return a[a.length - 1] || null; },
     async getDevice(id) { return db.devices.find(d => d.id === id) || null; },
     async addDevice(d) { db.devices.push(Object.assign({ created_at: new Date().toISOString() }, d)); flush(); },
-    async listDevices() { return db.devices.map(d => ({ id: d.id, emp: d.emp, model: d.model, status: d.status, created_at: d.created_at, claim: d.claim || null })); },
+    async listDevices() { return db.devices.map(d => ({ id: d.id, emp: d.emp, model: d.model, status: d.status, created_at: d.created_at, claim: d.claim || null, last_claim: d.last_claim || null })); },
     async setDeviceClaim(id, claim) { const d = db.devices.find(x => x.id === id); if (d) { d.claim = claim || null; flush(); } },
-    async approveDeviceClaim(id) { const d = db.devices.find(x => x.id === id); if (d && d.claim) { d.emp = d.claim.emp; d.claim = null; d.status = 'approved'; flush(); } },
+    async approveDeviceClaim(id) { const d = db.devices.find(x => x.id === id); if (d && d.claim) { d.emp = d.claim.emp; d.last_claim = d.claim; d.claim = null; d.status = 'approved'; flush(); } },
     async setDeviceStatus(id, status) { const d = db.devices.find(x => x.id === id); if (d) { d.status = status; flush(); } },
     async setDeviceEmp(id, emp) { const d = db.devices.find(x => x.id === id); if (d) { d.emp = emp; d.status = 'approved'; flush(); } },
     async setEnrol(emp, salt, hash, expires) { db.enrol[emp] = { emp, salt, hash, expires, tries: 0 }; flush(); },
@@ -296,7 +297,6 @@ async function cooldownLeft(store, emp, date, t, type) {   // only repeating the
     if (d.status === 'approved' && d.emp === m.emp.id) return res.status(409).json({ error: 'This phone is already approved for you.' });
     claims.delete(b.claimToken);
     await store.setDeviceClaim(d.id, { emp: m.emp.id, lat, lng, city: await cityOf(lat, lng), at: new Date().toISOString() });
-    d.claim = { emp: m.emp.id };
     res.json(await scanResult(d, m.emp.id, true));
   });
   // HR decisions
