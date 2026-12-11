@@ -1,0 +1,34 @@
+// Simulates a phone: EC P-256 key (like Android Keystore), enrol, signed challenge, punch. Run: node scripts/device_test.js
+const { spawn } = require('child_process'); const crypto = require('crypto'), fs = require('fs'), path = require('path'), os = require('os');
+const data = path.join(os.tmpdir(), 'hc-dev-' + process.pid + '.json');
+const env = Object.assign({}, process.env, { PORT: '3979', ADMIN_PASSWORD: 'test-pass', DATA_FILE: data }); delete env.DATABASE_URL;
+const srv = spawn('node', [path.join(__dirname, '..', 'server.js')], { env, stdio: ['ignore', 'pipe', 'inherit'] });
+const base = 'http://127.0.0.1:3979'; let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
+const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, headers: Object.assign({ 'Content-Type': 'application/json' }, t ? { Authorization: 'Bearer ' + t } : {}), body: b ? JSON.stringify(b) : undefined }); let d = null; try { d = await r.json(); } catch (e) { } return { s: r.status, d }; };
+(async () => {
+  await new Promise(r => setTimeout(r, 1200));
+  const t = (await j('POST', '/api/login', { username: 'Admin', password: 'test-pass' })).d.token;
+  await j('PUT', '/api/state', { state: { v: 1, employees: [{ id: 'E01', name: 'Maria Santos' }], punches: [], sites: [{ id: 'HQ', name: 'HQ', lat: 14.6, lng: 121, radius: 150, kind: 'OFFICE' }], policy: { requireTravelPass: true, punchCooldownMin: 10 }, travel: [] } }, t);
+  const kp = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); const pub = kp.publicKey.export({ type: 'spki', format: 'der' }).toString('base64');
+  const sign = d => crypto.sign('sha256', Buffer.from(d), kp.privateKey).toString('base64');
+  ok((await j('POST', '/api/device/register', { emp: 'E01', code: '12345678', publicKey: pub, model: 'T' })).s === 401, 'register without admin code rejected');
+  const code = (await j('POST', '/api/devices/enrol-code', { emp: 'E01' }, t)).d.code; ok(/^\d{8}$/.test(code), 'admin issues enrol code');
+  const reg = await j('POST', '/api/device/register', { emp: 'E01', code, publicKey: pub, model: 'Test Phone' }); ok(reg.s === 200 && reg.d.deviceId, 'phone registers');
+  ok((await j('POST', '/api/device/register', { emp: 'E01', code, publicKey: pub })).s === 401, 'code is single use');
+  const dev = reg.d.deviceId;
+  let ch = (await j('POST', '/api/device/challenge', { deviceId: dev })).d.nonce; ok(!!ch, 'challenge issued');
+  const other = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
+  const bad = crypto.sign('sha256', Buffer.from('hc-verify|' + ch), other.privateKey).toString('base64');
+  ok((await j('POST', '/api/device/verify', { deviceId: dev, nonce: ch, signature: bad })).s === 401, 'signature from another key rejected');
+  ok((await j('POST', '/api/device/verify', { deviceId: dev, nonce: ch, signature: sign('hc-verify|' + ch) })).s === 401, 'nonce is single use');
+  ch = (await j('POST', '/api/device/challenge', { deviceId: dev })).d.nonce;
+  const v = await j('POST', '/api/device/verify', { deviceId: dev, nonce: ch, signature: sign('hc-verify|' + ch) }); ok(v.s === 200 && v.d.next === 'IN' && v.d.name === 'Maria Santos', 'fingerprint-signed verify accepted');
+  ok((await j('POST', '/api/device/punch', { token: 'nope', type: 'IN' })).s === 401, 'punch without scan rejected');
+  const p = await j('POST', '/api/device/punch', { token: v.d.token, type: 'IN', lat: 14.6, lng: 121 }); ok(p.s === 200 && p.d.mode === 'OFFICE' && !p.d.flagged, 'punch IN inside office');
+  ok((await j('POST', '/api/device/punch', { token: v.d.token, type: 'OUT' })).s === 401, 'session token single use');
+  ch = (await j('POST', '/api/device/challenge', { deviceId: dev })).d.nonce; const v2 = await j('POST', '/api/device/verify', { deviceId: dev, nonce: ch, signature: sign('hc-verify|' + ch) });
+  ok((await j('POST', '/api/device/punch', { token: v2.d.token, type: 'OUT', lat: 14.6, lng: 121 })).s === 429, 'cooldown blocks next punch');
+  await j('POST', '/api/devices/status', { id: dev, status: 'revoked' }, t);
+  ok((await j('POST', '/api/device/challenge', { deviceId: dev })).s === 403, 'revoked phone cannot punch');
+  console.log(fail ? fail + ' FAILED' : 'ALL PASSED'); srv.kill(); try { fs.unlinkSync(data); } catch (e) { } process.exit(fail ? 1 : 0);
+})();

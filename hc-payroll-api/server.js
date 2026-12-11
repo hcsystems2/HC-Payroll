@@ -8,6 +8,7 @@ const fs = require('fs');
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const ADMIN_USER = (process.env.ADMIN_USER || 'Admin').toLowerCase();
 const TOKEN_SECRET = process.env.TOKEN_SECRET || ADMIN_PASSWORD;
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '*').split(',').map(s => s.trim());
 const GEOFENCE_M = Number(process.env.GEOFENCE_M || 0); // 0 = don't check
@@ -23,15 +24,26 @@ async function makeStore() {
     await pool.query(`CREATE TABLE IF NOT EXISTS app_state (id int PRIMARY KEY, data jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
       CREATE TABLE IF NOT EXISTS punches (id bigserial PRIMARY KEY, emp text NOT NULL, date text NOT NULL, t text NOT NULL, type text NOT NULL, mode text, method text, site text, status text, device text, lat double precision, lng double precision, created_at timestamptz NOT NULL DEFAULT now());
       CREATE INDEX IF NOT EXISTS punches_emp_date ON punches(emp, date);
+      CREATE TABLE IF NOT EXISTS devices (id text PRIMARY KEY, emp text NOT NULL, pubkey text NOT NULL, model text, status text NOT NULL DEFAULT 'approved', created_at timestamptz NOT NULL DEFAULT now());
+      CREATE TABLE IF NOT EXISTS enrol_codes (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, expires timestamptz NOT NULL, tries int NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS employee_pins (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, tries int NOT NULL DEFAULT 0, locked_until timestamptz);`);
     return {
       kind: 'postgres',
+      async resetAll() { await pool.query('DELETE FROM app_state; DELETE FROM punches;'); },
       async getState() { const r = await pool.query('SELECT data, updated_at FROM app_state WHERE id=1'); return r.rows[0] ? { data: r.rows[0].data, updated: r.rows[0].updated_at } : null; },
       async putState(d) { await pool.query('INSERT INTO app_state(id,data,updated_at) VALUES(1,$1,now()) ON CONFLICT(id) DO UPDATE SET data=$1, updated_at=now()', [d]); },
       async listPunches(since) { const r = await pool.query('SELECT * FROM punches WHERE id>$1 ORDER BY id', [since || 0]); return r.rows.map(rowToPunch); },
       async addPunch(p) { const r = await pool.query('INSERT INTO punches(emp,date,t,type,mode,method,site,status,device,lat,lng) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *', [p.emp, p.date, p.t, p.type, p.mode, p.method, p.site, p.status, p.device, p.lat, p.lng]); return rowToPunch(r.rows[0]); },
       async setPunchStatus(id, status) { await pool.query('UPDATE punches SET status=$2 WHERE id=$1', [id, status]); },
       async lastPunch(emp, date) { const r = await pool.query('SELECT * FROM punches WHERE emp=$1 AND date=$2 ORDER BY id DESC LIMIT 1', [emp, date]); return r.rows[0] ? rowToPunch(r.rows[0]) : null; },
+      async getDevice(id) { const r = await pool.query('SELECT * FROM devices WHERE id=$1', [id]); return r.rows[0] || null; },
+      async addDevice(d) { await pool.query('INSERT INTO devices(id,emp,pubkey,model,status) VALUES($1,$2,$3,$4,$5)', [d.id, d.emp, d.pubkey, d.model, d.status]); },
+      async listDevices() { const r = await pool.query('SELECT id,emp,model,status,created_at FROM devices ORDER BY created_at DESC'); return r.rows; },
+      async setDeviceStatus(id, status) { await pool.query('UPDATE devices SET status=$2 WHERE id=$1', [id, status]); },
+      async setEnrol(emp, salt, hash, expires) { await pool.query('INSERT INTO enrol_codes(emp,salt,hash,expires,tries) VALUES($1,$2,$3,$4,0) ON CONFLICT(emp) DO UPDATE SET salt=$2,hash=$3,expires=$4,tries=0', [emp, salt, hash, expires]); },
+      async getEnrol(emp) { const r = await pool.query('SELECT * FROM enrol_codes WHERE emp=$1', [emp]); return r.rows[0] || null; },
+      async enrolTry(emp) { await pool.query('UPDATE enrol_codes SET tries=tries+1 WHERE emp=$1', [emp]); },
+      async delEnrol(emp) { await pool.query('DELETE FROM enrol_codes WHERE emp=$1', [emp]); },
       async getPin(emp) { const r = await pool.query('SELECT * FROM employee_pins WHERE emp=$1', [emp]); return r.rows[0] || null; },
       async setPin(emp, salt, hash) { await pool.query('INSERT INTO employee_pins(emp,salt,hash,tries,locked_until) VALUES($1,$2,$3,0,NULL) ON CONFLICT(emp) DO UPDATE SET salt=$2,hash=$3,tries=0,locked_until=NULL', [emp, salt, hash]); },
       async pinFail(emp) { const r = await pool.query("UPDATE employee_pins SET tries=tries+1, locked_until=CASE WHEN tries+1>=5 THEN now()+interval '15 minutes' ELSE locked_until END WHERE emp=$1 RETURNING tries, locked_until", [emp]); return r.rows[0]; },
@@ -40,17 +52,26 @@ async function makeStore() {
   }
   // local JSON-file store (dev/testing only)
   const file = process.env.DATA_FILE || path.join(__dirname, 'data.json');
-  let db = { state: null, updated: null, punches: [], pins: {}, nid: 1 };
+  let db = { state: null, updated: null, punches: [], pins: {}, nid: 1, devices: [], enrol: {} };
   try { db = Object.assign(db, JSON.parse(fs.readFileSync(file, 'utf8'))); } catch (e) { }
   const flush = () => fs.writeFileSync(file, JSON.stringify(db));
   return {
     kind: 'file',
+    async resetAll() { db.state = null; db.updated = null; db.punches = []; db.nid = 1; flush(); },
     async getState() { return db.state ? { data: db.state, updated: db.updated } : null; },
     async putState(d) { db.state = d; db.updated = new Date().toISOString(); flush(); },
     async listPunches(since) { return db.punches.filter(p => p.id > (since || 0)); },
     async addPunch(p) { const q = Object.assign({}, p, { id: db.nid++ }); db.punches.push(q); flush(); return q; },
     async setPunchStatus(id, status) { const p = db.punches.find(x => x.id === id); if (p) { p.status = status; flush(); } },
     async lastPunch(emp, date) { const a = db.punches.filter(p => p.emp === emp && p.date === date); return a[a.length - 1] || null; },
+    async getDevice(id) { return db.devices.find(d => d.id === id) || null; },
+    async addDevice(d) { db.devices.push(Object.assign({ created_at: new Date().toISOString() }, d)); flush(); },
+    async listDevices() { return db.devices.map(d => ({ id: d.id, emp: d.emp, model: d.model, status: d.status, created_at: d.created_at })); },
+    async setDeviceStatus(id, status) { const d = db.devices.find(x => x.id === id); if (d) { d.status = status; flush(); } },
+    async setEnrol(emp, salt, hash, expires) { db.enrol[emp] = { emp, salt, hash, expires, tries: 0 }; flush(); },
+    async getEnrol(emp) { return db.enrol[emp] || null; },
+    async enrolTry(emp) { if (db.enrol[emp]) { db.enrol[emp].tries++; flush(); } },
+    async delEnrol(emp) { delete db.enrol[emp]; flush(); },
     async getPin(emp) { return db.pins[emp] || null; },
     async setPin(emp, salt, hash) { db.pins[emp] = { emp, salt, hash, tries: 0, locked_until: null }; flush(); },
     async pinFail(emp) { const p = db.pins[emp]; p.tries++; if (p.tries >= 5) p.locked_until = new Date(Date.now() + 15 * 60000).toISOString(); flush(); return p; },
@@ -77,6 +98,14 @@ const phNow = () => { const d = new Date(Date.now() + 8 * 3600e3); const iso = d
 function meters(a, b, c, d) { const R = 6371000, r = x => x * Math.PI / 180, dl = r(c - a), dg = r(d - b); const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
 function mergePunches(clientP, serverP) { const m = new Map(serverP.map(p => [p.id, p])); (clientP || []).forEach(p => { if (m.has(p.id)) m.set(p.id, Object.assign({}, m.get(p.id), { status: p.status })); }); return [...m.values()].sort((a, b) => a.id - b.id); }
 
+// same-employee cooldown (minutes) from the app policy; blocks accidental double scans
+async function cooldownLeft(store, emp, date, t) {
+  const st = await store.getState(); const gap = Number(process.env.PUNCH_COOLDOWN_MIN || (st && st.data.policy && st.data.policy.punchCooldownMin) || 10);
+  if (!gap || gap <= 0) return 0; const last = await store.lastPunch(emp, date); if (!last) return 0;
+  const toM = x => Number(x.slice(0, 2)) * 60 + Number(x.slice(3, 5)); const diff = toM(t) - toM(last.t);
+  return diff >= 0 && diff < gap ? gap - diff : 0;
+}
+
 (async () => {
   const store = await makeStore();
   const app = express();
@@ -95,9 +124,10 @@ function mergePunches(clientP, serverP) { const m = new Map(serverP.map(p => [p.
   app.post('/api/login', (req, res) => {
     const ip = req.ip, rec = loginTries.get(ip) || { n: 0, until: 0 };
     if (rec.until > Date.now()) return res.status(429).json({ error: 'too many attempts, try later' });
-    if (safeEq((req.body || {}).password || '', ADMIN_PASSWORD)) { loginTries.delete(ip); return res.json({ token: makeToken('admin'), expiresInHours: 12 }); }
+    const body = req.body || {}, userOk = String(body.username || '').trim().toLowerCase() === ADMIN_USER, pwOk = safeEq(body.password || '', ADMIN_PASSWORD);
+    if (userOk && pwOk) { loginTries.delete(ip); return res.json({ token: makeToken('admin'), expiresInHours: 12 }); }
     rec.n++; if (rec.n >= 8) { rec.until = Date.now() + 10 * 60000; rec.n = 0; } loginTries.set(ip, rec);
-    res.status(401).json({ error: 'wrong password' });
+    res.status(401).json({ error: 'wrong username or password' });
   });
 
   // app state (admin). Punches live in their own table; the client's copy is merged, never authoritative.
@@ -119,6 +149,89 @@ function mergePunches(clientP, serverP) { const m = new Map(serverP.map(p => [p.
   });
   app.get('/api/punches', adminOnly, async (req, res) => res.json({ punches: await store.listPunches(Number(req.query.since || 0)) }));
 
+  // attendance kiosk (scanner PC): signed-in app records a punch; server stamps nothing but validates and stores it
+  app.post('/api/punch/kiosk', adminOnly, async (req, res) => {
+    const b = req.body || {}; const emp = String(b.emp || '').trim().toUpperCase();
+    if (!/^[A-Z0-9_-]{1,20}$/.test(emp) || !/^\d{4}-\d\d-\d\d$/.test(b.date || '') || !/^\d\d:\d\d$/.test(b.t || '') || !['IN', 'OUT'].includes(b.type)) return res.status(400).json({ error: 'invalid punch' });
+    const wait = await cooldownLeft(store, emp, b.date, b.t); if (wait) return res.status(429).json({ error: 'already punched, try again in ' + wait + ' min' });
+    const p = await store.addPunch({ emp, date: b.date, t: b.t, type: b.type, mode: b.mode === 'SITE' ? 'SITE' : 'OFFICE', method: ['reader', 'manual', 'fp', 'face'].includes(b.method) ? b.method : 'reader', site: String(b.site || 'HQ').slice(0, 20), status: b.status === 'flagged' ? 'flag' : 'ok', device: 'kiosk', lat: null, lng: null });
+    res.json({ ok: true, punch: p });
+  });
+
+  // wipe app state + punches (PINs are kept). The app then re-seeds the cloud from its demo data on next start.
+  app.post('/api/reset', adminOnly, async (req, res) => {
+    if (!req.body || req.body.confirm !== 'RESET') return res.status(400).json({ error: 'send {"confirm":"RESET"}' });
+    await store.resetAll(); res.json({ ok: true });
+  });
+
+
+  // ===== Phone app: device-bound biometric punches =====
+  // The phone creates a key pair in its secure hardware that can only be used after the phone's own fingerprint/face unlock.
+  // The server stores only the PUBLIC key of an approved device. A punch is accepted only with a fresh signature from that key,
+  // i.e. only when a fingerprint enrolled on that registered phone just authorised it. No PIN per punch.
+  const nonces = new Map(), sessions = new Map();   // short-lived, in memory
+  const sweep = () => { const n = Date.now(); for (const [k, v] of nonces) if (v.exp < n) nonces.delete(k); for (const [k, v] of sessions) if (v.exp < n) sessions.delete(k); };
+  setInterval(sweep, 60000).unref();
+  const toPem = b64 => '-----BEGIN PUBLIC KEY-----\n' + b64.match(/.{1,64}/g).join('\n') + '\n-----END PUBLIC KEY-----\n';
+  function verifySig(pubB64, data, sigB64) { try { return crypto.verify('sha256', Buffer.from(data), toPem(pubB64), Buffer.from(sigB64, 'base64')); } catch (e) { return false; } }
+
+  app.post('/api/devices/enrol-code', adminOnly, async (req, res) => {   // admin: one-time code to register one employee's phone
+    const emp = String((req.body || {}).emp || '').trim().toUpperCase(); if (!/^[A-Z0-9_-]{1,20}$/.test(emp)) return res.status(400).json({ error: 'emp required' });
+    const code = String(crypto.randomInt(10000000, 100000000)), salt = crypto.randomBytes(8).toString('hex');
+    await store.setEnrol(emp, salt, hashPin(code, salt), new Date(Date.now() + 24 * 3600e3).toISOString());
+    res.json({ emp, code, validHours: 24 });
+  });
+  app.get('/api/devices', adminOnly, async (req, res) => res.json({ devices: await store.listDevices() }));
+  app.post('/api/devices/status', adminOnly, async (req, res) => {
+    const b = req.body || {}; if (!['approved', 'revoked'].includes(b.status)) return res.status(400).json({ error: 'status' });
+    await store.setDeviceStatus(String(b.id || ''), b.status); res.json({ ok: true });
+  });
+  app.post('/api/device/register', async (req, res) => {   // phone: employee code + one-time code + the phone's public key
+    const b = req.body || {}, emp = String(b.emp || '').trim().toUpperCase();
+    if (!/^[A-Z0-9_-]{1,20}$/.test(emp) || !/^\d{8}$/.test(String(b.code || '')) || typeof b.publicKey !== 'string' || b.publicKey.length < 80 || b.publicKey.length > 400) return res.status(400).json({ error: 'invalid request' });
+    const rec = await store.getEnrol(emp);
+    if (!rec || new Date(rec.expires) < new Date() || rec.tries >= 5) return res.status(401).json({ error: 'code invalid or expired' });
+    if (!safeEq(hashPin(b.code, rec.salt), rec.hash)) { await store.enrolTry(emp); return res.status(401).json({ error: 'code invalid or expired' }); }
+    const s = await store.getState(); if (s && !(s.data.employees || []).some(e => e.id === emp)) return res.status(404).json({ error: 'employee not found' });
+    const id = crypto.randomUUID(); await store.addDevice({ id, emp, pubkey: b.publicKey, model: String(b.model || '').slice(0, 80), status: 'approved' }); await store.delEnrol(emp);
+    res.json({ ok: true, deviceId: id });
+  });
+  app.post('/api/device/challenge', async (req, res) => {
+    const d = await store.getDevice(String((req.body || {}).deviceId || '')); if (!d || d.status !== 'approved') return res.status(403).json({ error: 'device not registered' });
+    const nonce = crypto.randomBytes(24).toString('base64url'); nonces.set(nonce, { dev: d.id, exp: Date.now() + 120000 });
+    res.json({ nonce });
+  });
+  app.post('/api/device/verify', async (req, res) => {   // step 1: signed challenge proves the fingerprint on a registered phone
+    const b = req.body || {}, n = nonces.get(String(b.nonce || ''));
+    if (!n || n.dev !== b.deviceId || n.exp < Date.now()) return res.status(401).json({ error: 'challenge expired, try again' });
+    nonces.delete(b.nonce);
+    const d = await store.getDevice(n.dev); if (!d || d.status !== 'approved') return res.status(403).json({ error: 'device not registered' });
+    if (!verifySig(d.pubkey, 'hc-verify|' + b.nonce, String(b.signature || ''))) return res.status(401).json({ error: 'fingerprint not accepted' });
+    const st = await store.getState(); const e = st && (st.data.employees || []).find(x => x.id === d.emp);
+    const { date } = phNow(); const last = await store.lastPunch(d.emp, date); const token = crypto.randomBytes(24).toString('base64url');
+    sessions.set(token, { emp: d.emp, dev: d.id, exp: Date.now() + 60000 });
+    const today = (await store.listPunches(0)).filter(p => p.emp === d.emp && p.date === date).map(p => ({ t: p.t, type: p.type, mode: p.mode, status: p.status }));
+    res.json({ token, name: e ? e.name : d.emp, emp: d.emp, next: last && last.type === 'IN' ? 'OUT' : 'IN', today, validSeconds: 60 });
+  });
+  app.post('/api/device/punch', async (req, res) => {   // step 2: choose IN/OUT within 60 s of the scan
+    const b = req.body || {}, ses = sessions.get(String(b.token || ''));
+    if (!ses || ses.exp < Date.now()) return res.status(401).json({ error: 'scan again' });
+    if (!['IN', 'OUT'].includes(b.type)) return res.status(400).json({ error: 'type' });
+    sessions.delete(b.token);
+    const { date, t } = phNow(); const wait = await cooldownLeft(store, ses.emp, date, t);
+    if (wait) return res.status(429).json({ error: 'Already recorded. Try again in ' + wait + ' min' });
+    const lat = Number(b.lat), lng = Number(b.lng), gps = b.lat != null && b.lng != null && Number.isFinite(lat) && Number.isFinite(lng);
+    const st = await store.getState(), S = st ? st.data : {}; let mode = 'OFFICE', status = 'ok', site = 'HQ';
+    if (!gps) status = 'flag';
+    else if ((S.sites || []).length) {
+      let near = null; for (const x of S.sites) { const dm = meters(lat, lng, x.lat, x.lng); if (!near || dm < near.d) near = { x, d: dm }; }
+      const inside = near.d <= near.x.radius; site = near.x.id;
+      if (!inside || near.x.kind === 'SITE') { mode = 'SITE'; const tp = (S.travel || []).some(v => v.emp === ses.emp && v.date === date && v.status === 'approved'); if (S.policy && S.policy.requireTravelPass && !tp) status = 'flag'; }
+    }
+    const p = await store.addPunch({ emp: ses.emp, date, t, type: b.type, mode, method: 'phone-bio', site, status, device: ses.dev, lat: gps ? lat : null, lng: gps ? lng : null });
+    res.json({ ok: true, type: p.type, t: p.t, date: p.date, mode: p.mode, flagged: status === 'flag' });
+  });
+
   // PIN admin
   app.post('/api/pins/reset', adminOnly, async (req, res) => {
     const emps = req.body && Array.isArray(req.body.emps) ? req.body.emps : (req.body && req.body.emp ? [req.body.emp] : []);
@@ -139,7 +252,7 @@ function mergePunches(clientP, serverP) { const m = new Map(serverP.map(p => [p.
     const s = await store.getState(); const known = s && (s.data.employees || []).some(e => e.id === emp);
     if (s && !known) return res.status(404).json({ error: 'employee not found' });
     const { date, t } = phNow(); const last = await store.lastPunch(emp, date);
-    if (last && last.t === t) return res.status(409).json({ error: 'already punched this minute' });
+    const wait = await cooldownLeft(store, emp, date, t); if (wait) return res.status(429).json({ error: 'already punched, try again in ' + wait + ' min' });
     const type = last && last.type === 'IN' ? 'OUT' : 'IN';
     const lat = Number(b.lat), lng = Number(b.lng), hasGps = Number.isFinite(lat) && Number.isFinite(lng) && b.lat !== null;
     let status = 'ok', mode = ['OFFICE', 'SITE'].includes(b.mode) ? b.mode : 'OFFICE';
