@@ -29,6 +29,12 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   const k = await j('POST', '/api/punch/kiosk', { emp: 'E02', date: yest, t: '23:59', type: 'IN', status: 'flagged', method: 'manual' }, t); ok(k.s === 200 && k.d.punch.status === 'flagged', 'kiosk flagged entry keeps its status');
   const pin2 = (await j('POST', '/api/pins/reset', { emp: 'E02' }, t)).d.pins.E02;
   const n = await j('POST', '/api/punch', { emp: 'E02', pin: pin2, lat: 14.5, lng: 121 }); ok(n.s === 200 && n.d.type === (nowMin <= 1079 ? 'OUT' : 'IN'), 'phone punch after midnight closes the night shift');
+  // one Time In and one Time Out per day on phones
+  await j('PUT', '/api/state', { state: { v: 1, employees: [{ id: 'E01' }, { id: 'E02' }, { id: 'E03' }] } }, t);
+  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  for (const [tm, type] of [['00:00', 'IN'], ['00:01', 'OUT']]) await j('POST', '/api/punch/kiosk', { emp: 'E03', date: today, t: tm, type }, t);
+  const pin3 = (await j('POST', '/api/pins/reset', { emp: 'E03' }, t)).d.pins.E03;
+  const again = await j('POST', '/api/punch', { emp: 'E03', pin: pin3, lat: 14.5, lng: 121 }); ok(again.s === 429 && /already/i.test(again.d.error), 'second Time In on the same day is refused');
   ok((await j('POST', '/api/reset', { confirm: 'RESET' }, t)).s === 200 && !(await j('GET', '/api/state', null, t)).d.state, 'reset wipes state');
   console.log(fail ? fail + ' FAILED' : 'ALL PASSED'); srv.kill(); try { fs.unlinkSync(data); } catch (e) { } process.exit(fail ? 1 : 0);
 })();

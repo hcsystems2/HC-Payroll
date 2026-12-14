@@ -130,6 +130,15 @@ async function openPunch(store, emp, date, t) {
   return 1440 - mins(prev.t) + mins(t) <= 18 * 60 ? prev : null;
 }
 
+// one Time In and one Time Out per day (rejected records do not count). Returns why a phone punch must be refused.
+async function dayBlock(store, emp, date, t, type) {
+  const mine = (await store.listPunches(0)).filter(p => p.emp === emp && p.status !== 'rejected');
+  const open = await openPunch(store, emp, date, t), isOpen = open && open.type === 'IN';
+  const todayIn = mine.filter(p => p.date === date && p.type === 'IN').pop(), todayOut = mine.filter(p => p.date === date && p.type === 'OUT').pop();
+  if (type === 'IN') return isOpen ? 'Already timed in at ' + open.t : todayIn ? 'Already timed in today at ' + todayIn.t : '';
+  return !isOpen && todayOut ? 'Already timed out at ' + todayOut.t : '';
+}
+
 (async () => {
   const store = await makeStore();
   const app = express();
@@ -337,7 +346,9 @@ async function openPunch(store, emp, date, t) {
     if (!['IN', 'OUT'].includes(b.type)) return res.status(400).json({ error: 'type' });
     if (b.lat == null || b.lng == null || !Number.isFinite(Number(b.lat)) || !Number.isFinite(Number(b.lng))) return res.status(400).json({ error: 'Location is required to Time In/Out' });   // phone must send its location
     sessions.delete(b.token);
-    const { date, t } = phNow(); const wait = await cooldownLeft(store, ses.emp, date, t, b.type);
+    const { date, t } = phNow();
+    const taken = await dayBlock(store, ses.emp, date, t, b.type); if (taken) return res.status(429).json({ error: taken });
+    const wait = await cooldownLeft(store, ses.emp, date, t, b.type);
     if (wait) return res.status(429).json({ error: 'Time ' + (b.type === 'OUT' ? 'Out' : 'In') + ' already recorded. Try again in ' + wait + ' min' });
     const lat = Number(b.lat), lng = Number(b.lng), gps = b.lat != null && b.lng != null && Number.isFinite(lat) && Number.isFinite(lng);
     const st = await store.getState(), S = st ? st.data : {}; let mode = 'OFFICE', status = 'ok', site = 'HQ';
@@ -377,6 +388,7 @@ async function openPunch(store, emp, date, t) {
     const { date, t } = phNow(); const last = await openPunch(store, emp, date, t);
     const wait = await cooldownLeft(store, emp, date, t, req.body && req.body.type); if (wait) return res.status(429).json({ error: 'already punched, try again in ' + wait + ' min' });
     const type = last && last.type === 'IN' ? 'OUT' : 'IN';
+    const taken = await dayBlock(store, emp, date, t, type); if (taken) return res.status(429).json({ error: taken });
     const lat = Number(b.lat), lng = Number(b.lng), hasGps = Number.isFinite(lat) && Number.isFinite(lng) && b.lat !== null;
     let status = 'ok', mode = ['OFFICE', 'SITE'].includes(b.mode) ? b.mode : 'OFFICE';
     if (!hasGps) status = 'flagged';
