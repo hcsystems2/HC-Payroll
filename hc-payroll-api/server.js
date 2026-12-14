@@ -121,6 +121,15 @@ async function cooldownLeft(store, emp, date, t, type) {   // only repeating the
   return diff >= 0 && diff < gap ? gap - diff : 0;
 }
 
+// the punch the next one answers: today's, or a Time In from the last 18 hours still waiting for its Time Out (night shift)
+async function openPunch(store, emp, date, t) {
+  const last = await store.lastPunch(emp, date); if (last) return last;
+  const y = new Date(Date.parse(date + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10), prev = await store.lastPunch(emp, y);
+  if (!prev || prev.type !== 'IN') return null;
+  const mins = x => Number(x.slice(0, 2)) * 60 + Number(x.slice(3, 5));
+  return 1440 - mins(prev.t) + mins(t) <= 18 * 60 ? prev : null;
+}
+
 (async () => {
   const store = await makeStore();
   const app = express();
@@ -169,7 +178,7 @@ async function cooldownLeft(store, emp, date, t, type) {   // only repeating the
     const b = req.body || {}; const emp = String(b.emp || '').trim().toUpperCase();
     if (!/^[A-Z0-9_-]{1,20}$/.test(emp) || !/^\d{4}-\d\d-\d\d$/.test(b.date || '') || !/^\d\d:\d\d$/.test(b.t || '') || !['IN', 'OUT'].includes(b.type)) return res.status(400).json({ error: 'invalid punch' });
     const wait = await cooldownLeft(store, emp, b.date, b.t, b.type); if (wait) return res.status(429).json({ error: 'already punched, try again in ' + wait + ' min' });
-    const p = await store.addPunch({ emp, date: b.date, t: b.t, type: b.type, mode: b.mode === 'SITE' ? 'SITE' : 'OFFICE', method: ['reader', 'manual', 'fp', 'face'].includes(b.method) ? b.method : 'reader', site: String(b.site || 'HQ').slice(0, 20), status: b.status === 'flagged' ? 'flag' : 'ok', device: 'kiosk', lat: null, lng: null });
+    const p = await store.addPunch({ emp, date: b.date, t: b.t, type: b.type, mode: b.mode === 'SITE' ? 'SITE' : 'OFFICE', method: ['reader', 'manual', 'fp', 'face'].includes(b.method) ? b.method : 'reader', site: String(b.site || 'HQ').slice(0, 20), status: b.status === 'flagged' ? 'flagged' : 'ok', device: 'kiosk', lat: null, lng: null });
     res.json({ ok: true, punch: p });
   });
 
@@ -266,7 +275,7 @@ async function cooldownLeft(store, emp, date, t, type) {   // only repeating the
   });
   async function scanResult(d, emp, unverified) {
     const st = await store.getState(); const e = st && (st.data.employees || []).find(x => x.id === emp);
-    const { date } = phNow(); const last = await store.lastPunch(emp, date); const token = crypto.randomBytes(24).toString('base64url');
+    const { date, t } = phNow(); const last = await openPunch(store, emp, date, t); const token = crypto.randomBytes(24).toString('base64url');
     sessions.set(token, { emp, dev: d.id, unverified: !!unverified, exp: Date.now() + 60000 });
     const today = (await store.listPunches(0)).filter(p => p.emp === emp && p.date === date).map(p => ({ t: p.t, type: p.type, mode: p.mode, status: p.status }));
     return { token, name: e ? shortName(e) : emp, emp, next: last && last.type === 'IN' ? 'OUT' : 'IN', today, validSeconds: 60, unverified: !!unverified };
@@ -365,7 +374,7 @@ async function cooldownLeft(store, emp, date, t, type) {   // only repeating the
     await store.pinOk(emp);
     const s = await store.getState(); const known = s && (s.data.employees || []).some(e => e.id === emp);
     if (s && !known) return res.status(404).json({ error: 'employee not found' });
-    const { date, t } = phNow(); const last = await store.lastPunch(emp, date);
+    const { date, t } = phNow(); const last = await openPunch(store, emp, date, t);
     const wait = await cooldownLeft(store, emp, date, t, req.body && req.body.type); if (wait) return res.status(429).json({ error: 'already punched, try again in ' + wait + ' min' });
     const type = last && last.type === 'IN' ? 'OUT' : 'IN';
     const lat = Number(b.lat), lng = Number(b.lng), hasGps = Number.isFinite(lat) && Number.isFinite(lng) && b.lat !== null;

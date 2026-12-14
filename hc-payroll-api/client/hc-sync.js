@@ -5,9 +5,14 @@
    every app save() is pushed back (debounced); punches from phones are polled every 20 s.
    If the cloud is unreachable the app keeps working from localStorage and retries. */
 (function () {
-  var KEY = 'hcp-wireframe-v2', API = (window.HC_API || '').replace(/\/$/, ''), PW = window.HC_PASSWORD || '', USER = window.HC_USER || 'Admin';
+  var PROD = window.HC_ENV === 'prod';
+  var KEY = PROD ? 'hcp-prod' : 'hcp-wireframe-v2', API = (window.HC_API || '').replace(/\/$/, ''), PW = window.HC_PASSWORD || '', USER = window.HC_USER || 'Admin';
   if (!API) return;
   var cloudEmpty = false, token = null, setItem = Storage.prototype.setItem, pushing = false, timer = null;
+  var synced = false, hadLocal = !!localStorage.getItem(KEY);
+  /* Production must never write over the cloud with something it did not get from there: not before this PC has
+     seen the cloud at least once, and not while existing cloud data is still waiting to be set up (env not marked). */
+  function mayPush(st) { return !PROD || ((synced || hadLocal) && st.env === 'production'); }
   function xhr(method, path, body, async) {
     var x = new XMLHttpRequest(); x.open(method, API + path, !!async); x.setRequestHeader('Content-Type', 'application/json');
     if (token) x.setRequestHeader('Authorization', 'Bearer ' + token); if (async) x.timeout = 8000; return x;
@@ -16,26 +21,72 @@
     try { var x = xhr('POST', '/api/login', null, false); x.send(JSON.stringify({ username: USER, password: PW })); if (x.status === 200) token = JSON.parse(x.responseText).token; } catch (e) { }
     return !!token;
   }
+  /* DIRTY: this PC has changes the cloud has not confirmed. SEEN: the cloud version this PC's data is based on. */
+  var DIRTY = KEY + '-dirty', SEEN = KEY + '-seen', UNSAVED = KEY + '-unsaved';
+  var ATT = /[?&]m=att/.test((window.location && window.location.search) || '');   // the attendance screen records time only
+  function mark(k, v) { if (v == null) localStorage.removeItem(k); else setItem.call(localStorage, k, String(v)); }
+  function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function fix(q) { if (q.status === 'flag') q.status = 'flagged'; return q; }
+  /* the cloud's copy, plus time entries typed or scanned here that have not reached the cloud yet (temporary negative id) */
+  function withUnsent(st, local) {
+    var waiting = ((local && local.punches) || []).filter(function (q) { return q.id < 0; });
+    st.punches = (st.punches || []).map(fix).concat(waiting); return st;
+  }
   function pull() {
     if (!token && !login()) return;
     try { var x = xhr('GET', '/api/state', null, false); x.send(); if (x.status === 401) { token = null; return; }
-      var st = x.status === 200 && JSON.parse(x.responseText).state; if (st) setItem.call(localStorage, KEY, JSON.stringify(st)); else if (x.status === 200) cloudEmpty = true; } catch (e) { }
+      if (x.status !== 200) return; var res = JSON.parse(x.responseText), st = res.state, local = read(KEY); synced = true;
+      if (!st) { cloudEmpty = true; return; }
+      var dirty = local && localStorage.getItem(DIRTY), same = localStorage.getItem(SEEN) === String(res.updated);
+      mark(SEEN, res.updated);
+      if (dirty && same) { local.punches = withUnsent(st, local).punches; setItem.call(localStorage, KEY, JSON.stringify(local)); schedule(); return; }   // edits made while offline
+      if (dirty) { mark(UNSAVED, localStorage.getItem(KEY)); mark(DIRTY, null); }
+      setItem.call(localStorage, KEY, JSON.stringify(withUnsent(st, local))); } catch (e) { }
   }
+  /* another PC saved after this one loaded: keep theirs, set this PC's copy aside, tell the person */
+  function conflict(res) {
+    var local = read(KEY); mark(UNSAVED, localStorage.getItem(KEY)); mark(DIRTY, null); mark(SEEN, res.updated);
+    setItem.call(localStorage, KEY, JSON.stringify(withUnsent(res.state, local)));
+    if (window.hcConflict) window.hcConflict();
+  }
+  function getState(cb) {
+    var x = xhr('GET', '/api/state', null, true);
+    x.onloadend = function () { var res = null; if (x.status === 200) { try { res = JSON.parse(x.responseText); } catch (e) { } } cb(x.status, res); };
+    x.send();
+  }
+  function retry(status) { pushing = false; if (status === 401) { token = null; if (login()) schedule(); } else schedule(15000); }
   function push() {
-    if (pushing) return; pushing = true;
-    var s = localStorage.getItem(KEY); if (!s) { pushing = false; return; }
-    var x = xhr('PUT', '/api/state', null, true);
-    x.onloadend = function () { pushing = false; if (x.status === 401) { token = null; if (login()) schedule(); } else if (x.status !== 200) schedule(15000); };
-    x.send(JSON.stringify({ state: JSON.parse(s) }));
+    if (ATT) return;
+    if (pushing) return schedule();
+    var st = read(KEY); if (!st || !mayPush(st)) return;
+    pushing = true;
+    getState(function (status, res) {
+      if (!res) return retry(status);
+      var seen = localStorage.getItem(SEEN);
+      if (res.state && res.updated && seen !== String(res.updated) && (seen !== null || PROD)) { pushing = false; return conflict(res); }
+      var sent = localStorage.getItem(KEY), body = JSON.parse(sent);
+      body.punches = (body.punches || []).filter(function (q) { return !(q.id < 0); });   // unsent entries go one by one through hcPostPunch
+      var x = xhr('PUT', '/api/state', null, true);
+      x.onloadend = function () {
+        if (x.status !== 200) return retry(x.status);
+        getState(function (s2, after) { pushing = false; if (after) mark(SEEN, after.updated); if (localStorage.getItem(KEY) === sent) mark(DIRTY, null); else schedule(); });
+      };
+      x.send(JSON.stringify({ state: body }));
+    });
   }
   function schedule(ms) { clearTimeout(timer); timer = setTimeout(function () { if (!token) login(); push(); }, ms || 1500); }
-  Storage.prototype.setItem = function (k, v) { setItem.apply(this, arguments); if (k === KEY) schedule(); };
-  window.hcPostPunch = function (p, cb) {   // kiosk: store a punch in the cloud; cb(serverPunch) or cb(null) if offline (retried by the poller)
-    function send() { if (!token && !login()) return cb(null);
-      var x = xhr('POST', '/api/punch/kiosk', null, true);
-      x.onloadend = function () { if (x.status === 200) { try { cb(JSON.parse(x.responseText).punch); } catch (e) { cb(null); } } else if (x.status === 401) { token = null; cb(null); } else cb(null); };
-      x.send(JSON.stringify({ emp: p.emp, date: p.date, t: p.t, type: p.type, mode: p.mode === 'OUT SA SITE' ? 'SITE' : 'OFFICE', method: p.method, site: p.site, status: p.status })); }
-    send();
+  Storage.prototype.setItem = function (k, v) { setItem.apply(this, arguments); if (k === KEY && !ATT) { mark(DIRTY, 1); schedule(); } };
+  var sending = {};
+  window.hcPostPunch = function (p, cb) {   // kiosk and typed entries: store in the cloud; cb(serverPunch) or cb(null) if offline (retried by the poller)
+    var key = p.id; if (sending[key]) return; sending[key] = true;
+    function done(sp) { delete sending[key]; cb(sp); }
+    if (!token && !login()) return done(null);
+    var x = xhr('POST', '/api/punch/kiosk', null, true);
+    x.onloadend = function () {
+      if (x.status === 200) { try { done(fix(JSON.parse(x.responseText).punch)); } catch (e) { done(null); } }
+      else { if (x.status === 401) token = null; if (x.status === 429 && typeof S !== 'undefined' && S) { S.punches = S.punches.filter(function (q) { return q.id !== key; }); if (typeof toast === 'function') toast('That time was already recorded'); } done(null); }
+    };
+    x.send(JSON.stringify({ emp: p.emp, date: p.date, t: p.t, type: p.type, mode: p.mode === 'OUT SA SITE' ? 'SITE' : 'OFFICE', method: p.method, site: p.site, status: p.status }));
   };
   window.hcApi = function (method, path, body, cb) {   // generic authenticated call for admin screens (phone registration etc.)
     function go(retry) { if (!token && !login()) return cb(0, { error: 'not signed in to the cloud' });
@@ -46,15 +97,22 @@
   };
   pull();
   if (cloudEmpty) setTimeout(function () { if (typeof save === 'function') save(); }, 4000); // first run: seed the empty cloud with this PC's data
+  function sendUnsent() {
+    if (typeof S === 'undefined' || !S) return;
+    (S.punches || []).filter(function (q) { return q.id < 0; }).forEach(function (p) {
+      window.hcPostPunch(p, function (sp) { if (sp && sp.id) { p.id = sp.id; setItem.call(localStorage, KEY, JSON.stringify(S)); } });
+    });
+  }
   function pollPunches() {            // pick up phone punches, and HR/phone approvals made in the cloud
-    if (!token) return;
+    if (!token && !login()) return;
+    sendUnsent();
     var x = xhr('GET', '/api/punches?since=0', null, true);
     x.onload = function () { if (x.status !== 200 || typeof S === 'undefined' || !S) return;
-      var p = JSON.parse(x.responseText).punches, have = {}; (S.punches || []).forEach(function (q) { have[q.id] = 1; });
-      var changed = false; p.forEach(function (q) { var l = (S.punches || []).find(function (z) { return z.id === q.id; }); if (l && (l.status !== q.status || l.method !== q.method)) { l.status = q.status; l.method = q.method; changed = true; } });   // cloud is the source of truth for phone punches
+      var p = JSON.parse(x.responseText).punches.map(fix), have = {}; (S.punches || []).forEach(function (q) { have[q.id] = 1; });
+      var changed = false; p.forEach(function (q) { var l = (S.punches || []).find(function (z) { return z.id === q.id; }); if (l && (l.status !== q.status || l.method !== q.method || (l.city || null) !== (q.city || null))) { l.status = q.status; l.method = q.method; l.city = q.city; if (q.lat != null) { l.lat = q.lat; l.lng = q.lng; } changed = true; } });   // cloud is the source of truth for phone punches
       var add = p.filter(function (q) { return !have[q.id]; });
       if (changed && !add.length) { setItem.call(localStorage, KEY, JSON.stringify(S)); if (typeof render === 'function') render(); }
-      if (add.length) { S.punches = (S.punches || []).concat(add); S.pid = Math.max.apply(null, S.punches.map(function (q) { return q.id; })) + 1; setItem.call(localStorage, KEY, JSON.stringify(S)); if (typeof render === 'function') render(); } };
+      if (add.length) { S.punches = (S.punches || []).concat(add); S.pid = Math.max.apply(null, [0].concat(S.punches.map(function (q) { return q.id; }))) + 1; setItem.call(localStorage, KEY, JSON.stringify(S)); if (typeof render === 'function') render(); } };
     x.send();
   }
   window.hcPollPunches = pollPunches; setInterval(pollPunches, 10000);

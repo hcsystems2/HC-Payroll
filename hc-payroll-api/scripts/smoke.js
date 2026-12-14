@@ -23,6 +23,12 @@ const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, h
   for (let i = 0; i < 5; i++) await j('POST', '/api/punch', { emp: 'E01', pin: '000000' });
   ok((await j('POST', '/api/punch', { emp: 'E01', pin })).s === 429, 'lockout after 5 bad pins');
   ok((await j('POST', '/api/punch', { emp: 'E99', pin: '123456' })).s === 401, 'unknown employee rejected');
+  // night shift: a Time In late yesterday is answered by a Time Out, and a kiosk "flagged" entry is stored as such
+  await j('PUT', '/api/state', { state: { v: 1, employees: [{ id: 'E01' }, { id: 'E02' }] } }, t);
+  const manila = new Date(Date.now() + 8 * 3600e3), yest = new Date(manila - 864e5).toISOString().slice(0, 10), nowMin = manila.getUTCHours() * 60 + manila.getUTCMinutes();
+  const k = await j('POST', '/api/punch/kiosk', { emp: 'E02', date: yest, t: '23:59', type: 'IN', status: 'flagged', method: 'manual' }, t); ok(k.s === 200 && k.d.punch.status === 'flagged', 'kiosk flagged entry keeps its status');
+  const pin2 = (await j('POST', '/api/pins/reset', { emp: 'E02' }, t)).d.pins.E02;
+  const n = await j('POST', '/api/punch', { emp: 'E02', pin: pin2, lat: 14.5, lng: 121 }); ok(n.s === 200 && n.d.type === (nowMin <= 1079 ? 'OUT' : 'IN'), 'phone punch after midnight closes the night shift');
   ok((await j('POST', '/api/reset', { confirm: 'RESET' }, t)).s === 200 && !(await j('GET', '/api/state', null, t)).d.state, 'reset wipes state');
   console.log(fail ? fail + ' FAILED' : 'ALL PASSED'); srv.kill(); try { fs.unlinkSync(data); } catch (e) { } process.exit(fail ? 1 : 0);
 })();
