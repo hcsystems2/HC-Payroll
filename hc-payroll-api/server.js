@@ -127,7 +127,13 @@ async function openPunch(store, emp, date, t) {
   const y = new Date(Date.parse(date + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10), prev = await store.lastPunch(emp, y);
   if (!prev || prev.type !== 'IN') return null;
   const mins = x => Number(x.slice(0, 2)) * 60 + Number(x.slice(3, 5));
-  return 1440 - mins(prev.t) + mins(t) <= 18 * 60 ? prev : null;
+  if (1440 - mins(prev.t) + mins(t) > 18 * 60) return null;
+  // same rule as the desktop app: a shift that ended 6 hours ago is closed (it waits for approval), so it cannot swallow today's Time In
+  const st = await store.getState(), d = (st && st.data) || {}, shifts = d.shifts || [], who = (d.employees || []).find(e => e.id === emp) || {};
+  const code = (d.schedule || {})[emp + '|' + y] || who.shift, shift = shifts.find(s => s.code === code) || shifts.find(s => s.code === who.shift) || shifts[0];
+  if (!shift) return prev;
+  const end = mins(shift.out) + (mins(shift.out) <= mins(shift.in) ? 1440 : 0);
+  return end > mins(prev.t) && 1440 + mins(t) >= end + 360 ? null : prev;
 }
 
 // one Time In and one Time Out per day (rejected records do not count). Returns why a phone punch must be refused.
