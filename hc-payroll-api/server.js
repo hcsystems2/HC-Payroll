@@ -39,6 +39,7 @@ async function makeStore(prefix = '') {
       async resetAll() { await run('DELETE FROM app_state; DELETE FROM punches;'); },
       async removeDevice(id) { await run('DELETE FROM devices WHERE id=$1', [id]); },
       async clearPunches() { await run('DELETE FROM punches'); },
+      async stateUpdated() { const r = await run('SELECT updated_at FROM app_state WHERE id=1'); return r.rows[0] ? r.rows[0].updated_at : null; },
       async getState() { const r = await run('SELECT data, updated_at FROM app_state WHERE id=1'); return r.rows[0] ? { data: r.rows[0].data, updated: r.rows[0].updated_at } : null; },
       async putState(d) { await run('INSERT INTO app_state(id,data,updated_at) VALUES(1,$1,now()) ON CONFLICT(id) DO UPDATE SET data=$1, updated_at=now()', [d]); },
       async listPunches(since) { const r = await run('SELECT * FROM punches WHERE id>$1 ORDER BY id', [since || 0]); return r.rows.map(rowToPunch); },
@@ -78,6 +79,7 @@ async function makeStore(prefix = '') {
     async resetAll() { db.state = null; db.updated = null; db.punches = []; db.nid = 1; flush(); },
     async removeDevice(id) { db.devices = db.devices.filter(d => d.id !== id); flush(); },
     async clearPunches() { db.punches = []; db.nid = 1; flush(); },
+    async stateUpdated() { return db.state ? db.updated : null; },
     async getState() { return db.state ? { data: db.state, updated: db.updated } : null; },
     async putState(d) { db.state = d; db.updated = new Date().toISOString(); flush(); },
     async listPunches(since) { return db.punches.filter(p => p.id > (since || 0)); },
@@ -167,8 +169,15 @@ async function dayBlock(store, emp, date, t, type) {
 }
 
 // ---------- the API, built once per space ----------
-function createApi(store) {
+function createApi(saved) {
   const app = express.Router();
+
+  // live updates: every change to this space's data is announced to the PCs listening to this space
+  const listeners = new Set();
+  const tell = what => listeners.forEach(res => res.write('data: ' + what + '\n\n'));
+  const store = Object.assign({}, saved);
+  for (const [fn, what] of Object.entries({ putState: 'state', resetAll: 'state', addPunch: 'punches', setPunchStatus: 'punches', setPunchCity: 'punches', clearPunches: 'punches', putFingerprint: 'fp' }))
+    store[fn] = async (...args) => { const out = await saved[fn](...args); if (out !== false) tell(what); return out; };
 
   // admin login (payroll app)
   app.post('/api/login', (req, res) => {
@@ -401,6 +410,15 @@ function createApi(store) {
     const now = stored ? null : await store.getFingerprint(b.emp, b.finger);
     res.json({ ok: true, updated: now ? now.updated : updated, stored });
   });
+
+  app.get('/api/events', adminOnly, (req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no' });
+    res.write(': hello\n\n');
+    const beat = setInterval(() => res.write(': beat\n\n'), 25000);
+    listeners.add(res); res.on('close', () => { clearInterval(beat); listeners.delete(res); });
+  });
+  // the same news for a PC whose live channel is down
+  app.get('/api/version', adminOnly, async (req, res) => res.json({ state: await store.stateUpdated(), fp: Math.max(0, ...(await store.listFingerprints()).map(f => f.updated)) }));
 
   // PIN admin
   app.post('/api/pins/reset', adminOnly, async (req, res) => {

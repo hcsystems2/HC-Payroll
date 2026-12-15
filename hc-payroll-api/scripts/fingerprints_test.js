@@ -67,6 +67,33 @@ async function start(port, key) {
     ];
     const codes = []; for (const b of bad) codes.push((await j('PUT', F, b, L)).s);
     ok(codes.every(s => s === 400), 'bad input is refused: ' + codes.join());
+
+    // live updates: each space tells its own listeners, and nobody else
+    const listen = async p => {
+      const ac = new AbortController(), got = [];
+      const res = await fetch('http://127.0.0.1:3981' + p + '/events', { headers: { Authorization: 'Bearer ' + L }, signal: ac.signal });
+      if (res.ok) (async () => { try { for await (const c of res.body) got.push(...Buffer.from(c).toString().split('\n').filter(x => x.startsWith('data: ')).map(x => x.slice(6))); } catch (e) { } })();
+      return { res, got, stop: () => ac.abort(), take: async () => { await wait(150); return got.splice(0).join(); } };
+    };
+    ok((await fetch('http://127.0.0.1:3981/api/events')).status === 401 && (await j('GET', '/api/version')).s === 401, 'events and version need sign-in');
+    const prod = await listen('/api'), dev = await listen('/dev/api');
+    ok(prod.res.status === 200 && /event-stream/.test(prod.res.headers.get('content-type')), 'the event stream opens');
+    await prod.take(); await dev.take();
+    await j('PUT', '/dev/api/fingerprints', { emp: 'DEV2', finger: 'Left index', updated: T, data: b64 }, L);
+    let a = await dev.take(), b = await prod.take();
+    ok(a === 'fp' && b === '', 'a Development fingerprint tells Development only: ' + a + ' / ' + b);
+    await j('PUT', '/dev/api/fingerprints', { emp: 'DEV2', finger: 'Left index', updated: T - 1, data: b64 }, L);
+    ok(await dev.take() === '', 'an ignored upload tells nobody');
+    await j('PUT', '/api/state', { state: { v: 1, employees: [] } }, L);
+    a = await prod.take(); ok(a === 'state' && await dev.take() === '', 'saving the app data says state: ' + a);
+    await j('POST', '/api/punch/kiosk', { emp: 'E01', date: '2026-03-02', t: '08:00', type: 'IN' }, L);
+    a = await prod.take(); ok(a === 'punches', 'a time record says punches: ' + a);
+    await j('POST', '/api/punches/clear', { confirm: 'CLEAR' }, L);
+    a = await prod.take(); ok(a === 'punches', 'clearing time records says punches: ' + a);
+    r = await j('GET', '/api/version', null, L);
+    const st = await j('GET', '/api/state', null, L), top = Math.max(...((await j('GET', F, null, L)).d.items.map(x => x.updated)));
+    ok(r.d.state === st.d.updated && r.d.fp === top, 'version matches the app data and newest fingerprint: ' + JSON.stringify(r.d));
+    prod.stop(); dev.stop();
     await srv.stop();
 
     srv = await start(3982, OTHER); j = srv.j; L = srv.L;
