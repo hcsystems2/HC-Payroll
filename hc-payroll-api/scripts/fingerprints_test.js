@@ -90,6 +90,8 @@ async function start(port, key) {
     a = await prod.take(); ok(a === 'punches', 'a time record says punches: ' + a);
     await j('POST', '/api/punches/clear', { confirm: 'CLEAR' }, L);
     a = await prod.take(); ok(a === 'punches', 'clearing time records says punches: ' + a);
+    const kept = async p => (await fetch('http://127.0.0.1:3981' + p, { headers: { Authorization: 'Bearer ' + L } })).headers.get('cache-control');
+    ok(await kept('/api/state') === 'no-store' && await kept('/api/fingerprints') === 'no-store', 'answers with data are not to be kept by the PC');
     r = await j('GET', '/api/version', null, L);
     const st = await j('GET', '/api/state', null, L), top = Math.max(...((await j('GET', F, null, L)).d.items.map(x => x.updated)));
     ok(r.d.state === st.d.updated && r.d.fp === top, 'version matches the app data and newest fingerprint: ' + JSON.stringify(r.d));

@@ -171,6 +171,8 @@ async function dayBlock(store, emp, date, t, type) {
 // ---------- the API, built once per space ----------
 function createApi(saved) {
   const app = express.Router();
+  // payroll answers must not stay as readable copies in a PC's browser cache
+  app.use((req, res, next) => { res.setHeader('Cache-Control', 'no-store'); next(); });
 
   // live updates: every change to this space's data is announced to the PCs listening to this space
   const listeners = new Set();
