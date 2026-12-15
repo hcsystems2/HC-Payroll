@@ -18,7 +18,7 @@ if (!ADMIN_PASSWORD) { console.error('ADMIN_PASSWORD env var is required'); proc
 
 // ---------- storage ----------
 // prefix '' is Production. prefix 'dev_' is the Development space: same shape, its own tables (or its own file).
-const TABLES = /\b(punches_emp_date|app_state|punches|devices|enrol_codes|employee_pins)\b/g;
+const TABLES = /\b(punches_emp_date|app_state|punches|devices|enrol_codes|employee_pins|fingerprints)\b/g;
 async function makeStore(prefix = '') {
   if (process.env.DATABASE_URL) {
     const { Pool } = require('pg');
@@ -32,7 +32,8 @@ async function makeStore(prefix = '') {
       ALTER TABLE devices ADD COLUMN IF NOT EXISTS claim jsonb;
       ALTER TABLE devices ADD COLUMN IF NOT EXISTS last_claim jsonb;
       CREATE TABLE IF NOT EXISTS enrol_codes (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, expires timestamptz NOT NULL, tries int NOT NULL DEFAULT 0);
-      CREATE TABLE IF NOT EXISTS employee_pins (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, tries int NOT NULL DEFAULT 0, locked_until timestamptz);`);
+      CREATE TABLE IF NOT EXISTS employee_pins (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, tries int NOT NULL DEFAULT 0, locked_until timestamptz);
+      CREATE TABLE IF NOT EXISTS fingerprints (emp text NOT NULL, finger text NOT NULL, data text, updated bigint NOT NULL, removed boolean NOT NULL DEFAULT false, PRIMARY KEY(emp, finger));`);
     return {
       kind: 'postgres',
       async resetAll() { await run('DELETE FROM app_state; DELETE FROM punches;'); },
@@ -60,12 +61,16 @@ async function makeStore(prefix = '') {
       async setPin(emp, salt, hash) { await run('INSERT INTO employee_pins(emp,salt,hash,tries,locked_until) VALUES($1,$2,$3,0,NULL) ON CONFLICT(emp) DO UPDATE SET salt=$2,hash=$3,tries=0,locked_until=NULL', [emp, salt, hash]); },
       async pinFail(emp) { const r = await run("UPDATE employee_pins SET tries=tries+1, locked_until=CASE WHEN tries+1>=5 THEN now()+interval '15 minutes' ELSE locked_until END WHERE emp=$1 RETURNING tries, locked_until", [emp]); return r.rows[0]; },
       async pinOk(emp) { await run('UPDATE employee_pins SET tries=0, locked_until=NULL WHERE emp=$1', [emp]); },
+      async listFingerprints() { const r = await run('SELECT emp, finger, updated, removed FROM fingerprints ORDER BY emp, finger'); return r.rows.map(x => ({ emp: x.emp, finger: x.finger, updated: Number(x.updated), removed: !!x.removed })); },
+      async getFingerprint(emp, finger) { const r = await run('SELECT data, updated, removed FROM fingerprints WHERE emp=$1 AND finger=$2', [emp, finger]); const x = r.rows[0]; return x ? { data: x.data, updated: Number(x.updated), removed: !!x.removed } : null; },
+      // one statement, so two PCs saving at the same moment cannot let the older one win
+      async putFingerprint(f) { const r = await run('INSERT INTO fingerprints(emp,finger,data,updated,removed) VALUES($1,$2,$3,$4,$5) ON CONFLICT(emp,finger) DO UPDATE SET data=$3, updated=$4, removed=$5 WHERE fingerprints.updated < $4 RETURNING emp', [f.emp, f.finger, f.data, f.updated, f.removed]); return r.rows.length > 0; },
     };
   }
   // local JSON-file store (dev/testing only)
   const base = process.env.DATA_FILE || path.join(__dirname, 'data.json');
   const file = prefix ? base.replace(/(\.[^./\\]*)?$/, '-dev$1') : base;
-  let db = { state: null, updated: null, punches: [], pins: {}, nid: 1, devices: [], enrol: {} };
+  let db = { state: null, updated: null, punches: [], pins: {}, nid: 1, devices: [], enrol: {}, fingerprints: {} };
   try { db = Object.assign(db, JSON.parse(fs.readFileSync(file, 'utf8'))); } catch (e) { }
   const flush = () => fs.writeFileSync(file, JSON.stringify(db));
   return {
@@ -95,6 +100,9 @@ async function makeStore(prefix = '') {
     async setPin(emp, salt, hash) { db.pins[emp] = { emp, salt, hash, tries: 0, locked_until: null }; flush(); },
     async pinFail(emp) { const p = db.pins[emp]; p.tries++; if (p.tries >= 5) p.locked_until = new Date(Date.now() + 15 * 60000).toISOString(); flush(); return p; },
     async pinOk(emp) { const p = db.pins[emp]; if (p) { p.tries = 0; p.locked_until = null; flush(); } },
+    async listFingerprints() { return Object.values(db.fingerprints).map(f => ({ emp: f.emp, finger: f.finger, updated: f.updated, removed: f.removed })).sort((a, b) => (a.emp + '|' + a.finger).localeCompare(b.emp + '|' + b.finger)); },
+    async getFingerprint(emp, finger) { return db.fingerprints[emp + '|' + finger] || null; },
+    async putFingerprint(f) { const k = f.emp + '|' + f.finger, old = db.fingerprints[k]; if (old && old.updated >= f.updated) return false; db.fingerprints[k] = Object.assign({}, f); flush(); return true; },
   };
 }
 function rowToPunch(r) { return { id: Number(r.id), emp: r.emp, date: r.date, t: r.t, type: r.type, mode: r.mode, method: r.method, site: r.site, status: r.status, device: r.device, lat: r.lat, lng: r.lng, city: r.city || null }; }
@@ -111,6 +119,15 @@ const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(Str
 function adminOnly(req, res, next) { const t = readToken((req.headers.authorization || '').replace(/^Bearer /, '')); if (!t) return res.status(401).json({ error: 'unauthorized' }); req.auth = t; next(); }
 const hashPin = (pin, salt) => crypto.scryptSync(String(pin), salt, 32).toString('hex');
 const loginTries = new Map();
+
+// ---------- fingerprint templates are encrypted before they are stored ----------
+// FP_KEY = 32 random bytes, base64. Without it the fingerprint endpoints are off. Losing it means enrolling again.
+const fpKey = (() => { const k = Buffer.from(process.env.FP_KEY || '', 'base64'); return k.length === 32 ? k : null; })();
+// emp and finger are bound to the cipher text, so a row moved to another employee does not decrypt
+function seal(plain, aad) { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', fpKey, iv); c.setAAD(Buffer.from(aad)); const body = Buffer.concat([c.update(plain), c.final()]); return [iv, c.getAuthTag(), body].map(b => b.toString('base64')).join('.'); }
+function unseal(sealed, aad) { const [iv, tag, body] = String(sealed).split('.').map(x => Buffer.from(x, 'base64')); const d = crypto.createDecipheriv('aes-256-gcm', fpKey, iv, { authTagLength: 16 }); d.setAAD(Buffer.from(aad)); d.setAuthTag(tag); return Buffer.concat([d.update(body), d.final()]); }
+function fpOn(req, res, next) { if (!fpKey) return res.status(503).json({ error: 'fingerprint cloud is not set up (FP_KEY)' }); next(); }
+const fpEmp = v => typeof v === 'string' && /^[A-Z0-9_-]{1,20}$/.test(v), fpFinger = v => typeof v === 'string' && /^[A-Za-z0-9 _-]{1,40}$/.test(v);
 
 // ---------- helpers ----------
 const phNow = () => { const d = new Date(Date.now() + 8 * 3600e3); const iso = d.toISOString(); return { date: iso.slice(0, 10), t: iso.slice(11, 16) }; }; // Asia/Manila (UTC+8)
@@ -365,6 +382,24 @@ function createApi(store) {
     const p = await store.addPunch({ emp: ses.emp, date, t, type: b.type, mode, method: ses.unverified ? 'phone-bio-unverified' : 'phone-bio', site, status, device: ses.dev, lat: gps ? lat : null, lng: gps ? lng : null });
     if (gps) cityOf(lat, lng).then(c => c && store.setPunchCity(p.id, c)).catch(() => { });   // city lookup after replying, so the phone is never kept waiting
     res.json({ ok: true, type: p.type, t: p.t, date: p.date, mode: p.mode, flagged: status === 'flagged', unverified: !!ses.unverified, reason: ses.unverified ? 'phone' : siteFlag ? 'location' : '' });
+  });
+
+  // fingerprints (admin). The newest change of an employee's finger wins; a removal is kept so every PC deletes its copy.
+  app.get('/api/fingerprints', adminOnly, fpOn, async (req, res) => res.json({ items: await store.listFingerprints() }));
+  app.get('/api/fingerprints/one', adminOnly, fpOn, async (req, res) => {
+    const emp = req.query.emp, finger = req.query.finger; if (!fpEmp(emp) || !fpFinger(finger)) return res.status(400).json({ error: 'emp and finger required' });
+    const f = await store.getFingerprint(emp, finger); if (!f || f.removed || !f.data) return res.status(404).json({ error: 'fingerprint not found' });
+    let plain; try { plain = unseal(f.data, emp + '|' + finger); } catch (e) { return res.status(422).json({ error: 'cannot decrypt this fingerprint (FP_KEY changed?)' }); }
+    res.json({ data: plain.toString('base64'), updated: f.updated });
+  });
+  app.put('/api/fingerprints', adminOnly, fpOn, async (req, res) => {
+    const b = req.body || {}, removed = b.removed === true;
+    if (!fpEmp(b.emp) || !fpFinger(b.finger) || !Number.isSafeInteger(b.updated) || b.updated <= 0) return res.status(400).json({ error: 'emp, finger and updated required' });
+    if (!removed && !(typeof b.data === 'string' && b.data.length <= 20000 && b.data.length % 4 === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(b.data))) return res.status(400).json({ error: 'data required' });
+    const updated = Math.min(b.updated, Date.now());   // a PC with a fast clock must not beat every later change
+    const stored = await store.putFingerprint({ emp: b.emp, finger: b.finger, data: removed ? null : seal(Buffer.from(b.data, 'base64'), b.emp + '|' + b.finger), updated, removed });
+    const now = stored ? null : await store.getFingerprint(b.emp, b.finger);
+    res.json({ ok: true, updated: now ? now.updated : updated, stored });
   });
 
   // PIN admin

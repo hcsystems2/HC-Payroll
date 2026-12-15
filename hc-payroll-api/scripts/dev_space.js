@@ -4,11 +4,12 @@ const { spawn } = require('child_process'); const fs = require('fs'), path = req
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hc-dev-'));
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const TABLES = /\b(app_state|punches|punches_emp_date|devices|enrol_codes|employee_pins)\b/;
-const named = sql => sql.replace(/\bdev_(app_state|punches_emp_date|punches|devices|enrol_codes|employee_pins)\b/g, '');   // what is left after the dev names are taken out
+const TABLES = /\b(app_state|punches|punches_emp_date|devices|enrol_codes|employee_pins|fingerprints)\b/;
+const named = sql => sql.replace(/\bdev_(app_state|punches_emp_date|punches|devices|enrol_codes|employee_pins|fingerprints)\b/g, '');   // what is left after the dev names are taken out
 
 async function start(port, extra, args = []) {
   const env = Object.assign({}, process.env, { PORT: String(port), ADMIN_PASSWORD: 'test-pass' }, extra);
+  env.FP_KEY = Buffer.alloc(32, 7).toString('base64');
   if (!extra.DATABASE_URL) delete env.DATABASE_URL;
   const srv = spawn('node', [...args, path.join(__dirname, '..', 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   const base = 'http://127.0.0.1:' + port;
@@ -60,6 +61,7 @@ async function postgres() {
   const calls = async p => {
     fs.writeFileSync(log, '');
     await j('GET', p + '/state', null, L); await j('PUT', p + '/state', { state: { v: 1 } }, L); await j('GET', p + '/punches', null, L); await j('GET', p + '/devices', null, L);
+    await j('PUT', p + '/fingerprints', { emp: 'T1', finger: 'Left index', updated: 1, data: 'AAAA' }, L); await j('GET', p + '/fingerprints', null, L); await j('GET', p + '/fingerprints/one?emp=T1&finger=Left%20index', null, L);
     await j('POST', p + '/pins/reset', { emp: 'T1' }, L); await j('POST', p + '/reset', { confirm: 'RESET' }, L); await j('POST', p + '/punches/clear', { confirm: 'CLEAR' }, L);
     return read();
   };
