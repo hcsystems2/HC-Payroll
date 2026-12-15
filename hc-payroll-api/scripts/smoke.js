@@ -7,7 +7,7 @@ const base = 'http://127.0.0.1:3977'; let fail = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
 const j = async (m, p, b, t) => { const r = await fetch(base + p, { method: m, headers: Object.assign({ 'Content-Type': 'application/json' }, t ? { Authorization: 'Bearer ' + t } : {}), body: b ? JSON.stringify(b) : undefined }); let d = null; try { d = await r.json(); } catch (e) { } return { s: r.status, d }; };
 (async () => {
-  await new Promise(r => setTimeout(r, 1200));
+  for (let i = 0; i < 150; i++) { try { if ((await fetch(base + '/health')).ok) break; } catch (e) { } await new Promise(r => setTimeout(r, 100)); }   // a cold start can take seconds
   ok((await j('GET', '/api/state')).s === 401, 'state requires auth');
   ok((await j('POST', '/api/login', { username: 'Admin', password: 'bad' })).s === 401, 'bad password rejected');
   ok((await j('POST', '/api/login', { username: 'root', password: 'test-pass' })).s === 401, 'wrong username rejected');

@@ -17,11 +17,14 @@ const SITE_LAT = Number(process.env.SITE_LAT || 0), SITE_LNG = Number(process.en
 if (!ADMIN_PASSWORD) { console.error('ADMIN_PASSWORD env var is required'); process.exit(1); }
 
 // ---------- storage ----------
-async function makeStore() {
+// prefix '' is Production. prefix 'dev_' is the Development space: same shape, its own tables (or its own file).
+const TABLES = /\b(punches_emp_date|app_state|punches|devices|enrol_codes|employee_pins)\b/g;
+async function makeStore(prefix = '') {
   if (process.env.DATABASE_URL) {
     const { Pool } = require('pg');
     const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSL === 'off' ? false : { rejectUnauthorized: false } });
-    await pool.query(`CREATE TABLE IF NOT EXISTS app_state (id int PRIMARY KEY, data jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
+    const run = (sql, args) => pool.query(sql.replace(TABLES, prefix + '$1'), args);   // every statement goes through here
+    await run(`CREATE TABLE IF NOT EXISTS app_state (id int PRIMARY KEY, data jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
       CREATE TABLE IF NOT EXISTS punches (id bigserial PRIMARY KEY, emp text NOT NULL, date text NOT NULL, t text NOT NULL, type text NOT NULL, mode text, method text, site text, status text, device text, lat double precision, lng double precision, created_at timestamptz NOT NULL DEFAULT now());
       CREATE INDEX IF NOT EXISTS punches_emp_date ON punches(emp, date);
       CREATE TABLE IF NOT EXISTS devices (id text PRIMARY KEY, emp text NOT NULL, pubkey text NOT NULL, model text, status text NOT NULL DEFAULT 'approved', created_at timestamptz NOT NULL DEFAULT now(), claim jsonb);
@@ -32,35 +35,36 @@ async function makeStore() {
       CREATE TABLE IF NOT EXISTS employee_pins (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, tries int NOT NULL DEFAULT 0, locked_until timestamptz);`);
     return {
       kind: 'postgres',
-      async resetAll() { await pool.query('DELETE FROM app_state; DELETE FROM punches;'); },
-      async removeDevice(id) { await pool.query('DELETE FROM devices WHERE id=$1', [id]); },
-      async clearPunches() { await pool.query('DELETE FROM punches'); },
-      async getState() { const r = await pool.query('SELECT data, updated_at FROM app_state WHERE id=1'); return r.rows[0] ? { data: r.rows[0].data, updated: r.rows[0].updated_at } : null; },
-      async putState(d) { await pool.query('INSERT INTO app_state(id,data,updated_at) VALUES(1,$1,now()) ON CONFLICT(id) DO UPDATE SET data=$1, updated_at=now()', [d]); },
-      async listPunches(since) { const r = await pool.query('SELECT * FROM punches WHERE id>$1 ORDER BY id', [since || 0]); return r.rows.map(rowToPunch); },
-      async addPunch(p) { const r = await pool.query('INSERT INTO punches(emp,date,t,type,mode,method,site,status,device,lat,lng) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *', [p.emp, p.date, p.t, p.type, p.mode, p.method, p.site, p.status, p.device, p.lat, p.lng]); return rowToPunch(r.rows[0]); },
-      async setPunchCity(id, city) { await pool.query('UPDATE punches SET city=$2 WHERE id=$1', [id, city]); },
-      async setPunchStatus(id, status, method) { await pool.query('UPDATE punches SET status=$2, method=COALESCE($3, method) WHERE id=$1', [id, status, method || null]); },
-      async lastPunch(emp, date) { const r = await pool.query('SELECT * FROM punches WHERE emp=$1 AND date=$2 ORDER BY id DESC LIMIT 1', [emp, date]); return r.rows[0] ? rowToPunch(r.rows[0]) : null; },
-      async getDevice(id) { const r = await pool.query('SELECT * FROM devices WHERE id=$1', [id]); return r.rows[0] || null; },
-      async addDevice(d) { await pool.query('INSERT INTO devices(id,emp,pubkey,model,status) VALUES($1,$2,$3,$4,$5)', [d.id, d.emp, d.pubkey, d.model, d.status]); },
-      async listDevices() { const r = await pool.query('SELECT id,emp,model,status,created_at,claim,last_claim FROM devices ORDER BY created_at DESC'); return r.rows; },
-      async setDeviceClaim(id, claim) { await pool.query('UPDATE devices SET claim=$2 WHERE id=$1', [id, claim ? JSON.stringify(claim) : null]); },
-      async approveDeviceClaim(id) { await pool.query("UPDATE devices SET emp=claim->>'emp', last_claim=claim, claim=NULL, status='approved' WHERE id=$1 AND claim IS NOT NULL", [id]); },
-      async setDeviceStatus(id, status) { await pool.query('UPDATE devices SET status=$2 WHERE id=$1', [id, status]); },
-      async setDeviceEmp(id, emp) { await pool.query("UPDATE devices SET emp=$2, status='approved' WHERE id=$1", [id, emp]); },
-      async setEnrol(emp, salt, hash, expires) { await pool.query('INSERT INTO enrol_codes(emp,salt,hash,expires,tries) VALUES($1,$2,$3,$4,0) ON CONFLICT(emp) DO UPDATE SET salt=$2,hash=$3,expires=$4,tries=0', [emp, salt, hash, expires]); },
-      async getEnrol(emp) { const r = await pool.query('SELECT * FROM enrol_codes WHERE emp=$1', [emp]); return r.rows[0] || null; },
-      async enrolTry(emp) { await pool.query('UPDATE enrol_codes SET tries=tries+1 WHERE emp=$1', [emp]); },
-      async delEnrol(emp) { await pool.query('DELETE FROM enrol_codes WHERE emp=$1', [emp]); },
-      async getPin(emp) { const r = await pool.query('SELECT * FROM employee_pins WHERE emp=$1', [emp]); return r.rows[0] || null; },
-      async setPin(emp, salt, hash) { await pool.query('INSERT INTO employee_pins(emp,salt,hash,tries,locked_until) VALUES($1,$2,$3,0,NULL) ON CONFLICT(emp) DO UPDATE SET salt=$2,hash=$3,tries=0,locked_until=NULL', [emp, salt, hash]); },
-      async pinFail(emp) { const r = await pool.query("UPDATE employee_pins SET tries=tries+1, locked_until=CASE WHEN tries+1>=5 THEN now()+interval '15 minutes' ELSE locked_until END WHERE emp=$1 RETURNING tries, locked_until", [emp]); return r.rows[0]; },
-      async pinOk(emp) { await pool.query('UPDATE employee_pins SET tries=0, locked_until=NULL WHERE emp=$1', [emp]); },
+      async resetAll() { await run('DELETE FROM app_state; DELETE FROM punches;'); },
+      async removeDevice(id) { await run('DELETE FROM devices WHERE id=$1', [id]); },
+      async clearPunches() { await run('DELETE FROM punches'); },
+      async getState() { const r = await run('SELECT data, updated_at FROM app_state WHERE id=1'); return r.rows[0] ? { data: r.rows[0].data, updated: r.rows[0].updated_at } : null; },
+      async putState(d) { await run('INSERT INTO app_state(id,data,updated_at) VALUES(1,$1,now()) ON CONFLICT(id) DO UPDATE SET data=$1, updated_at=now()', [d]); },
+      async listPunches(since) { const r = await run('SELECT * FROM punches WHERE id>$1 ORDER BY id', [since || 0]); return r.rows.map(rowToPunch); },
+      async addPunch(p) { const r = await run('INSERT INTO punches(emp,date,t,type,mode,method,site,status,device,lat,lng) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *', [p.emp, p.date, p.t, p.type, p.mode, p.method, p.site, p.status, p.device, p.lat, p.lng]); return rowToPunch(r.rows[0]); },
+      async setPunchCity(id, city) { await run('UPDATE punches SET city=$2 WHERE id=$1', [id, city]); },
+      async setPunchStatus(id, status, method) { await run('UPDATE punches SET status=$2, method=COALESCE($3, method) WHERE id=$1', [id, status, method || null]); },
+      async lastPunch(emp, date) { const r = await run('SELECT * FROM punches WHERE emp=$1 AND date=$2 ORDER BY id DESC LIMIT 1', [emp, date]); return r.rows[0] ? rowToPunch(r.rows[0]) : null; },
+      async getDevice(id) { const r = await run('SELECT * FROM devices WHERE id=$1', [id]); return r.rows[0] || null; },
+      async addDevice(d) { await run('INSERT INTO devices(id,emp,pubkey,model,status) VALUES($1,$2,$3,$4,$5)', [d.id, d.emp, d.pubkey, d.model, d.status]); },
+      async listDevices() { const r = await run('SELECT id,emp,model,status,created_at,claim,last_claim FROM devices ORDER BY created_at DESC'); return r.rows; },
+      async setDeviceClaim(id, claim) { await run('UPDATE devices SET claim=$2 WHERE id=$1', [id, claim ? JSON.stringify(claim) : null]); },
+      async approveDeviceClaim(id) { await run("UPDATE devices SET emp=claim->>'emp', last_claim=claim, claim=NULL, status='approved' WHERE id=$1 AND claim IS NOT NULL", [id]); },
+      async setDeviceStatus(id, status) { await run('UPDATE devices SET status=$2 WHERE id=$1', [id, status]); },
+      async setDeviceEmp(id, emp) { await run("UPDATE devices SET emp=$2, status='approved' WHERE id=$1", [id, emp]); },
+      async setEnrol(emp, salt, hash, expires) { await run('INSERT INTO enrol_codes(emp,salt,hash,expires,tries) VALUES($1,$2,$3,$4,0) ON CONFLICT(emp) DO UPDATE SET salt=$2,hash=$3,expires=$4,tries=0', [emp, salt, hash, expires]); },
+      async getEnrol(emp) { const r = await run('SELECT * FROM enrol_codes WHERE emp=$1', [emp]); return r.rows[0] || null; },
+      async enrolTry(emp) { await run('UPDATE enrol_codes SET tries=tries+1 WHERE emp=$1', [emp]); },
+      async delEnrol(emp) { await run('DELETE FROM enrol_codes WHERE emp=$1', [emp]); },
+      async getPin(emp) { const r = await run('SELECT * FROM employee_pins WHERE emp=$1', [emp]); return r.rows[0] || null; },
+      async setPin(emp, salt, hash) { await run('INSERT INTO employee_pins(emp,salt,hash,tries,locked_until) VALUES($1,$2,$3,0,NULL) ON CONFLICT(emp) DO UPDATE SET salt=$2,hash=$3,tries=0,locked_until=NULL', [emp, salt, hash]); },
+      async pinFail(emp) { const r = await run("UPDATE employee_pins SET tries=tries+1, locked_until=CASE WHEN tries+1>=5 THEN now()+interval '15 minutes' ELSE locked_until END WHERE emp=$1 RETURNING tries, locked_until", [emp]); return r.rows[0]; },
+      async pinOk(emp) { await run('UPDATE employee_pins SET tries=0, locked_until=NULL WHERE emp=$1', [emp]); },
     };
   }
   // local JSON-file store (dev/testing only)
-  const file = process.env.DATA_FILE || path.join(__dirname, 'data.json');
+  const base = process.env.DATA_FILE || path.join(__dirname, 'data.json');
+  const file = prefix ? base.replace(/(\.[^./\\]*)?$/, '-dev$1') : base;
   let db = { state: null, updated: null, punches: [], pins: {}, nid: 1, devices: [], enrol: {} };
   try { db = Object.assign(db, JSON.parse(fs.readFileSync(file, 'utf8'))); } catch (e) { }
   const flush = () => fs.writeFileSync(file, JSON.stringify(db));
@@ -145,19 +149,9 @@ async function dayBlock(store, emp, date, t, type) {
   return !isOpen && todayOut ? 'Already timed out at ' + todayOut.t : '';
 }
 
-(async () => {
-  const store = await makeStore();
-  const app = express();
-  app.disable('x-powered-by');
-  app.use(express.json({ limit: '25mb' }));
-  app.use((req, res, next) => {
-    const o = req.headers.origin;
-    if (o && (ALLOWED_ORIGINS.includes('*') || ALLOWED_ORIGINS.includes(o))) { res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin'); }
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization'); res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,OPTIONS');
-    if (req.method === 'OPTIONS') return res.sendStatus(204); next();
-  });
-
-  app.get('/health', (q, r) => r.json({ ok: true, store: store.kind }));
+// ---------- the API, built once per space ----------
+function createApi(store) {
+  const app = express.Router();
 
   // admin login (payroll app)
   app.post('/api/login', (req, res) => {
@@ -178,9 +172,10 @@ async function dayBlock(store, emp, date, t, type) {
   app.put('/api/state', adminOnly, async (req, res) => {
     const st = req.body && req.body.state; if (!st || typeof st !== 'object') return res.status(400).json({ error: 'state required' });
     const server = await store.listPunches(0);
-    // seed: if server has no punches yet, import the client's (demo) punches once
+    // seed: on the first upload (or while the server has no punches) import the client's records, skipping any already here
+    const seed = !server.length || !(await store.getState()), same = p => server.some(x => x.emp === p.emp && x.date === p.date && x.t === p.t && x.type === p.type);
     let punches = server;
-    if (!server.length && Array.isArray(st.punches) && st.punches.length) { for (const p of st.punches) await store.addPunch({ emp: p.emp, date: p.date, t: p.t, type: p.type, mode: p.mode, method: p.method, site: p.site, status: p.status, device: p.device, lat: null, lng: null }); punches = await store.listPunches(0); }
+    if (seed && Array.isArray(st.punches) && st.punches.length) { for (const p of st.punches) if (!same(p)) await store.addPunch({ emp: p.emp, date: p.date, t: p.t, type: p.type, mode: p.mode, method: p.method, site: p.site, status: p.status, device: p.device, lat: null, lng: null }); punches = await store.listPunches(0); }
     else for (const p of (st.punches || [])) { const sp = server.find(x => x.id === p.id); if (sp && sp.status !== p.status && !(p.status === 'flagged' && sp.status !== 'flagged')) await store.setPunchStatus(p.id, p.status); }
     const copy = Object.assign({}, st); delete copy.punches; delete copy.pid;
     await store.putState(copy);
@@ -402,6 +397,27 @@ async function dayBlock(store, emp, date, t, type) {
     const p = await store.addPunch({ emp, date, t, type, mode, method: 'phone', site: 'HQ', status, device: String(b.device || '').slice(0, 80), lat: hasGps ? lat : null, lng: hasGps ? lng : null });
     res.json({ ok: true, type: p.type, date: p.date, t: p.t, status: p.status });
   });
+
+  return app;
+}
+
+(async () => {
+  const store = await makeStore();
+  let devStore = null;   // Production must start even if the Development space cannot be set up
+  try { devStore = await makeStore('dev_'); } catch (e) { console.error('Development space unavailable:', e.message); }
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(express.json({ limit: '25mb' }));
+  app.use((req, res, next) => {
+    const o = req.headers.origin;
+    if (o && (ALLOWED_ORIGINS.includes('*') || ALLOWED_ORIGINS.includes(o))) { res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin'); }
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization'); res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,OPTIONS');
+    if (req.method === 'OPTIONS') return res.sendStatus(204); next();
+  });
+
+  app.get('/health', (q, r) => r.json({ ok: true, store: store.kind }));
+  if (devStore) app.use('/dev', createApi(devStore));   // /dev/api/...  Development
+  app.use(createApi(store));                            // /api/...      Production
 
   // API only. The payroll UI stays local (WebView2). Optional bare phone test page, off by default:
   if (process.env.ENABLE_CLOCK_PAGE === '1') app.get('/clock', (q, r) => r.sendFile(path.join(__dirname, 'public', 'clock.html')));

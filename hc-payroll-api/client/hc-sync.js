@@ -3,16 +3,17 @@
      window.HC_API = 'https://<your-app>.up.railway.app'; window.HC_USER = 'Admin'; window.HC_PASSWORD = '<admin password>';
    Behaviour: on load, pulls state from the cloud DB into localStorage (sync XHR, so the app boots with it);
    every app save() is pushed back (debounced); punches from phones are polled every 20 s.
-   If the cloud is unreachable the app keeps working from localStorage and retries. */
+   If the cloud is unreachable the app keeps working from localStorage and retries.
+   Production: HC_ENV='prod', HC_API is the server. Development: HC_ENV='dev', HC_API ends in /dev (its own cloud data). */
 (function () {
-  var PROD = window.HC_ENV === 'prod';
-  var KEY = PROD ? 'hcp-prod' : 'hcp-wireframe-v2', API = (window.HC_API || '').replace(/\/$/, ''), PW = window.HC_PASSWORD || '', USER = window.HC_USER || 'Admin';
+  var PROD = window.HC_ENV === 'prod', DEV = window.HC_ENV === 'dev';
+  var KEY = PROD ? 'hcp-prod' : DEV ? 'hcp-dev' : 'hcp-wireframe-v2', API = (window.HC_API || '').replace(/\/$/, ''), PW = window.HC_PASSWORD || '', USER = window.HC_USER || 'Admin';
   if (!API) return;
   var cloudEmpty = false, token = null, setItem = Storage.prototype.setItem, pushing = false, timer = null;
   var synced = false, hadLocal = !!localStorage.getItem(KEY);
   /* Production must never write over the cloud with something it did not get from there: not before this PC has
      seen the cloud at least once, and not while existing cloud data is still waiting to be set up (env not marked). */
-  function mayPush(st) { return !PROD || ((synced || hadLocal) && st.env === 'production'); }
+  function mayPush(st) { return PROD ? (synced || hadLocal) && st.env === 'production' : !DEV || synced || hadLocal; }
   function xhr(method, path, body, async) {
     var x = new XMLHttpRequest(); x.open(method, API + path, !!async); x.setRequestHeader('Content-Type', 'application/json');
     if (token) x.setRequestHeader('Authorization', 'Bearer ' + token); if (async) x.timeout = 8000; return x;
@@ -63,13 +64,15 @@
     getState(function (status, res) {
       if (!res) return retry(status);
       var seen = localStorage.getItem(SEEN);
-      if (res.state && res.updated && seen !== String(res.updated) && (seen !== null || PROD)) { pushing = false; return conflict(res); }
+      if (res.state && res.updated && seen !== String(res.updated) && (seen !== null || PROD || DEV)) { pushing = false; return conflict(res); }
       var sent = localStorage.getItem(KEY), body = JSON.parse(sent);
       body.punches = (body.punches || []).filter(function (q) { return !(q.id < 0); });   // unsent entries go one by one through hcPostPunch
       var x = xhr('PUT', '/api/state', null, true);
+      /* a cloud with no time records takes ours and numbers them itself: Development reads them back, or they would show twice */
+      var renumbered = DEV && body.punches.length && !(res.state && res.state.punches && res.state.punches.length);
       x.onloadend = function () {
         if (x.status !== 200) return retry(x.status);
-        getState(function (s2, after) { pushing = false; if (after) mark(SEEN, after.updated); if (localStorage.getItem(KEY) === sent) mark(DIRTY, null); else schedule(); });
+        getState(function (s2, after) { pushing = false; if (after) mark(SEEN, after.updated); if (localStorage.getItem(KEY) !== sent) return schedule(); mark(DIRTY, null); if (renumbered) window.location.reload(); });
       };
       x.send(JSON.stringify({ state: body }));
     });

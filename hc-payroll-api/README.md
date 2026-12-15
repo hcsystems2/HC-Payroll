@@ -18,6 +18,8 @@ Not a website. It is the cloud database and API that two clients talk to:
 | `POST /api/pins/reset {emp}` or `{emps:[]}` | admin | new 6-digit PIN, returned once |
 | `POST /api/punch {emp,pin,mode,lat,lng,device}` | employee PIN | server sets time (Manila) and IN/OUT |
 
+Every `/api/...` route also exists as `/dev/api/...` for Development mode. It uses its own `dev_` tables and never touches Production data. Phones only use Production.
+
 PIN: 5 bad tries locks that employee for 15 min. Missing GPS or outside geofence -> punch is flagged.
 
 ## WebView2 client
