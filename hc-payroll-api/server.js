@@ -45,6 +45,8 @@ async function makeStore(prefix = '') {
       async listPunches(since) { const r = await run('SELECT * FROM punches WHERE id>$1 ORDER BY id', [since || 0]); return r.rows.map(rowToPunch); },
       async addPunch(p) { const r = await run('INSERT INTO punches(emp,date,t,type,mode,method,site,status,device,lat,lng) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *', [p.emp, p.date, p.t, p.type, p.mode, p.method, p.site, p.status, p.device, p.lat, p.lng]); return rowToPunch(r.rows[0]); },
       async setPunchCity(id, city) { await run('UPDATE punches SET city=$2 WHERE id=$1', [id, city]); },
+      async setPunchType(id, type) { await run('UPDATE punches SET type=$2 WHERE id=$1', [id, type]); },
+      async getPunch(id) { const r = await run('SELECT * FROM punches WHERE id=$1', [id]); return r.rows[0] ? rowToPunch(r.rows[0]) : null; },
       async setPunchStatus(id, status, method) { await run('UPDATE punches SET status=$2, method=COALESCE($3, method) WHERE id=$1', [id, status, method || null]); },
       async lastPunch(emp, date) { const r = await run('SELECT * FROM punches WHERE emp=$1 AND date=$2 ORDER BY id DESC LIMIT 1', [emp, date]); return r.rows[0] ? rowToPunch(r.rows[0]) : null; },
       async getDevice(id) { const r = await run('SELECT * FROM devices WHERE id=$1', [id]); return r.rows[0] || null; },
@@ -85,6 +87,8 @@ async function makeStore(prefix = '') {
     async listPunches(since) { return db.punches.filter(p => p.id > (since || 0)); },
     async addPunch(p) { const q = Object.assign({}, p, { id: db.nid++ }); db.punches.push(q); flush(); return q; },
     async setPunchCity(id, city) { const p = db.punches.find(x => x.id === id); if (p) { p.city = city; flush(); } },
+    async setPunchType(id, type) { const p = db.punches.find(x => x.id === id); if (p) { p.type = type; flush(); } },
+    async getPunch(id) { return db.punches.find(x => x.id === id) || null; },
     async setPunchStatus(id, status, method) { const p = db.punches.find(x => x.id === id); if (p) { p.status = status; if (method) p.method = method; flush(); } },
     async lastPunch(emp, date) { const a = db.punches.filter(p => p.emp === emp && p.date === date); return a[a.length - 1] || null; },
     async getDevice(id) { return db.devices.find(d => d.id === id) || null; },
@@ -210,6 +214,23 @@ function createApi(saved) {
     res.json({ ok: true, punches: punches.length });
   });
   app.get('/api/punches', adminOnly, async (req, res) => res.json({ punches: await store.listPunches(Number(req.query.since || 0)) }));
+
+  // Correct the IN/OUT type of existing punches (e.g. a night-shift punch saved the wrong way round). Type only, nothing else.
+  // Body: { changes: [{ id, type: 'IN'|'OUT' }], apply: true }. Without apply:true it is a dry run and changes nothing.
+  app.post('/api/punches/type', adminOnly, async (req, res) => {
+    const list = (req.body || {}).changes;
+    if (!Array.isArray(list) || !list.length || list.length > 500) return res.status(400).json({ error: 'send changes: [{id, type}] (1-500)' });
+    const plan = [];
+    for (const c of list) {
+      const id = Number(c && c.id); const type = c && c.type;
+      if (!Number.isInteger(id) || !['IN', 'OUT'].includes(type)) return res.status(400).json({ error: 'invalid change', change: c });
+      const p = await store.getPunch(id); if (!p) return res.status(404).json({ error: 'no punch with id ' + id });
+      plan.push({ id, emp: p.emp, date: p.date, t: p.t, from: p.type, to: type, noop: p.type === type });
+    }
+    if ((req.body || {}).apply !== true) return res.json({ ok: true, dryRun: true, plan });
+    for (const x of plan) if (!x.noop) { await store.setPunchType(x.id, x.to); console.log('AUDIT punch type', JSON.stringify({ by: req.auth && req.auth.u, at: new Date().toISOString(), id: x.id, emp: x.emp, date: x.date, t: x.t, from: x.from, to: x.to })); }
+    res.json({ ok: true, dryRun: false, changed: plan.filter(x => !x.noop).length, plan });
+  });
 
   // attendance kiosk (scanner PC): signed-in app records a punch; server stamps nothing but validates and stores it
   app.post('/api/punch/kiosk', adminOnly, async (req, res) => {
