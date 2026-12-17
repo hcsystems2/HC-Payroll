@@ -46,6 +46,7 @@ async function makeStore(prefix = '') {
       async addPunch(p) { const r = await run('INSERT INTO punches(emp,date,t,type,mode,method,site,status,device,lat,lng) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *', [p.emp, p.date, p.t, p.type, p.mode, p.method, p.site, p.status, p.device, p.lat, p.lng]); return rowToPunch(r.rows[0]); },
       async setPunchCity(id, city) { await run('UPDATE punches SET city=$2 WHERE id=$1', [id, city]); },
       async setPunchType(id, type) { await run('UPDATE punches SET type=$2 WHERE id=$1', [id, type]); },
+      async setPunchTime(id, t) { await run('UPDATE punches SET t=$2 WHERE id=$1', [id, t]); },
       async getPunch(id) { const r = await run('SELECT * FROM punches WHERE id=$1', [id]); return r.rows[0] ? rowToPunch(r.rows[0]) : null; },
       async setPunchStatus(id, status, method) { await run('UPDATE punches SET status=$2, method=COALESCE($3, method) WHERE id=$1', [id, status, method || null]); },
       async lastPunch(emp, date) { const r = await run('SELECT * FROM punches WHERE emp=$1 AND date=$2 ORDER BY id DESC LIMIT 1', [emp, date]); return r.rows[0] ? rowToPunch(r.rows[0]) : null; },
@@ -88,6 +89,7 @@ async function makeStore(prefix = '') {
     async addPunch(p) { const q = Object.assign({}, p, { id: db.nid++ }); db.punches.push(q); flush(); return q; },
     async setPunchCity(id, city) { const p = db.punches.find(x => x.id === id); if (p) { p.city = city; flush(); } },
     async setPunchType(id, type) { const p = db.punches.find(x => x.id === id); if (p) { p.type = type; flush(); } },
+    async setPunchTime(id, t) { const p = db.punches.find(x => x.id === id); if (p) { p.t = t; flush(); } },
     async getPunch(id) { return db.punches.find(x => x.id === id) || null; },
     async setPunchStatus(id, status, method) { const p = db.punches.find(x => x.id === id); if (p) { p.status = status; if (method) p.method = method; flush(); } },
     async lastPunch(emp, date) { const a = db.punches.filter(p => p.emp === emp && p.date === date); return a[a.length - 1] || null; },
@@ -229,6 +231,24 @@ function createApi(saved) {
     }
     if ((req.body || {}).apply !== true) return res.json({ ok: true, dryRun: true, plan });
     for (const x of plan) if (!x.noop) { await store.setPunchType(x.id, x.to); console.log('AUDIT punch type', JSON.stringify({ by: req.auth && req.auth.u, at: new Date().toISOString(), id: x.id, emp: x.emp, date: x.date, t: x.t, from: x.from, to: x.to })); }
+    res.json({ ok: true, dryRun: false, changed: plan.filter(x => !x.noop).length, plan });
+  });
+
+  // Correct the clock time of existing punches. Each change must state the time it expects to find (from) so a stale list can never overwrite a newer value.
+  // Body: { changes: [{ id, from: 'HH:MM', to: 'HH:MM' }], apply: true }. Without apply:true it is a dry run.
+  app.post('/api/punches/time', adminOnly, async (req, res) => {
+    const list = (req.body || {}).changes, hm = /^([01]\d|2[0-3]):[0-5]\d$/;
+    if (!Array.isArray(list) || !list.length || list.length > 500) return res.status(400).json({ error: 'send changes: [{id, from, to}] (1-500)' });
+    const plan = [];
+    for (const c of list) {
+      const id = Number(c && c.id);
+      if (!Number.isInteger(id) || !hm.test(String(c.from)) || !hm.test(String(c.to))) return res.status(400).json({ error: 'invalid change', change: c });
+      const p = await store.getPunch(id); if (!p) return res.status(404).json({ error: 'no punch with id ' + id });
+      if (String(p.t).slice(0, 5) !== c.from) return res.status(409).json({ error: 'punch ' + id + ' is at ' + p.t + ', not ' + c.from + '; nothing changed', change: c });
+      plan.push({ id, emp: p.emp, date: p.date, type: p.type, from: p.t, to: String(p.t).length > 5 ? c.to + String(p.t).slice(5) : c.to, noop: String(p.t).slice(0, 5) === c.to });
+    }
+    if ((req.body || {}).apply !== true) return res.json({ ok: true, dryRun: true, plan });
+    for (const x of plan) if (!x.noop) { await store.setPunchTime(x.id, x.to); console.log('AUDIT punch time', JSON.stringify({ by: req.auth && req.auth.u, at: new Date().toISOString(), id: x.id, emp: x.emp, date: x.date, type: x.type, from: x.from, to: x.to })); }
     res.json({ ok: true, dryRun: false, changed: plan.filter(x => !x.noop).length, plan });
   });
 
