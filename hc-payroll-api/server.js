@@ -117,14 +117,14 @@ function rowToPunch(r) { return { id: Number(r.id), emp: r.emp, date: r.date, t:
 
 // ---------- auth ----------
 const sign = s => crypto.createHmac('sha256', TOKEN_SECRET).update(s).digest('base64url');
-function makeToken(role) { const body = Buffer.from(JSON.stringify({ role, exp: Date.now() + 12 * 3600e3 })).toString('base64url'); return body + '.' + sign(body); }
+function makeToken(role, space) { const body = Buffer.from(JSON.stringify({ role, space: space || 'prod', exp: Date.now() + 12 * 3600e3 })).toString('base64url'); return body + '.' + sign(body); }
 function readToken(tok) {
   if (!tok) return null; const [b, s] = tok.split('.'); if (!b || !s) return null;
   const good = sign(b); if (s.length !== good.length || !crypto.timingSafeEqual(Buffer.from(s), Buffer.from(good))) return null;
   try { const o = JSON.parse(Buffer.from(b, 'base64url').toString()); return o.exp > Date.now() ? o : null; } catch (e) { return null; }
 }
 const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
-function adminOnly(req, res, next) { const t = readToken((req.headers.authorization || '').replace(/^Bearer /, '')); if (!t) return res.status(401).json({ error: 'unauthorized' }); req.auth = t; next(); }
+function adminGate(req, res, next) { const t = readToken((req.headers.authorization || '').replace(/^Bearer /, '')); if (!t) return res.status(401).json({ error: 'unauthorized' }); req.auth = t; next(); }
 const hashPin = (pin, salt) => crypto.scryptSync(String(pin), salt, 32).toString('hex');
 const loginTries = new Map();
 
@@ -175,7 +175,11 @@ async function dayBlock(store, emp, date, t, type) {
 }
 
 // ---------- the API, built once per space ----------
-function createApi(saved) {
+function createApi(saved, space) {
+  space = space || 'prod';
+  // each space has its own password and its tokens only work in that space (a Production token is refused on /dev and the reverse)
+  const spacePw = space === 'dev' ? (String(process.env.DEV_ADMIN_PASSWORD || process.env.DEV_PASSWORD || '').replace(/^null$/, '')) : ADMIN_PASSWORD;
+  const adminOnly = (req, res, next) => adminGate(req, res, () => (req.auth.space || 'prod') === space ? next() : res.status(401).json({ error: 'unauthorized' }));
   const app = express.Router();
   // payroll answers must not stay as readable copies in a PC's browser cache
   app.use('/api', (req, res, next) => { res.setHeader('Cache-Control', 'no-store'); next(); });
@@ -191,10 +195,18 @@ function createApi(saved) {
   app.post('/api/login', (req, res) => {
     const ip = req.ip, rec = loginTries.get(ip) || { n: 0, until: 0 };
     if (rec.until > Date.now()) return res.status(429).json({ error: 'too many attempts, try later' });
-    const body = req.body || {}, userOk = String(body.username || '').trim().toLowerCase() === ADMIN_USER, pwOk = safeEq(body.password || '', ADMIN_PASSWORD);
-    if (userOk && pwOk) { loginTries.delete(ip); return res.json({ token: makeToken('admin'), expiresInHours: 12 }); }
+    if (!spacePw) return res.status(503).json({ error: 'this space has no password set on the server' });
+    const body = req.body || {}, userOk = String(body.username || '').trim().toLowerCase() === ADMIN_USER, pwOk = !!spacePw && safeEq(body.password || '', spacePw);
+    if (userOk && pwOk) { loginTries.delete(ip); return res.json({ token: makeToken('admin', space), expiresInHours: 12 }); }
     rec.n++; if (rec.n >= 8) { rec.until = Date.now() + 10 * 60000; rec.n = 0; } loginTries.set(ip, rec);
     res.status(401).json({ error: 'wrong username or password' });
+  });
+
+  // link to the PRIVATE releases repo (GITHUB_REPO = owner/name). GitHub decides who can open it; the server holds no GitHub token.
+  app.get('/api/app-link', adminOnly, (req, res) => {
+    const repo = String(process.env.GITHUB_REPO || '').trim();
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return res.status(503).json({ error: 'GITHUB_REPO is not set on the server' });
+    res.json({ url: 'https://github.com/' + repo + '/releases/latest' });
   });
 
   // app state (admin). Punches live in their own table; the client's copy is merged, never authoritative.
@@ -512,12 +524,12 @@ function createApi(saved) {
   });
 
   app.get('/health', (q, r) => r.json({ ok: true, store: store.kind }));
-  if (devStore) app.use('/dev', createApi(devStore));   // /dev/api/...  Development
-  app.use(createApi(store));                            // /api/...      Production
+  if (devStore) app.use('/dev', createApi(devStore, 'dev'));   // /dev/api/...  Development
+  app.use(createApi(store, 'prod'));                            // /api/...      Production
 
   // API only. The payroll UI stays local (WebView2). Optional bare phone test page, off by default:
   if (process.env.ENABLE_CLOCK_PAGE === '1') app.get('/clock', (q, r) => r.sendFile(path.join(__dirname, 'public', 'clock.html')));
-  app.get('/', (q, r) => r.type('text').send('HC Payroll API'));
+  app.get('/', (q, r) => r.sendFile(path.join(__dirname, 'public', 'site.html')));   // sign-in + menu + Download Payroll App
 
   app.use((err, req, res, next) => { console.error(err); res.status(500).json({ error: 'server error' }); });
   app.listen(PORT, () => console.log(`hc-payroll api on :${PORT} (store: ${store.kind})`));
