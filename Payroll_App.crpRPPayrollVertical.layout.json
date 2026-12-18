@@ -1,0 +1,500 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPPayrollVertical.rpt",
+  "tables": [
+    {
+      "name": "RPPayroll_Attendance",
+      "location": "RPPayroll"
+    },
+    {
+      "name": "Day_Type",
+      "location": "Day_Type"
+    },
+    {
+      "name": "Employee",
+      "location": "Employee"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Day_Type",
+      "text": ""
+    },
+    {
+      "name": "Order",
+      "text": "if {RPPayroll_Attendance.payroll_type} = 'PA' then\r\n    1\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PAE' then\r\n    2\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PAI' then\r\n    3\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PAO' then\r\n    4\r\nelse if {RPPayroll_Attendance.payroll_type} = 'TP' then\r\n    5\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PL' then\r\n    6\r\nelse if {RPPayroll_Attendance.payroll_type} = 'D'  then\r\n    7\r\nelse if {RPPayroll_Attendance.payroll_type} = 'B'  then\r\n    8\r\nelse if {RPPayroll_Attendance.payroll_type} = 'I'  then\r\n    9\r\nelse if {RPPayroll_Attendance.payroll_type} = '13'  then\r\n    10\r\nelse if {RPPayroll_Attendance.payroll_type} = 'SIL'  then\r\n    11\r\nelse if {RPPayroll_Attendance.payroll_type} = 'F'  then\r\n    12\r\nelse if {RPPayroll_Attendance.payroll_type} = 'SEP'  then\r\n    13\r\nelse if {RPPayroll_Attendance.payroll_type} = 'DEC' then\r\n    14\r\nelse if {RPPayroll_Attendance.payroll_type} = 'LC' OR {RPPayroll_Attendance.payroll_type} = 'LP' OR {RPPayroll_Attendance.payroll_type} = 'LS' then\r\n    15\r\nelse if {RPPayroll_Attendance.payroll_type} = 'A' OR {RPPayroll_Attendance.payroll_type} = 'BUO' OR {RPPayroll_Attendance.payroll_type} = 'MLE' then\r\n    16\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PLD' then\r\n    17\r\n\r\n  "
+    },
+    {
+      "name": "Name",
+      "text": "RTRIM(RTRIM({Employee.last_name}) + ', ' + RTRIM({Employee.first_name}) + ' ' + RTRIM({Employee.middle_name}) + ' ' + RTRIM({Employee.suffix}))"
+    },
+    {
+      "name": "PayrollTypeName",
+      "text": "if {RPPayroll_Attendance.payroll_type} = 'PA' OR {RPPayroll_Attendance.payroll_type} = 'PAE' OR {RPPayroll_Attendance.payroll_type} = 'PAI' OR {RPPayroll_Attendance.payroll_type} = 'PAO' OR {RPPayroll_Attendance.payroll_type} = 'TP'  OR {RPPayroll_Attendance.payroll_type} = 'TPN' then\r\n    '1'\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PL' OR {RPPayroll_Attendance.payroll_type} = 'D' OR {RPPayroll_Attendance.payroll_type} = 'B' OR {RPPayroll_Attendance.payroll_type} = '13' OR {RPPayroll_Attendance.payroll_type} = 'SIL' OR {RPPayroll_Attendance.payroll_type} = 'SEP' OR {RPPayroll_Attendance.payroll_type} = 'F' then\r\n    '2'\r\nelse if {RPPayroll_Attendance.payroll_type} = 'DEC' OR {RPPayroll_Attendance.payroll_type} = 'I'  then\r\n    '3'\r\nelse if {RPPayroll_Attendance.payroll_type} = 'LC' OR {RPPayroll_Attendance.payroll_type} = 'LP' OR {RPPayroll_Attendance.payroll_type} = 'LS' then\r\n    '4'\r\nelse if {RPPayroll_Attendance.payroll_type} = 'A'  OR {RPPayroll_Attendance.payroll_type} = 'BUO' OR {RPPayroll_Attendance.payroll_type} = 'MLE' then\r\n    '5'\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PLD' then\r\n    '6'\r\n"
+    },
+    {
+      "name": "AmountTrue",
+      "text": "if {RPPayroll_Attendance.payroll_type} = 'DEC' OR {RPPayroll_Attendance.payroll_type} = 'LC' OR {RPPayroll_Attendance.payroll_type} = 'LP' OR {RPPayroll_Attendance.payroll_type} = 'LS' OR {RPPayroll_Attendance.payroll_type} = 'I'  then\r\n    -{@AmountCOLA}\r\nelse\r\n    {@AmountCOLA}\r\n\r\n    "
+    },
+    {
+      "name": "AmountCOLA",
+      "text": "Round({RPPayroll_Attendance.amount} + {RPPayroll_Attendance.mwe_amount} + {RPPayroll_Attendance.cola} + {RPPayroll_Attendance.mwe_cola}, 2)"
+    },
+    {
+      "name": "PayrollTypeNameTrue",
+      "text": "if {@PayrollTypeName} = '1' then\r\n    'Basic'\r\nelse if {@PayrollTypeName} = '2' then\r\n    'Other Benefit'\r\nelse if {@PayrollTypeName} = '3' then\r\n    'Deduction'\r\nelse if {@PayrollTypeName} = '4' then\r\n    'Loan'\r\nelse if {@PayrollTypeName} = '5' then\r\n    'Adjustment'\r\n\r\n"
+    },
+    {
+      "name": "Trip",
+      "text": "if {RPPayroll_Attendance.payroll_type} = 'TP' then\r\n    ' B  ' + LTRIM({RPPayroll_Attendance.trip_name}) + ' - ' + LTRIM({RPPayroll_Attendance.trip_type_name})\r\nelse\r\n    ' O  ' + LTRIM({RPPayroll_Attendance.trip_name}) + ' - ' + LTRIM({RPPayroll_Attendance.trip_type_name})\r\n"
+    },
+    {
+      "name": "TripPresent",
+      "text": "{RPPayroll_Attendance.hour_attendance} / 8"
+    },
+    {
+      "name": "TripDescription",
+      "text": "if {RPPayroll_Attendance.trip_type_code} = 1 then\r\n    'day'\r\nelse\r\n    'trip'"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Name}"
+    },
+    {
+      "conditionField": "{RPPayroll_Attendance.ref_code}"
+    },
+    {
+      "conditionField": "{@PayrollTypeName}"
+    },
+    {
+      "conditionField": "{@Order}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "941",
+      "objects": [
+        {
+          "name": "txtPeriod",
+          "kind": "FieldHeadingObject",
+          "left": "11160",
+          "top": "600",
+          "width": "3840",
+          "height": "228",
+          "text": "PERIOD"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "FieldHeadingObject",
+          "left": "1320",
+          "top": "600",
+          "width": "6000",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "Text8",
+          "kind": "FieldHeadingObject",
+          "left": "120",
+          "top": "120",
+          "width": "14880",
+          "height": "360",
+          "text": "PAYROLL"
+        },
+        {
+          "name": "Text9",
+          "kind": "FieldHeadingObject",
+          "left": "120",
+          "top": "600",
+          "width": "840",
+          "height": "221",
+          "text": "Company"
+        },
+        {
+          "name": "Text10",
+          "kind": "FieldHeadingObject",
+          "left": "10440",
+          "top": "600",
+          "width": "600",
+          "height": "221",
+          "text": "Period"
+        },
+        {
+          "name": "Text11",
+          "kind": "FieldHeadingObject",
+          "left": "11040",
+          "top": "600",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Text12",
+          "kind": "FieldHeadingObject",
+          "left": "1200",
+          "top": "600",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "840",
+          "width": "15120",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "221",
+      "objects": [
+        {
+          "name": "Name2",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "0",
+          "width": "4605",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Name}"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection3",
+      "kind": "GroupHeader",
+      "height": "228",
+      "objects": [
+        {
+          "name": "PayrollTypeNameTrue1",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "0",
+          "width": "4770",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@PayrollTypeNameTrue}"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection4",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "236",
+      "objects": [
+        {
+          "name": "salaryrate1",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "0",
+          "width": "825",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayroll_Attendance.salary_rate}"
+        },
+        {
+          "name": "salaryratetype1",
+          "kind": "FieldObject",
+          "left": "960",
+          "top": "0",
+          "width": "225",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayroll_Attendance.salary_rate_type}"
+        },
+        {
+          "name": "hourattendance1",
+          "kind": "FieldObject",
+          "left": "2700",
+          "top": "0",
+          "width": "675",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayroll_Attendance.hour_attendance}"
+        },
+        {
+          "name": "AmountCOLA1",
+          "kind": "FieldObject",
+          "left": "3630",
+          "top": "0",
+          "width": "1170",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@AmountCOLA}"
+        },
+        {
+          "name": "Text13",
+          "kind": "FieldHeadingObject",
+          "left": "3405",
+          "top": "0",
+          "width": "270",
+          "height": "221",
+          "text": "hrs."
+        },
+        {
+          "name": "detailname1",
+          "kind": "FieldObject",
+          "left": "1200",
+          "top": "0",
+          "width": "1485",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayroll_Attendance.detail_name}"
+        },
+        {
+          "name": "name1",
+          "kind": "FieldObject",
+          "left": "1200",
+          "top": "0",
+          "width": "1485",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Day_Type.name}"
+        }
+      ]
+    },
+    {
+      "name": "DetailSection3",
+      "kind": "Detail",
+      "height": "236",
+      "objects": [
+        {
+          "name": "AmountCOLA3",
+          "kind": "FieldObject",
+          "left": "3630",
+          "top": "0",
+          "width": "1170",
+          "height": "219",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@AmountCOLA}"
+        },
+        {
+          "name": "salaryrate2",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "0",
+          "width": "825",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayroll_Attendance.salary_rate}"
+        },
+        {
+          "name": "Trip1",
+          "kind": "FieldObject",
+          "left": "960",
+          "top": "0",
+          "width": "1725",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Trip}"
+        },
+        {
+          "name": "hourattendance2",
+          "kind": "FieldObject",
+          "left": "2700",
+          "top": "0",
+          "width": "675",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayroll_Attendance.hour_attendance}"
+        },
+        {
+          "name": "TripPresent1",
+          "kind": "FieldObject",
+          "left": "2700",
+          "top": "0",
+          "width": "675",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@TripPresent}"
+        },
+        {
+          "name": "TripDescription1",
+          "kind": "FieldObject",
+          "left": "3360",
+          "top": "0",
+          "width": "270",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@TripDescription}"
+        }
+      ]
+    },
+    {
+      "name": "DetailSection2",
+      "kind": "Detail",
+      "height": "235",
+      "objects": [
+        {
+          "name": "detailname2",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "0",
+          "width": "3255",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayroll_Attendance.detail_name}"
+        },
+        {
+          "name": "AmountCOLA2",
+          "kind": "FieldObject",
+          "left": "3630",
+          "top": "0",
+          "width": "1170",
+          "height": "235",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@AmountCOLA}"
+        },
+        {
+          "name": "name3",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "0",
+          "width": "3255",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Day_Type.name}"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection4",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection3",
+      "kind": "GroupFooter",
+      "height": "276",
+      "objects": [
+        {
+          "name": "SubTotal1",
+          "kind": "FieldObject",
+          "left": "3480",
+          "top": "40",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SubTotal}"
+        },
+        {
+          "name": "Text2",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "0",
+          "width": "870",
+          "height": "228",
+          "text": "Sub-Total"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "352",
+      "objects": [
+        {
+          "name": "TotalSalary1",
+          "kind": "FieldObject",
+          "left": "3480",
+          "top": "120",
+          "width": "1320",
+          "height": "232",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#TotalAmountTrue}"
+        },
+        {
+          "name": "Text20",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "120",
+          "width": "585",
+          "height": "228",
+          "text": "Total"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "60",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "585",
+      "objects": [
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "12000",
+          "top": "120",
+          "width": "1080",
+          "height": "228",
+          "text": "Grand Total"
+        },
+        {
+          "name": "Text3",
+          "kind": "FieldHeadingObject",
+          "left": "13080",
+          "top": "120",
+          "width": "120",
+          "height": "221",
+          "text": ":"
+        },
+        {
+          "name": "GrandTotal1",
+          "kind": "FieldObject",
+          "left": "13200",
+          "top": "120",
+          "width": "1755",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#GrandTotal}"
+        }
+      ]
+    }
+  ]
+}

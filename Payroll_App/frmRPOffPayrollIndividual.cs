@@ -1,0 +1,7812 @@
+using System;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Runtime.CompilerServices;
+using System.Windows.Forms;
+using Excel = Microsoft.Office.Interop.Excel;
+using Microsoft.VisualBasic;
+using Microsoft.VisualBasic.CompilerServices;
+using Payroll_App.My.Resources;
+
+namespace Payroll_App;
+
+[DesignerGenerated]
+public class frmRPOffPayrollIndividual : frmOK
+{
+	private IContainer components;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("pnlData")]
+	private Panel _pnlData;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("lblDeMinimisBenefit")]
+	private Label _lblDeMinimisBenefit;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("lblDateRangeData")]
+	private Label _lblDateRangeData;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("lblPeriod")]
+	private Label _lblPeriod;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("lblYear")]
+	private Label _lblYear;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("grpType")]
+	private GroupBox _grpType;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("optIncludeAdjustment")]
+	private RadioButton _optIncludeAdjustment;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("optExcludeAdjustment")]
+	private RadioButton _optExcludeAdjustment;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("nudOtherYear")]
+	private ccNumericUpDown _nudOtherYear;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("nudOtherMonth")]
+	private ccNumericUpDown _nudOtherMonth;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("pnlGroup")]
+	private Panel _pnlGroup;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("btnArrowDownDouble")]
+	private ccArrowDoubleDownButton _btnArrowDownDouble;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("lblGrouping")]
+	private Label _lblGrouping;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("cmbGrouping")]
+	private ComboBox _cmbGrouping;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("cmbDepartment")]
+	private ComboBox _cmbDepartment;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("lblBenefitDay")]
+	private Label _lblBenefitDay;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("lblCode")]
+	private Label _lblCode;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("lblCodeData")]
+	private Label _lblCodeData;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("grdEmployee")]
+	private DataGridView _grdEmployee;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("cmbEmployee")]
+	private ComboBox _cmbEmployee;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("lblEmployee")]
+	private Label _lblEmployee;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("btnArrowDown")]
+	private ccArrowDownButton _btnArrowDown;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("btnArrowUp")]
+	private ccArrowUpButton _btnArrowUp;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("grpStyle")]
+	private GroupBox _grpStyle;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("optHorizontalSeparation")]
+	private RadioButton _optHorizontalSeparation;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("optHorizontalSIL")]
+	private RadioButton _optHorizontalSIL;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("optHorizontal13thMonthPay")]
+	private RadioButton _optHorizontal13thMonthPay;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("optHorizontalOtherBenefit")]
+	private RadioButton _optHorizontalOtherBenefit;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("optHorizontalBasic")]
+	private RadioButton _optHorizontalBasic;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("optVertical")]
+	private RadioButton _optVertical;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("grdAnnual")]
+	private DataGridView _grdAnnual;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colEmployeeCode")]
+	private DataGridViewTextBoxColumn _colEmployeeCode;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colBenefitRefCode")]
+	private DataGridViewTextBoxColumn _colBenefitRefCode;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colPayrollType")]
+	private DataGridViewTextBoxColumn _colPayrollType;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colSalaryRate")]
+	private DataGridViewTextBoxColumn _colSalaryRate;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colPeriodMonth")]
+	private DataGridViewTextBoxColumn _colPeriodMonth;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colSalaryRateType")]
+	private DataGridViewTextBoxColumn _colSalaryRateType;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colDayCode")]
+	private DataGridViewTextBoxColumn _colDayCode;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colDate")]
+	private DataGridViewTextBoxColumn _colDate;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colCounter")]
+	private DataGridViewTextBoxColumn _colCounter;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colAbsent")]
+	private DataGridViewTextBoxColumn _colAbsent;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colPresent")]
+	private DataGridViewTextBoxColumn _colPresent;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colTardiness")]
+	private DataGridViewTextBoxColumn _colTardiness;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colUndertime")]
+	private DataGridViewTextBoxColumn _colUndertime;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colDetailCode")]
+	private DataGridViewTextBoxColumn _colDetailCode;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colDetailName")]
+	private DataGridViewTextBoxColumn _colDetailName;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colRemark")]
+	private DataGridViewTextBoxColumn _colRemark;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colAmount")]
+	private DataGridViewTextBoxColumn _colAmount;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colMWEAmount")]
+	private DataGridViewTextBoxColumn _colMWEAmount;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colCola")]
+	private DataGridViewTextBoxColumn _colCola;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colMWECola")]
+	private DataGridViewTextBoxColumn _colMWECola;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("sdlgFile")]
+	private SaveFileDialog _sdlgFile;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("optExcelFormat")]
+	private RadioButton _optExcelFormat;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("lblFilePath")]
+	private Label _lblFilePath;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("txtFilePath")]
+	private ccTextBox _txtFilePath;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("btnSVPath")]
+	private Button _btnSVPath;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("picStatus")]
+	private PictureBox _picStatus;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colBenefitCode")]
+	private DataGridViewTextBoxColumn _colBenefitCode;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colEmployee")]
+	private DataGridViewTextBoxColumn _colEmployee;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colAlias")]
+	private DataGridViewTextBoxColumn _colAlias;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("colDepartment")]
+	private DataGridViewTextBoxColumn _colDepartment;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("pnlProgressBar")]
+	private Panel _pnlProgressBar;
+
+	[CompilerGenerated]
+	[AccessedThroughProperty("prbProgress")]
+	private ProgressBar _prbProgress;
+
+	private bool blnPass;
+
+	private SqlDataAdapter myDAGrid;
+
+	private DataSet myDSGrid;
+
+	private DateTime datGlobeBeginSelection;
+
+	private DateTime datGlobeEndSelection;
+
+	private string strCompanyPeriodSchedule;
+
+	private int intCompanyPeriodMonth;
+
+	private int intCompanyPeriodDay;
+
+	private DateTime datGlobeEmploymentStart;
+
+	private DateTime datGlobeEmploymentEnd;
+
+	private string strGlobeEmploymentBenefit;
+
+	private decimal decGlobePrintedFor13thMonth;
+
+	private int intGlobeAnnualEmployeeEmploymentCalendarYearDays;
+
+	private decimal decGlobePrintedForSIL;
+
+	private int intGlobeAnnualEmployeeEmploymentEndCalendarYearDays;
+
+	private int intGlobeAnnualCurrentEndPeriodMonth;
+
+	private int intGlobeWithinCurrentEndPeriodMonth;
+
+	private int intGlobeAnnualEmployeeEmploymentDays;
+
+	private decimal decGlobeClaimTaxWithheld;
+
+	private DateTime datGlobeBeginCalendarYear;
+
+	private DateTime datGlobeEndCalendarYear;
+
+	private int intGlobeSelectedPeriodMonth;
+
+	private int intGlobeSelectedPeriodYear;
+
+	private DateTime datGlobeGetStartingYearFromCheckPeriod;
+
+	private string strTripFeatureON;
+
+	private string strSourceRate;
+
+	private SqlDataAdapter myMonthDAGrid;
+
+	private DataSet myMonthDSGrid;
+
+	internal virtual Panel pnlData
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _pnlData;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_pnlData = value;
+		}
+	}
+
+	internal virtual Label lblDeMinimisBenefit
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _lblDeMinimisBenefit;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_lblDeMinimisBenefit = value;
+		}
+	}
+
+	internal virtual Label lblDateRangeData
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _lblDateRangeData;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_lblDateRangeData = value;
+		}
+	}
+
+	internal virtual Label lblPeriod
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _lblPeriod;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_lblPeriod = value;
+		}
+	}
+
+	internal virtual Label lblYear
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _lblYear;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_lblYear = value;
+		}
+	}
+
+	internal virtual GroupBox grpType
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _grpType;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_grpType = value;
+		}
+	}
+
+	internal virtual RadioButton optIncludeAdjustment
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _optIncludeAdjustment;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_optIncludeAdjustment = value;
+		}
+	}
+
+	internal virtual RadioButton optExcludeAdjustment
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _optExcludeAdjustment;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_optExcludeAdjustment = value;
+		}
+	}
+
+	internal virtual ccNumericUpDown nudOtherYear
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _nudOtherYear;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = nudOtherYear_ValueChanged;
+			ccNumericUpDown ccNumericUpDown2 = _nudOtherYear;
+			if (ccNumericUpDown2 != null)
+			{
+				ccNumericUpDown2.ValueChanged -= value2;
+			}
+			_nudOtherYear = value;
+			ccNumericUpDown2 = _nudOtherYear;
+			if (ccNumericUpDown2 != null)
+			{
+				ccNumericUpDown2.ValueChanged += value2;
+			}
+		}
+	}
+
+	internal virtual ccNumericUpDown nudOtherMonth
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _nudOtherMonth;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = nudOtherMonth_ValueChanged;
+			ccNumericUpDown ccNumericUpDown2 = _nudOtherMonth;
+			if (ccNumericUpDown2 != null)
+			{
+				ccNumericUpDown2.ValueChanged -= value2;
+			}
+			_nudOtherMonth = value;
+			ccNumericUpDown2 = _nudOtherMonth;
+			if (ccNumericUpDown2 != null)
+			{
+				ccNumericUpDown2.ValueChanged += value2;
+			}
+		}
+	}
+
+	internal virtual Panel pnlGroup
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _pnlGroup;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_pnlGroup = value;
+		}
+	}
+
+	internal virtual ccArrowDoubleDownButton btnArrowDownDouble
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _btnArrowDownDouble;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = btnArrowDownDouble_Click;
+			ccArrowDoubleDownButton ccArrowDoubleDownButton2 = _btnArrowDownDouble;
+			if (ccArrowDoubleDownButton2 != null)
+			{
+				ccArrowDoubleDownButton2.Click -= value2;
+			}
+			_btnArrowDownDouble = value;
+			ccArrowDoubleDownButton2 = _btnArrowDownDouble;
+			if (ccArrowDoubleDownButton2 != null)
+			{
+				ccArrowDoubleDownButton2.Click += value2;
+			}
+		}
+	}
+
+	internal virtual Label lblGrouping
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _lblGrouping;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_lblGrouping = value;
+		}
+	}
+
+	internal virtual ComboBox cmbGrouping
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _cmbGrouping;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = cmbGrouping_SelectedValueChanged;
+			ComboBox comboBox = _cmbGrouping;
+			if (comboBox != null)
+			{
+				comboBox.SelectedValueChanged -= value2;
+			}
+			_cmbGrouping = value;
+			comboBox = _cmbGrouping;
+			if (comboBox != null)
+			{
+				comboBox.SelectedValueChanged += value2;
+			}
+		}
+	}
+
+	internal virtual ComboBox cmbDepartment
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _cmbDepartment;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = cmbDepartment_SelectedValueChanged;
+			ComboBox comboBox = _cmbDepartment;
+			if (comboBox != null)
+			{
+				comboBox.SelectedValueChanged -= value2;
+			}
+			_cmbDepartment = value;
+			comboBox = _cmbDepartment;
+			if (comboBox != null)
+			{
+				comboBox.SelectedValueChanged += value2;
+			}
+		}
+	}
+
+	internal virtual Label lblBenefitDay
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _lblBenefitDay;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_lblBenefitDay = value;
+		}
+	}
+
+	internal virtual Label lblCode
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _lblCode;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_lblCode = value;
+		}
+	}
+
+	internal virtual Label lblCodeData
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _lblCodeData;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_lblCodeData = value;
+		}
+	}
+
+	protected virtual DataGridView grdEmployee
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _grdEmployee;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_grdEmployee = value;
+		}
+	}
+
+	internal virtual ComboBox cmbEmployee
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _cmbEmployee;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = cmbEmployee_SelectedIndexChanged;
+			ComboBox comboBox = _cmbEmployee;
+			if (comboBox != null)
+			{
+				comboBox.SelectedIndexChanged -= value2;
+			}
+			_cmbEmployee = value;
+			comboBox = _cmbEmployee;
+			if (comboBox != null)
+			{
+				comboBox.SelectedIndexChanged += value2;
+			}
+		}
+	}
+
+	internal virtual Label lblEmployee
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _lblEmployee;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_lblEmployee = value;
+		}
+	}
+
+	protected virtual ccArrowDownButton btnArrowDown
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _btnArrowDown;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = btnArrowDown_Click;
+			ccArrowDownButton ccArrowDownButton2 = _btnArrowDown;
+			if (ccArrowDownButton2 != null)
+			{
+				ccArrowDownButton2.Click -= value2;
+			}
+			_btnArrowDown = value;
+			ccArrowDownButton2 = _btnArrowDown;
+			if (ccArrowDownButton2 != null)
+			{
+				ccArrowDownButton2.Click += value2;
+			}
+		}
+	}
+
+	protected virtual ccArrowUpButton btnArrowUp
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _btnArrowUp;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = btnArrowUp_Click;
+			ccArrowUpButton ccArrowUpButton2 = _btnArrowUp;
+			if (ccArrowUpButton2 != null)
+			{
+				ccArrowUpButton2.Click -= value2;
+			}
+			_btnArrowUp = value;
+			ccArrowUpButton2 = _btnArrowUp;
+			if (ccArrowUpButton2 != null)
+			{
+				ccArrowUpButton2.Click += value2;
+			}
+		}
+	}
+
+	internal virtual GroupBox grpStyle
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _grpStyle;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_grpStyle = value;
+		}
+	}
+
+	internal virtual RadioButton optHorizontalSeparation
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _optHorizontalSeparation;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = optHorizontalSeparation_CheckedChanged;
+			RadioButton radioButton = _optHorizontalSeparation;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged -= value2;
+			}
+			_optHorizontalSeparation = value;
+			radioButton = _optHorizontalSeparation;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged += value2;
+			}
+		}
+	}
+
+	internal virtual RadioButton optHorizontalSIL
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _optHorizontalSIL;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = optHorizontalSIL_CheckedChanged;
+			RadioButton radioButton = _optHorizontalSIL;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged -= value2;
+			}
+			_optHorizontalSIL = value;
+			radioButton = _optHorizontalSIL;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged += value2;
+			}
+		}
+	}
+
+	internal virtual RadioButton optHorizontal13thMonthPay
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _optHorizontal13thMonthPay;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = optHorizontal13thMonthPay_CheckedChanged;
+			RadioButton radioButton = _optHorizontal13thMonthPay;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged -= value2;
+			}
+			_optHorizontal13thMonthPay = value;
+			radioButton = _optHorizontal13thMonthPay;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged += value2;
+			}
+		}
+	}
+
+	internal virtual RadioButton optHorizontalOtherBenefit
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _optHorizontalOtherBenefit;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = optHorizontalOtherBenefit_CheckedChanged;
+			RadioButton radioButton = _optHorizontalOtherBenefit;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged -= value2;
+			}
+			_optHorizontalOtherBenefit = value;
+			radioButton = _optHorizontalOtherBenefit;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged += value2;
+			}
+		}
+	}
+
+	internal virtual RadioButton optHorizontalBasic
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _optHorizontalBasic;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = optHorizontalBasic_CheckedChanged;
+			RadioButton radioButton = _optHorizontalBasic;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged -= value2;
+			}
+			_optHorizontalBasic = value;
+			radioButton = _optHorizontalBasic;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged += value2;
+			}
+		}
+	}
+
+	internal virtual RadioButton optVertical
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _optVertical;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = optVertical_CheckedChanged;
+			RadioButton radioButton = _optVertical;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged -= value2;
+			}
+			_optVertical = value;
+			radioButton = _optVertical;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged += value2;
+			}
+		}
+	}
+
+	protected virtual DataGridView grdAnnual
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _grdAnnual;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_grdAnnual = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colEmployeeCode
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colEmployeeCode;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colEmployeeCode = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colBenefitRefCode
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colBenefitRefCode;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colBenefitRefCode = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colPayrollType
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colPayrollType;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colPayrollType = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colSalaryRate
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colSalaryRate;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colSalaryRate = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colPeriodMonth
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colPeriodMonth;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colPeriodMonth = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colSalaryRateType
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colSalaryRateType;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colSalaryRateType = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colDayCode
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colDayCode;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colDayCode = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colDate
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colDate;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colDate = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colCounter
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colCounter;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colCounter = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colAbsent
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colAbsent;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colAbsent = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colPresent
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colPresent;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colPresent = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colTardiness
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colTardiness;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colTardiness = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colUndertime
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colUndertime;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colUndertime = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colDetailCode
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colDetailCode;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colDetailCode = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colDetailName
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colDetailName;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colDetailName = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colRemark
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colRemark;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colRemark = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colAmount
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colAmount;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colAmount = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colMWEAmount
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colMWEAmount;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colMWEAmount = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colCola
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colCola;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colCola = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colMWECola
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colMWECola;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colMWECola = value;
+		}
+	}
+
+	internal virtual SaveFileDialog sdlgFile
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _sdlgFile;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_sdlgFile = value;
+		}
+	}
+
+	internal virtual RadioButton optExcelFormat
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _optExcelFormat;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = optExcelFormat_CheckedChanged;
+			RadioButton radioButton = _optExcelFormat;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged -= value2;
+			}
+			_optExcelFormat = value;
+			radioButton = _optExcelFormat;
+			if (radioButton != null)
+			{
+				radioButton.CheckedChanged += value2;
+			}
+		}
+	}
+
+	internal virtual Label lblFilePath
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _lblFilePath;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_lblFilePath = value;
+		}
+	}
+
+	internal virtual ccTextBox txtFilePath
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _txtFilePath;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_txtFilePath = value;
+		}
+	}
+
+	internal virtual Button btnSVPath
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _btnSVPath;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			EventHandler value2 = btnSVPath_Click;
+			Button button = _btnSVPath;
+			if (button != null)
+			{
+				button.Click -= value2;
+			}
+			_btnSVPath = value;
+			button = _btnSVPath;
+			if (button != null)
+			{
+				button.Click += value2;
+			}
+		}
+	}
+
+	internal virtual PictureBox picStatus
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _picStatus;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_picStatus = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colBenefitCode
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colBenefitCode;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colBenefitCode = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colEmployee
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colEmployee;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colEmployee = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colAlias
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colAlias;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colAlias = value;
+		}
+	}
+
+	internal virtual DataGridViewTextBoxColumn colDepartment
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _colDepartment;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_colDepartment = value;
+		}
+	}
+
+	internal virtual Panel pnlProgressBar
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _pnlProgressBar;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_pnlProgressBar = value;
+		}
+	}
+
+	internal virtual ProgressBar prbProgress
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _prbProgress;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[CompilerGenerated]
+		set
+		{
+			_prbProgress = value;
+		}
+	}
+
+	public frmRPOffPayrollIndividual()
+	{
+		Load += frmRPPayroll_Load;
+		myDAGrid = new SqlDataAdapter();
+		myDSGrid = new DataSet();
+		decGlobePrintedFor13thMonth = 0m;
+		intGlobeAnnualEmployeeEmploymentCalendarYearDays = 0;
+		decGlobePrintedForSIL = 0m;
+		intGlobeAnnualEmployeeEmploymentEndCalendarYearDays = 0;
+		decGlobeClaimTaxWithheld = 0m;
+		strSourceRate = "";
+		myMonthDAGrid = new SqlDataAdapter();
+		myMonthDSGrid = new DataSet();
+		InitializeComponent();
+	}
+
+	[DebuggerNonUserCode]
+	protected override void Dispose(bool disposing)
+	{
+		if (disposing && components != null)
+		{
+			components.Dispose();
+		}
+		base.Dispose(disposing);
+	}
+
+	[System.Diagnostics.DebuggerStepThrough]
+	private void InitializeComponent()
+	{
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
+		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
+		this._pnlData = new System.Windows.Forms.Panel();
+		this._grpStyle = new System.Windows.Forms.GroupBox();
+		this._picStatus = new System.Windows.Forms.PictureBox();
+		this._optHorizontalSeparation = new System.Windows.Forms.RadioButton();
+		this._optHorizontalSIL = new System.Windows.Forms.RadioButton();
+		this._optHorizontal13thMonthPay = new System.Windows.Forms.RadioButton();
+		this._optHorizontalOtherBenefit = new System.Windows.Forms.RadioButton();
+		this._optHorizontalBasic = new System.Windows.Forms.RadioButton();
+		this._optVertical = new System.Windows.Forms.RadioButton();
+		this._optExcelFormat = new System.Windows.Forms.RadioButton();
+		this._nudOtherYear = new Payroll_App.ccNumericUpDown();
+		this._nudOtherMonth = new Payroll_App.ccNumericUpDown();
+		this._grpType = new System.Windows.Forms.GroupBox();
+		this._optIncludeAdjustment = new System.Windows.Forms.RadioButton();
+		this._optExcludeAdjustment = new System.Windows.Forms.RadioButton();
+		this._lblDeMinimisBenefit = new System.Windows.Forms.Label();
+		this._lblDateRangeData = new System.Windows.Forms.Label();
+		this._lblPeriod = new System.Windows.Forms.Label();
+		this._lblYear = new System.Windows.Forms.Label();
+		this._pnlGroup = new System.Windows.Forms.Panel();
+		this._lblFilePath = new System.Windows.Forms.Label();
+		this._btnArrowDownDouble = new Payroll_App.ccArrowDoubleDownButton();
+		this._txtFilePath = new Payroll_App.ccTextBox();
+		this._btnSVPath = new System.Windows.Forms.Button();
+		this._lblGrouping = new System.Windows.Forms.Label();
+		this._cmbGrouping = new System.Windows.Forms.ComboBox();
+		this._cmbDepartment = new System.Windows.Forms.ComboBox();
+		this._lblBenefitDay = new System.Windows.Forms.Label();
+		this._lblCode = new System.Windows.Forms.Label();
+		this._lblCodeData = new System.Windows.Forms.Label();
+		this._grdEmployee = new System.Windows.Forms.DataGridView();
+		this._colBenefitCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colEmployee = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colAlias = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colDepartment = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._cmbEmployee = new System.Windows.Forms.ComboBox();
+		this._lblEmployee = new System.Windows.Forms.Label();
+		this._btnArrowDown = new Payroll_App.ccArrowDownButton();
+		this._btnArrowUp = new Payroll_App.ccArrowUpButton();
+		this._grdAnnual = new System.Windows.Forms.DataGridView();
+		this._colEmployeeCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colBenefitRefCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colPayrollType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colSalaryRate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colPeriodMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colSalaryRateType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colDayCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colCounter = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colAbsent = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colPresent = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colTardiness = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colUndertime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colDetailCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colDetailName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colRemark = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colAmount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colMWEAmount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colCola = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._colMWECola = new System.Windows.Forms.DataGridViewTextBoxColumn();
+		this._sdlgFile = new System.Windows.Forms.SaveFileDialog();
+		this._pnlProgressBar = new System.Windows.Forms.Panel();
+		this._prbProgress = new System.Windows.Forms.ProgressBar();
+		this._pnlData.SuspendLayout();
+		this._grpStyle.SuspendLayout();
+		((System.ComponentModel.ISupportInitialize)this._picStatus).BeginInit();
+		((System.ComponentModel.ISupportInitialize)this._nudOtherYear).BeginInit();
+		((System.ComponentModel.ISupportInitialize)this._nudOtherMonth).BeginInit();
+		this._grpType.SuspendLayout();
+		this._pnlGroup.SuspendLayout();
+		((System.ComponentModel.ISupportInitialize)this._grdEmployee).BeginInit();
+		((System.ComponentModel.ISupportInitialize)this._grdAnnual).BeginInit();
+		this._pnlProgressBar.SuspendLayout();
+		base.SuspendLayout();
+		this.btnOK.FlatAppearance.BorderSize = 0;
+		this.btnOK.Location = new System.Drawing.Point(765, 455);
+		this.btnOK.Margin = new System.Windows.Forms.Padding(4);
+		this.btnOK.TabIndex = 6;
+		this.btnClose.FlatAppearance.BorderColor = System.Drawing.Color.White;
+		this.btnClose.FlatAppearance.BorderSize = 0;
+		this.btnClose.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+		this.btnClose.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+		this.btnClose.Location = new System.Drawing.Point(854, 12);
+		this.btnClose.Margin = new System.Windows.Forms.Padding(4);
+		this.btnMinimize.FlatAppearance.BorderColor = System.Drawing.Color.White;
+		this.btnMinimize.FlatAppearance.BorderSize = 0;
+		this.btnMinimize.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+		this.btnMinimize.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+		this.btnMinimize.Location = new System.Drawing.Point(824, 12);
+		this.btnMinimize.Margin = new System.Windows.Forms.Padding(4);
+		this.btnTitle.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 224, 224);
+		this.btnTitle.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+		this.btnTitle.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+		this.btnTitle.Margin = new System.Windows.Forms.Padding(4);
+		this.btnTitle.Size = new System.Drawing.Size(806, 25);
+		this.btnTitle.Text = "REPORT - UNOFFICIAL PAYROLL INDIVIDUAL";
+		this._pnlData.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+		this._pnlData.Controls.Add(this._grpStyle);
+		this._pnlData.Controls.Add(this._nudOtherYear);
+		this._pnlData.Controls.Add(this._nudOtherMonth);
+		this._pnlData.Controls.Add(this._grpType);
+		this._pnlData.Controls.Add(this._lblDeMinimisBenefit);
+		this._pnlData.Controls.Add(this._lblDateRangeData);
+		this._pnlData.Controls.Add(this._lblPeriod);
+		this._pnlData.Controls.Add(this._lblYear);
+		this._pnlData.Location = new System.Drawing.Point(12, 62);
+		this._pnlData.Name = "pnlData";
+		this._pnlData.Size = new System.Drawing.Size(314, 386);
+		this._pnlData.TabIndex = 0;
+		this._grpStyle.Controls.Add(this._picStatus);
+		this._grpStyle.Controls.Add(this._optHorizontalSeparation);
+		this._grpStyle.Controls.Add(this._optHorizontalSIL);
+		this._grpStyle.Controls.Add(this._optHorizontal13thMonthPay);
+		this._grpStyle.Controls.Add(this._optHorizontalOtherBenefit);
+		this._grpStyle.Controls.Add(this._optHorizontalBasic);
+		this._grpStyle.Controls.Add(this._optVertical);
+		this._grpStyle.Controls.Add(this._optExcelFormat);
+		this._grpStyle.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		this._grpStyle.ForeColor = System.Drawing.Color.FromArgb(255, 153, 51);
+		this._grpStyle.Location = new System.Drawing.Point(13, 142);
+		this._grpStyle.Name = "grpStyle";
+		this._grpStyle.Size = new System.Drawing.Size(287, 206);
+		this._grpStyle.TabIndex = 3;
+		this._grpStyle.TabStop = false;
+		this._grpStyle.Text = "Style";
+		this._picStatus.BackColor = System.Drawing.Color.White;
+		this._picStatus.BackgroundImage = Payroll_App.My.Resources.Resources.Unofficial_Worker;
+		this._picStatus.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+		this._picStatus.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+		this._picStatus.Cursor = System.Windows.Forms.Cursors.Hand;
+		this._picStatus.Location = new System.Drawing.Point(245, 164);
+		this._picStatus.Name = "picStatus";
+		this._picStatus.Size = new System.Drawing.Size(36, 36);
+		this._picStatus.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+		this._picStatus.TabIndex = 401;
+		this._picStatus.TabStop = false;
+		this._optHorizontalSeparation.AutoSize = true;
+		this._optHorizontalSeparation.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._optHorizontalSeparation.ForeColor = System.Drawing.Color.Black;
+		this._optHorizontalSeparation.Location = new System.Drawing.Point(11, 123);
+		this._optHorizontalSeparation.Name = "optHorizontalSeparation";
+		this._optHorizontalSeparation.Size = new System.Drawing.Size(249, 19);
+		this._optHorizontalSeparation.TabIndex = 4;
+		this._optHorizontalSeparation.Text = "Horizontal (Retirement / Separation Pay)";
+		this._optHorizontalSeparation.UseVisualStyleBackColor = true;
+		this._optHorizontalSIL.AutoSize = true;
+		this._optHorizontalSIL.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._optHorizontalSIL.ForeColor = System.Drawing.Color.Black;
+		this._optHorizontalSIL.Location = new System.Drawing.Point(11, 148);
+		this._optHorizontalSIL.Name = "optHorizontalSIL";
+		this._optHorizontalSIL.Size = new System.Drawing.Size(184, 19);
+		this._optHorizontalSIL.TabIndex = 5;
+		this._optHorizontalSIL.Text = "Horizontal (Service Incentive)";
+		this._optHorizontalSIL.UseVisualStyleBackColor = true;
+		this._optHorizontal13thMonthPay.AutoSize = true;
+		this._optHorizontal13thMonthPay.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._optHorizontal13thMonthPay.ForeColor = System.Drawing.Color.Black;
+		this._optHorizontal13thMonthPay.Location = new System.Drawing.Point(11, 98);
+		this._optHorizontal13thMonthPay.Name = "optHorizontal13thMonthPay";
+		this._optHorizontal13thMonthPay.Size = new System.Drawing.Size(158, 19);
+		this._optHorizontal13thMonthPay.TabIndex = 3;
+		this._optHorizontal13thMonthPay.Text = "Horizontal (13th Month)";
+		this._optHorizontal13thMonthPay.UseVisualStyleBackColor = true;
+		this._optHorizontalOtherBenefit.AutoSize = true;
+		this._optHorizontalOtherBenefit.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._optHorizontalOtherBenefit.ForeColor = System.Drawing.Color.Black;
+		this._optHorizontalOtherBenefit.Location = new System.Drawing.Point(11, 73);
+		this._optHorizontalOtherBenefit.Name = "optHorizontalOtherBenefit";
+		this._optHorizontalOtherBenefit.Size = new System.Drawing.Size(168, 19);
+		this._optHorizontalOtherBenefit.TabIndex = 2;
+		this._optHorizontalOtherBenefit.Text = "Horizontal (Other Benefit)";
+		this._optHorizontalOtherBenefit.UseVisualStyleBackColor = true;
+		this._optHorizontalBasic.AutoSize = true;
+		this._optHorizontalBasic.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._optHorizontalBasic.ForeColor = System.Drawing.Color.Black;
+		this._optHorizontalBasic.Location = new System.Drawing.Point(11, 47);
+		this._optHorizontalBasic.Name = "optHorizontalBasic";
+		this._optHorizontalBasic.Size = new System.Drawing.Size(210, 19);
+		this._optHorizontalBasic.TabIndex = 1;
+		this._optHorizontalBasic.Text = "Horizontal (Basic, OT && Deduction)";
+		this._optHorizontalBasic.UseVisualStyleBackColor = true;
+		this._optVertical.AutoSize = true;
+		this._optVertical.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._optVertical.ForeColor = System.Drawing.Color.Black;
+		this._optVertical.Location = new System.Drawing.Point(11, 173);
+		this._optVertical.Name = "optVertical";
+		this._optVertical.Size = new System.Drawing.Size(66, 19);
+		this._optVertical.TabIndex = 6;
+		this._optVertical.Text = "Vertical";
+		this._optVertical.UseVisualStyleBackColor = true;
+		this._optExcelFormat.AutoSize = true;
+		this._optExcelFormat.Checked = true;
+		this._optExcelFormat.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._optExcelFormat.ForeColor = System.Drawing.Color.Black;
+		this._optExcelFormat.Location = new System.Drawing.Point(11, 22);
+		this._optExcelFormat.Name = "optExcelFormat";
+		this._optExcelFormat.Size = new System.Drawing.Size(95, 19);
+		this._optExcelFormat.TabIndex = 0;
+		this._optExcelFormat.TabStop = true;
+		this._optExcelFormat.Text = "Excel Format";
+		this._optExcelFormat.UseVisualStyleBackColor = true;
+		this._nudOtherYear.ForeColor = System.Drawing.Color.Black;
+		this._nudOtherYear.Location = new System.Drawing.Point(86, 14);
+		this._nudOtherYear.Maximum = new decimal(new int[4] { 2050, 0, 0, 0 });
+		this._nudOtherYear.Minimum = new decimal(new int[4] { 2016, 0, 0, 0 });
+		this._nudOtherYear.Name = "nudOtherYear";
+		this._nudOtherYear.Size = new System.Drawing.Size(61, 20);
+		this._nudOtherYear.TabIndex = 0;
+		this._nudOtherYear.Value = new decimal(new int[4] { 2050, 0, 0, 0 });
+		this._nudOtherMonth.ForeColor = System.Drawing.Color.Black;
+		this._nudOtherMonth.Location = new System.Drawing.Point(262, 14);
+		this._nudOtherMonth.Maximum = new decimal(new int[4] { 12, 0, 0, 0 });
+		this._nudOtherMonth.Minimum = new decimal(new int[4] { 1, 0, 0, 0 });
+		this._nudOtherMonth.Name = "nudOtherMonth";
+		this._nudOtherMonth.Size = new System.Drawing.Size(36, 20);
+		this._nudOtherMonth.TabIndex = 1;
+		this._nudOtherMonth.Value = new decimal(new int[4] { 1, 0, 0, 0 });
+		this._grpType.Controls.Add(this._optIncludeAdjustment);
+		this._grpType.Controls.Add(this._optExcludeAdjustment);
+		this._grpType.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		this._grpType.ForeColor = System.Drawing.Color.FromArgb(255, 153, 51);
+		this._grpType.Location = new System.Drawing.Point(13, 85);
+		this._grpType.Name = "grpType";
+		this._grpType.Size = new System.Drawing.Size(287, 51);
+		this._grpType.TabIndex = 2;
+		this._grpType.TabStop = false;
+		this._grpType.Text = "Type";
+		this._optIncludeAdjustment.AutoSize = true;
+		this._optIncludeAdjustment.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._optIncludeAdjustment.ForeColor = System.Drawing.Color.Black;
+		this._optIncludeAdjustment.Location = new System.Drawing.Point(151, 22);
+		this._optIncludeAdjustment.Name = "optIncludeAdjustment";
+		this._optIncludeAdjustment.Size = new System.Drawing.Size(132, 19);
+		this._optIncludeAdjustment.TabIndex = 1;
+		this._optIncludeAdjustment.Text = "Include Adjustment";
+		this._optIncludeAdjustment.UseVisualStyleBackColor = true;
+		this._optExcludeAdjustment.AutoSize = true;
+		this._optExcludeAdjustment.Checked = true;
+		this._optExcludeAdjustment.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._optExcludeAdjustment.ForeColor = System.Drawing.Color.Black;
+		this._optExcludeAdjustment.Location = new System.Drawing.Point(11, 22);
+		this._optExcludeAdjustment.Name = "optExcludeAdjustment";
+		this._optExcludeAdjustment.Size = new System.Drawing.Size(134, 19);
+		this._optExcludeAdjustment.TabIndex = 0;
+		this._optExcludeAdjustment.TabStop = true;
+		this._optExcludeAdjustment.Text = "Exclude Adjustment";
+		this._optExcludeAdjustment.UseVisualStyleBackColor = true;
+		this._lblDeMinimisBenefit.BackColor = System.Drawing.Color.Transparent;
+		this._lblDeMinimisBenefit.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._lblDeMinimisBenefit.Location = new System.Drawing.Point(13, 39);
+		this._lblDeMinimisBenefit.Name = "lblDeMinimisBenefit";
+		this._lblDeMinimisBenefit.Size = new System.Drawing.Size(287, 16);
+		this._lblDeMinimisBenefit.TabIndex = 102;
+		this._lblDeMinimisBenefit.Text = "Date Range";
+		this._lblDeMinimisBenefit.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+		this._lblDateRangeData.BackColor = System.Drawing.Color.White;
+		this._lblDateRangeData.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+		this._lblDateRangeData.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		this._lblDateRangeData.Location = new System.Drawing.Point(13, 59);
+		this._lblDateRangeData.Name = "lblDateRangeData";
+		this._lblDateRangeData.Size = new System.Drawing.Size(287, 23);
+		this._lblDateRangeData.TabIndex = 91;
+		this._lblDateRangeData.Text = "NEW";
+		this._lblDateRangeData.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+		this._lblPeriod.AutoSize = true;
+		this._lblPeriod.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._lblPeriod.ForeColor = System.Drawing.Color.Black;
+		this._lblPeriod.Location = new System.Drawing.Point(173, 15);
+		this._lblPeriod.Name = "lblPeriod";
+		this._lblPeriod.Size = new System.Drawing.Size(83, 15);
+		this._lblPeriod.TabIndex = 88;
+		this._lblPeriod.Text = "Period Month";
+		this._lblYear.AutoSize = true;
+		this._lblYear.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._lblYear.Location = new System.Drawing.Point(10, 14);
+		this._lblYear.Name = "lblYear";
+		this._lblYear.Size = new System.Drawing.Size(70, 15);
+		this._lblYear.TabIndex = 90;
+		this._lblYear.Text = "Period Year";
+		this._pnlGroup.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+		this._pnlGroup.Controls.Add(this._lblFilePath);
+		this._pnlGroup.Controls.Add(this._btnArrowDownDouble);
+		this._pnlGroup.Controls.Add(this._txtFilePath);
+		this._pnlGroup.Controls.Add(this._btnSVPath);
+		this._pnlGroup.Controls.Add(this._lblGrouping);
+		this._pnlGroup.Controls.Add(this._cmbGrouping);
+		this._pnlGroup.Controls.Add(this._cmbDepartment);
+		this._pnlGroup.Controls.Add(this._lblBenefitDay);
+		this._pnlGroup.Location = new System.Drawing.Point(338, 62);
+		this._pnlGroup.Name = "pnlGroup";
+		this._pnlGroup.Size = new System.Drawing.Size(541, 83);
+		this._pnlGroup.TabIndex = 1;
+		this._lblFilePath.AutoSize = true;
+		this._lblFilePath.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._lblFilePath.ForeColor = System.Drawing.Color.Black;
+		this._lblFilePath.Location = new System.Drawing.Point(9, 51);
+		this._lblFilePath.Name = "lblFilePath";
+		this._lblFilePath.Size = new System.Drawing.Size(54, 15);
+		this._lblFilePath.TabIndex = 105;
+		this._lblFilePath.Text = "File Path";
+		this._btnArrowDownDouble.BackgroundImage = Payroll_App.My.Resources.Resources.Double_Arrow_Down_Disabled;
+		this._btnArrowDownDouble.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+		this._btnArrowDownDouble.FlatAppearance.BorderSize = 0;
+		this._btnArrowDownDouble.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+		this._btnArrowDownDouble.Location = new System.Drawing.Point(505, 12);
+		this._btnArrowDownDouble.Name = "btnArrowDownDouble";
+		this._btnArrowDownDouble.Size = new System.Drawing.Size(24, 24);
+		this._btnArrowDownDouble.TabIndex = 2;
+		this._btnArrowDownDouble.Text = "          &F";
+		this._btnArrowDownDouble.UseVisualStyleBackColor = true;
+		this._txtFilePath.BackColor = System.Drawing.Color.White;
+		this._txtFilePath.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		this._txtFilePath.ForeColor = System.Drawing.Color.Black;
+		this._txtFilePath.Location = new System.Drawing.Point(91, 48);
+		this._txtFilePath.MaxLength = 500;
+		this._txtFilePath.Name = "txtFilePath";
+		this._txtFilePath.ReadOnly = true;
+		this._txtFilePath.Size = new System.Drawing.Size(402, 23);
+		this._txtFilePath.TabIndex = 3;
+		this._btnSVPath.BackColor = System.Drawing.Color.FromArgb(104, 239, 173);
+		this._btnSVPath.FlatAppearance.BorderSize = 0;
+		this._btnSVPath.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+		this._btnSVPath.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._btnSVPath.ForeColor = System.Drawing.Color.Black;
+		this._btnSVPath.Location = new System.Drawing.Point(499, 48);
+		this._btnSVPath.Name = "btnSVPath";
+		this._btnSVPath.Size = new System.Drawing.Size(30, 23);
+		this._btnSVPath.TabIndex = 4;
+		this._btnSVPath.Text = "...";
+		this._btnSVPath.UseVisualStyleBackColor = false;
+		this._lblGrouping.BackColor = System.Drawing.Color.Transparent;
+		this._lblGrouping.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._lblGrouping.Location = new System.Drawing.Point(263, 12);
+		this._lblGrouping.Name = "lblGrouping";
+		this._lblGrouping.Size = new System.Drawing.Size(62, 23);
+		this._lblGrouping.TabIndex = 171;
+		this._lblGrouping.Text = "Grouping";
+		this._lblGrouping.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+		this._cmbGrouping.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+		this._cmbGrouping.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+		this._cmbGrouping.BackColor = System.Drawing.Color.WhiteSmoke;
+		this._cmbGrouping.DisplayMember = "name";
+		this._cmbGrouping.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+		this._cmbGrouping.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+		this._cmbGrouping.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		this._cmbGrouping.ForeColor = System.Drawing.Color.Black;
+		this._cmbGrouping.Location = new System.Drawing.Point(329, 12);
+		this._cmbGrouping.Name = "cmbGrouping";
+		this._cmbGrouping.Size = new System.Drawing.Size(170, 23);
+		this._cmbGrouping.TabIndex = 1;
+		this._cmbGrouping.ValueMember = "code";
+		this._cmbDepartment.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+		this._cmbDepartment.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+		this._cmbDepartment.BackColor = System.Drawing.Color.WhiteSmoke;
+		this._cmbDepartment.DisplayMember = "name";
+		this._cmbDepartment.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+		this._cmbDepartment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+		this._cmbDepartment.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		this._cmbDepartment.ForeColor = System.Drawing.Color.Black;
+		this._cmbDepartment.Location = new System.Drawing.Point(91, 12);
+		this._cmbDepartment.Name = "cmbDepartment";
+		this._cmbDepartment.Size = new System.Drawing.Size(170, 23);
+		this._cmbDepartment.TabIndex = 0;
+		this._cmbDepartment.ValueMember = "code";
+		this._lblBenefitDay.BackColor = System.Drawing.Color.Transparent;
+		this._lblBenefitDay.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._lblBenefitDay.Location = new System.Drawing.Point(9, 12);
+		this._lblBenefitDay.Name = "lblBenefitDay";
+		this._lblBenefitDay.Size = new System.Drawing.Size(83, 23);
+		this._lblBenefitDay.TabIndex = 170;
+		this._lblBenefitDay.Text = "Department";
+		this._lblBenefitDay.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+		this._lblCode.BackColor = System.Drawing.Color.Transparent;
+		this._lblCode.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._lblCode.ForeColor = System.Drawing.Color.Black;
+		this._lblCode.Location = new System.Drawing.Point(338, 167);
+		this._lblCode.Name = "lblCode";
+		this._lblCode.Size = new System.Drawing.Size(59, 21);
+		this._lblCode.TabIndex = 397;
+		this._lblCode.Text = "Code";
+		this._lblCode.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+		this._lblCodeData.BackColor = System.Drawing.Color.White;
+		this._lblCodeData.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+		this._lblCodeData.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		this._lblCodeData.Location = new System.Drawing.Point(338, 191);
+		this._lblCodeData.Name = "lblCodeData";
+		this._lblCodeData.Size = new System.Drawing.Size(59, 23);
+		this._lblCodeData.TabIndex = 396;
+		this._lblCodeData.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+		this._grdEmployee.AllowUserToAddRows = false;
+		this._grdEmployee.AllowUserToDeleteRows = false;
+		dataGridViewCellStyle.BackColor = System.Drawing.Color.FromArgb(240, 248, 236);
+		dataGridViewCellStyle.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		dataGridViewCellStyle.ForeColor = System.Drawing.Color.Black;
+		dataGridViewCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(109, 118, 136);
+		dataGridViewCellStyle.SelectionForeColor = System.Drawing.Color.White;
+		this._grdEmployee.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle;
+		this._grdEmployee.BackgroundColor = System.Drawing.Color.White;
+		this._grdEmployee.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+		dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+		dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(255, 153, 51);
+		dataGridViewCellStyle2.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+		dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.White;
+		dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(255, 153, 51);
+		dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+		this._grdEmployee.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+		this._grdEmployee.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+		this._grdEmployee.Columns.AddRange(this._colBenefitCode, this._colEmployee, this._colAlias, this._colDepartment);
+		this._grdEmployee.DataMember = "Employee";
+		dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+		dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
+		dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		dataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black;
+		dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(109, 118, 136);
+		dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.White;
+		dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+		this._grdEmployee.DefaultCellStyle = dataGridViewCellStyle3;
+		this._grdEmployee.EnableHeadersVisualStyles = false;
+		this._grdEmployee.GridColor = System.Drawing.Color.White;
+		this._grdEmployee.Location = new System.Drawing.Point(338, 217);
+		this._grdEmployee.Name = "grdEmployee";
+		this._grdEmployee.ReadOnly = true;
+		dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+		dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
+		dataGridViewCellStyle4.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
+		dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+		dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+		dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+		this._grdEmployee.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
+		this._grdEmployee.RowHeadersVisible = false;
+		dataGridViewCellStyle5.BackColor = System.Drawing.Color.White;
+		dataGridViewCellStyle5.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		dataGridViewCellStyle5.ForeColor = System.Drawing.Color.Black;
+		dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(109, 118, 136);
+		dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.White;
+		this._grdEmployee.RowsDefaultCellStyle = dataGridViewCellStyle5;
+		this._grdEmployee.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+		this._grdEmployee.Size = new System.Drawing.Size(507, 231);
+		this._grdEmployee.TabIndex = 3;
+		this._grdEmployee.TabStop = false;
+		this._colBenefitCode.DataPropertyName = "employee_code";
+		dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+		this._colBenefitCode.DefaultCellStyle = dataGridViewCellStyle6;
+		this._colBenefitCode.HeaderText = "CODE";
+		this._colBenefitCode.Name = "colBenefitCode";
+		this._colBenefitCode.ReadOnly = true;
+		this._colBenefitCode.Width = 50;
+		this._colEmployee.DataPropertyName = "employee_name";
+		this._colEmployee.HeaderText = "EMPLOYEE";
+		this._colEmployee.Name = "colEmployee";
+		this._colEmployee.ReadOnly = true;
+		this._colEmployee.Width = 430;
+		this._colAlias.DataPropertyName = "alias";
+		this._colAlias.HeaderText = "ALIAS";
+		this._colAlias.Name = "colAlias";
+		this._colAlias.ReadOnly = true;
+		this._colAlias.Visible = false;
+		this._colDepartment.DataPropertyName = "department";
+		this._colDepartment.HeaderText = "DEPARTMENT";
+		this._colDepartment.Name = "colDepartment";
+		this._colDepartment.ReadOnly = true;
+		this._colDepartment.Visible = false;
+		this._cmbEmployee.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+		this._cmbEmployee.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+		this._cmbEmployee.BackColor = System.Drawing.Color.WhiteSmoke;
+		this._cmbEmployee.DisplayMember = "name";
+		this._cmbEmployee.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+		this._cmbEmployee.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+		this._cmbEmployee.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		this._cmbEmployee.ForeColor = System.Drawing.Color.Black;
+		this._cmbEmployee.Location = new System.Drawing.Point(409, 191);
+		this._cmbEmployee.Name = "cmbEmployee";
+		this._cmbEmployee.Size = new System.Drawing.Size(421, 23);
+		this._cmbEmployee.TabIndex = 2;
+		this._cmbEmployee.ValueMember = "code";
+		this._lblEmployee.BackColor = System.Drawing.Color.Transparent;
+		this._lblEmployee.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		this._lblEmployee.ForeColor = System.Drawing.Color.Black;
+		this._lblEmployee.Location = new System.Drawing.Point(409, 167);
+		this._lblEmployee.Name = "lblEmployee";
+		this._lblEmployee.Size = new System.Drawing.Size(421, 21);
+		this._lblEmployee.TabIndex = 395;
+		this._lblEmployee.Text = "Employee";
+		this._lblEmployee.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+		this._btnArrowDown.BackgroundImage = Payroll_App.My.Resources.Resources.Arrow_Down_Disabled;
+		this._btnArrowDown.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+		this._btnArrowDown.FlatAppearance.BorderSize = 0;
+		this._btnArrowDown.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+		this._btnArrowDown.Location = new System.Drawing.Point(855, 326);
+		this._btnArrowDown.Name = "btnArrowDown";
+		this._btnArrowDown.Size = new System.Drawing.Size(24, 24);
+		this._btnArrowDown.TabIndex = 5;
+		this._btnArrowDown.UseVisualStyleBackColor = true;
+		this._btnArrowUp.BackgroundImage = Payroll_App.My.Resources.Resources.Arrow_Up_Disabled;
+		this._btnArrowUp.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+		this._btnArrowUp.Enabled = false;
+		this._btnArrowUp.FlatAppearance.BorderSize = 0;
+		this._btnArrowUp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+		this._btnArrowUp.Location = new System.Drawing.Point(855, 296);
+		this._btnArrowUp.Name = "btnArrowUp";
+		this._btnArrowUp.Size = new System.Drawing.Size(24, 24);
+		this._btnArrowUp.TabIndex = 4;
+		this._btnArrowUp.UseVisualStyleBackColor = true;
+		this._grdAnnual.AllowUserToAddRows = false;
+		this._grdAnnual.AllowUserToDeleteRows = false;
+		dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(240, 248, 236);
+		dataGridViewCellStyle7.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		dataGridViewCellStyle7.ForeColor = System.Drawing.Color.Black;
+		dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(109, 118, 136);
+		dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.White;
+		this._grdAnnual.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
+		this._grdAnnual.BackgroundColor = System.Drawing.Color.White;
+		this._grdAnnual.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+		dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+		dataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(255, 153, 51);
+		dataGridViewCellStyle8.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+		dataGridViewCellStyle8.ForeColor = System.Drawing.Color.White;
+		dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.White;
+		dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.FromArgb(255, 153, 51);
+		dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+		this._grdAnnual.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
+		this._grdAnnual.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+		this._grdAnnual.Columns.AddRange(this._colEmployeeCode, this._colBenefitRefCode, this._colPayrollType, this._colSalaryRate, this._colPeriodMonth, this._colSalaryRateType, this._colDayCode, this._colDate, this._colCounter, this._colAbsent, this._colPresent, this._colTardiness, this._colUndertime, this._colDetailCode, this._colDetailName, this._colRemark, this._colAmount, this._colMWEAmount, this._colCola, this._colMWECola);
+		this._grdAnnual.DataMember = "RPPayroll";
+		dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+		dataGridViewCellStyle9.BackColor = System.Drawing.Color.White;
+		dataGridViewCellStyle9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		dataGridViewCellStyle9.ForeColor = System.Drawing.Color.Black;
+		dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(109, 118, 136);
+		dataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.White;
+		dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+		this._grdAnnual.DefaultCellStyle = dataGridViewCellStyle9;
+		this._grdAnnual.EnableHeadersVisualStyles = false;
+		this._grdAnnual.GridColor = System.Drawing.Color.White;
+		this._grdAnnual.Location = new System.Drawing.Point(338, 407);
+		this._grdAnnual.Name = "grdAnnual";
+		this._grdAnnual.ReadOnly = true;
+		dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+		dataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.Control;
+		dataGridViewCellStyle10.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.WindowText;
+		dataGridViewCellStyle10.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+		dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+		dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+		this._grdAnnual.RowHeadersDefaultCellStyle = dataGridViewCellStyle10;
+		this._grdAnnual.RowHeadersVisible = false;
+		dataGridViewCellStyle11.BackColor = System.Drawing.Color.White;
+		dataGridViewCellStyle11.Font = new System.Drawing.Font("Calibri", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		dataGridViewCellStyle11.ForeColor = System.Drawing.Color.Black;
+		dataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.FromArgb(109, 118, 136);
+		dataGridViewCellStyle11.SelectionForeColor = System.Drawing.Color.White;
+		this._grdAnnual.RowsDefaultCellStyle = dataGridViewCellStyle11;
+		this._grdAnnual.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+		this._grdAnnual.Size = new System.Drawing.Size(56, 26);
+		this._grdAnnual.TabIndex = 400;
+		this._grdAnnual.TabStop = false;
+		this._grdAnnual.Visible = false;
+		this._colEmployeeCode.DataPropertyName = "employee_code";
+		this._colEmployeeCode.HeaderText = "EMP CODE";
+		this._colEmployeeCode.Name = "colEmployeeCode";
+		this._colEmployeeCode.ReadOnly = true;
+		this._colBenefitRefCode.DataPropertyName = "ref_code";
+		this._colBenefitRefCode.HeaderText = "REF CODE";
+		this._colBenefitRefCode.Name = "colBenefitRefCode";
+		this._colBenefitRefCode.ReadOnly = true;
+		this._colBenefitRefCode.Width = 50;
+		this._colPayrollType.DataPropertyName = "payroll_type";
+		this._colPayrollType.HeaderText = "P TYPE";
+		this._colPayrollType.Name = "colPayrollType";
+		this._colPayrollType.ReadOnly = true;
+		this._colPayrollType.Width = 60;
+		this._colSalaryRate.DataPropertyName = "salary_rate";
+		this._colSalaryRate.HeaderText = "SALARY RATE";
+		this._colSalaryRate.Name = "colSalaryRate";
+		this._colSalaryRate.ReadOnly = true;
+		this._colSalaryRate.Width = 60;
+		this._colPeriodMonth.DataPropertyName = "period_month";
+		this._colPeriodMonth.HeaderText = "PERIOD";
+		this._colPeriodMonth.Name = "colPeriodMonth";
+		this._colPeriodMonth.ReadOnly = true;
+		this._colPeriodMonth.Width = 50;
+		this._colSalaryRateType.DataPropertyName = "salary_rate_type";
+		this._colSalaryRateType.HeaderText = "RATE TYPE";
+		this._colSalaryRateType.Name = "colSalaryRateType";
+		this._colSalaryRateType.ReadOnly = true;
+		this._colSalaryRateType.Width = 60;
+		this._colDayCode.DataPropertyName = "day_type_code";
+		this._colDayCode.HeaderText = "DAY CODE";
+		this._colDayCode.Name = "colDayCode";
+		this._colDayCode.ReadOnly = true;
+		this._colDate.DataPropertyName = "date";
+		this._colDate.HeaderText = "DATE";
+		this._colDate.Name = "colDate";
+		this._colDate.ReadOnly = true;
+		this._colCounter.DataPropertyName = "counter";
+		this._colCounter.HeaderText = "COUNTER";
+		this._colCounter.Name = "colCounter";
+		this._colCounter.ReadOnly = true;
+		this._colAbsent.DataPropertyName = "hour_absent";
+		dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+		dataGridViewCellStyle12.Format = "N2";
+		dataGridViewCellStyle12.NullValue = null;
+		this._colAbsent.DefaultCellStyle = dataGridViewCellStyle12;
+		this._colAbsent.HeaderText = "ABSENT";
+		this._colAbsent.Name = "colAbsent";
+		this._colAbsent.ReadOnly = true;
+		this._colAbsent.Width = 80;
+		this._colPresent.DataPropertyName = "hour_attendance";
+		dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+		dataGridViewCellStyle13.Format = "N2";
+		this._colPresent.DefaultCellStyle = dataGridViewCellStyle13;
+		this._colPresent.HeaderText = "PRESENT";
+		this._colPresent.Name = "colPresent";
+		this._colPresent.ReadOnly = true;
+		this._colPresent.Width = 80;
+		this._colTardiness.DataPropertyName = "hour_tardiness";
+		dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+		dataGridViewCellStyle14.Format = "N2";
+		this._colTardiness.DefaultCellStyle = dataGridViewCellStyle14;
+		this._colTardiness.HeaderText = "TARDINESS";
+		this._colTardiness.Name = "colTardiness";
+		this._colTardiness.ReadOnly = true;
+		this._colTardiness.Width = 80;
+		this._colUndertime.DataPropertyName = "hour_undertime";
+		dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+		dataGridViewCellStyle15.Format = "N2";
+		this._colUndertime.DefaultCellStyle = dataGridViewCellStyle15;
+		this._colUndertime.HeaderText = "UNDERTIME";
+		this._colUndertime.Name = "colUndertime";
+		this._colUndertime.ReadOnly = true;
+		this._colUndertime.Width = 80;
+		this._colDetailCode.DataPropertyName = "detail_code";
+		this._colDetailCode.HeaderText = "DETAIL CODE";
+		this._colDetailCode.Name = "colDetailCode";
+		this._colDetailCode.ReadOnly = true;
+		this._colDetailCode.Visible = false;
+		this._colDetailName.DataPropertyName = "detail_name";
+		this._colDetailName.HeaderText = "DETAIL";
+		this._colDetailName.Name = "colDetailName";
+		this._colDetailName.ReadOnly = true;
+		this._colDetailName.Width = 120;
+		this._colRemark.DataPropertyName = "remark";
+		this._colRemark.HeaderText = "REMARK";
+		this._colRemark.Name = "colRemark";
+		this._colRemark.ReadOnly = true;
+		this._colAmount.DataPropertyName = "amount";
+		dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+		dataGridViewCellStyle16.Format = "N2";
+		dataGridViewCellStyle16.NullValue = null;
+		this._colAmount.DefaultCellStyle = dataGridViewCellStyle16;
+		this._colAmount.HeaderText = "AMT";
+		this._colAmount.Name = "colAmount";
+		this._colAmount.ReadOnly = true;
+		this._colAmount.Width = 80;
+		this._colMWEAmount.DataPropertyName = "mwe_amount";
+		dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+		dataGridViewCellStyle17.Format = "N2";
+		this._colMWEAmount.DefaultCellStyle = dataGridViewCellStyle17;
+		this._colMWEAmount.HeaderText = "MWE AMOUNT";
+		this._colMWEAmount.Name = "colMWEAmount";
+		this._colMWEAmount.ReadOnly = true;
+		this._colMWEAmount.Width = 80;
+		this._colCola.DataPropertyName = "cola";
+		dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+		dataGridViewCellStyle18.Format = "N2";
+		this._colCola.DefaultCellStyle = dataGridViewCellStyle18;
+		this._colCola.HeaderText = "COLA";
+		this._colCola.Name = "colCola";
+		this._colCola.ReadOnly = true;
+		this._colCola.Width = 80;
+		this._colMWECola.DataPropertyName = "mwe_cola";
+		dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+		dataGridViewCellStyle19.Format = "N2";
+		this._colMWECola.DefaultCellStyle = dataGridViewCellStyle19;
+		this._colMWECola.HeaderText = "MWE COLA";
+		this._colMWECola.Name = "colMWECola";
+		this._colMWECola.ReadOnly = true;
+		this._colMWECola.Width = 80;
+		this._sdlgFile.Filter = "All Files (*.*)|*.*";
+		this._pnlProgressBar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+		this._pnlProgressBar.Controls.Add(this._prbProgress);
+		this._pnlProgressBar.Location = new System.Drawing.Point(287, 222);
+		this._pnlProgressBar.Name = "pnlProgressBar";
+		this._pnlProgressBar.Size = new System.Drawing.Size(317, 50);
+		this._pnlProgressBar.TabIndex = 402;
+		this._pnlProgressBar.Visible = false;
+		this._prbProgress.Location = new System.Drawing.Point(13, 13);
+		this._prbProgress.Name = "prbProgress";
+		this._prbProgress.Size = new System.Drawing.Size(289, 23);
+		this._prbProgress.TabIndex = 79;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
+		base.ClientSize = new System.Drawing.Size(890, 495);
+		base.Controls.Add(this._pnlProgressBar);
+		base.Controls.Add(this._grdAnnual);
+		base.Controls.Add(this._btnArrowDown);
+		base.Controls.Add(this._btnArrowUp);
+		base.Controls.Add(this._lblCode);
+		base.Controls.Add(this._lblCodeData);
+		base.Controls.Add(this._grdEmployee);
+		base.Controls.Add(this._cmbEmployee);
+		base.Controls.Add(this._lblEmployee);
+		base.Controls.Add(this._pnlGroup);
+		base.Controls.Add(this._pnlData);
+		base.Margin = new System.Windows.Forms.Padding(4);
+		base.Name = "frmRPOffPayrollIndividual";
+		base.Controls.SetChildIndex(this._pnlData, 0);
+		base.Controls.SetChildIndex(this._pnlGroup, 0);
+		base.Controls.SetChildIndex(this._lblEmployee, 0);
+		base.Controls.SetChildIndex(this._cmbEmployee, 0);
+		base.Controls.SetChildIndex(this._grdEmployee, 0);
+		base.Controls.SetChildIndex(this._lblCodeData, 0);
+		base.Controls.SetChildIndex(this._lblCode, 0);
+		base.Controls.SetChildIndex(this._btnArrowUp, 0);
+		base.Controls.SetChildIndex(this._btnArrowDown, 0);
+		base.Controls.SetChildIndex(this.btnOK, 0);
+		base.Controls.SetChildIndex(this.btnTitle, 0);
+		base.Controls.SetChildIndex(this.btnClose, 0);
+		base.Controls.SetChildIndex(this.btnMinimize, 0);
+		base.Controls.SetChildIndex(this._grdAnnual, 0);
+		base.Controls.SetChildIndex(this._pnlProgressBar, 0);
+		this._pnlData.ResumeLayout(false);
+		this._pnlData.PerformLayout();
+		this._grpStyle.ResumeLayout(false);
+		this._grpStyle.PerformLayout();
+		((System.ComponentModel.ISupportInitialize)this._picStatus).EndInit();
+		((System.ComponentModel.ISupportInitialize)this._nudOtherYear).EndInit();
+		((System.ComponentModel.ISupportInitialize)this._nudOtherMonth).EndInit();
+		this._grpType.ResumeLayout(false);
+		this._grpType.PerformLayout();
+		this._pnlGroup.ResumeLayout(false);
+		this._pnlGroup.PerformLayout();
+		((System.ComponentModel.ISupportInitialize)this._grdEmployee).EndInit();
+		((System.ComponentModel.ISupportInitialize)this._grdAnnual).EndInit();
+		this._pnlProgressBar.ResumeLayout(false);
+		base.ResumeLayout(false);
+	}
+
+	private void GridDelete()
+	{
+		myDSGrid.Clear();
+	}
+
+	private void GridFill()
+	{
+		SqlConnection selectConnection = new SqlConnection(modVariable.strConnection);
+		DataColumn[] array = new DataColumn[1];
+		myDAGrid = new SqlDataAdapter("SELECT 0 AS employee_code, '' AS employee_name, '' AS alias, '' AS department FROM Employee WHERE code = 0", selectConnection);
+		myDAGrid.Fill(myDSGrid, "Employee");
+		array[0] = myDSGrid.Tables[0].Columns["employee_code"];
+		myDSGrid.Tables[0].PrimaryKey = array;
+		grdEmployee.DataSource = myDSGrid;
+		RefreshButton();
+	}
+
+	private void MonthFill(double dblCodeNumber)
+	{
+		SqlConnection selectConnection = new SqlConnection(modVariable.strConnection);
+		DataColumn[] array = new DataColumn[11];
+		myMonthDAGrid = new SqlDataAdapter("SELECT 0 AS employee_code, 0 AS ref_code, 0 AS period_month, '' AS payroll_type, 0.0 AS salary_rate, '' AS salary_rate_type, 0 AS day_type_code, 0.0 AS hour_absent, 0.0 AS hour_attendance, 0.0 AS hour_tardiness, 0.0 AS hour_undertime, 0 AS detail_code, CONVERT(date, '01/01/0001') AS [date], '' AS detail_name, '' AS remark, 0.0 AS amount, 0.0 AS mwe_amount, 0.0 AS cola, 0.0 AS mwe_cola, '' AS mwe, 0 AS trip_code, '' AS trip_name, 0 AS trip_type_code, '' AS trip_type_name FROM Off_Payroll WHERE ref_code = 0", selectConnection);
+		myMonthDAGrid.Fill(myMonthDSGrid, "RPPayroll");
+		array[0] = myMonthDSGrid.Tables[0].Columns["employee_code"];
+		array[1] = myMonthDSGrid.Tables[0].Columns["ref_code"];
+		array[2] = myMonthDSGrid.Tables[0].Columns["period_month"];
+		array[3] = myMonthDSGrid.Tables[0].Columns["payroll_type"];
+		array[4] = myMonthDSGrid.Tables[0].Columns["salary_rate"];
+		array[5] = myMonthDSGrid.Tables[0].Columns["salary_rate_type"];
+		array[6] = myMonthDSGrid.Tables[0].Columns["day_type_code"];
+		array[7] = myMonthDSGrid.Tables[0].Columns["date"];
+		array[8] = myMonthDSGrid.Tables[0].Columns["detail_code"];
+		array[9] = myMonthDSGrid.Tables[0].Columns["trip_code"];
+		array[10] = myMonthDSGrid.Tables[0].Columns["trip_type_code"];
+		myMonthDSGrid.Tables[0].PrimaryKey = array;
+		DataColumn[] array2 = new DataColumn[11];
+		myMonthDAGrid = new SqlDataAdapter("SELECT 0 AS employee_code, 0 AS ref_code, 0 AS period_month, '' AS payroll_type, 0.0 AS salary_rate, '' AS salary_rate_type, 0 AS day_type_code, 0.0 AS hour_absent, 0.0 AS hour_attendance, 0.0 AS hour_tardiness, 0.0 AS hour_undertime, 0 AS detail_code, CONVERT(date, '01/01/0001') AS [date], '' AS detail_name, '' AS remark, 0.0 AS amount, 0.0 AS mwe_amount, 0.0 AS cola, 0.0 AS mwe_cola, '' AS mwe, 0 AS trip_code, '' AS trip_name, 0 AS trip_type_code, '' AS trip_type_name FROM Off_Payroll WHERE ref_code = 0", selectConnection);
+		myMonthDAGrid.Fill(myMonthDSGrid, "RPPayrollAnnual");
+		array2[0] = myMonthDSGrid.Tables[1].Columns["employee_code"];
+		array2[1] = myMonthDSGrid.Tables[1].Columns["ref_code"];
+		array2[2] = myMonthDSGrid.Tables[1].Columns["period_month"];
+		array2[3] = myMonthDSGrid.Tables[1].Columns["payroll_type"];
+		array2[4] = myMonthDSGrid.Tables[1].Columns["salary_rate"];
+		array2[5] = myMonthDSGrid.Tables[1].Columns["salary_rate_type"];
+		array2[6] = myMonthDSGrid.Tables[1].Columns["day_type_code"];
+		array2[7] = myMonthDSGrid.Tables[1].Columns["date"];
+		array2[8] = myMonthDSGrid.Tables[1].Columns["detail_code"];
+		array2[9] = myMonthDSGrid.Tables[1].Columns["trip_code"];
+		array2[10] = myMonthDSGrid.Tables[1].Columns["trip_type_code"];
+		myMonthDSGrid.Tables[1].PrimaryKey = array2;
+		DataColumn[] array3 = new DataColumn[1];
+		myMonthDAGrid = new SqlDataAdapter("SELECT code, name FROM Day_Type", selectConnection);
+		myMonthDAGrid.Fill(myMonthDSGrid, "Day_Type");
+		array3[0] = myMonthDSGrid.Tables[2].Columns["code"];
+		myMonthDSGrid.Tables[2].PrimaryKey = array3;
+		DataColumn[] array4 = new DataColumn[1];
+		myMonthDAGrid = new SqlDataAdapter("SELECT code, last_name, first_name, middle_name, suffix, pagibig, philhealth, sss, tin, (SELECT TOP 1 Tax_Status.name FROM Employee_Tax_Status INNER JOIN Tax_Status ON Employee_Tax_Status.tax_status_code = Tax_Status.code WHERE employee_code = Employee.code AND [date] <= '" + Conversions.ToString(datGlobeEndSelection) + "' ORDER BY [date] DESC) AS status, alias, CASE Employee_Status.status WHEN 1 THEN 'Y' ELSE '' END AS employee_freeze FROM Employee LEFT JOIN Employee_Status ON Employee.code = Employee_Status.employee_code", selectConnection);
+		myMonthDAGrid.Fill(myMonthDSGrid, "Employee");
+		array4[0] = myMonthDSGrid.Tables[3].Columns["code"];
+		myMonthDSGrid.Tables[3].PrimaryKey = array4;
+		DataColumn[] array5 = new DataColumn[4];
+		myMonthDAGrid = new SqlDataAdapter("SELECT 0 AS employee_code, 0 AS ref_code, 0 AS benefit_code, CONVERT(date, '01/01/0001') AS [date], '' AS benefit_name, '' AS pay_period, 0.0 AS max_amount, 0.0 AS amount, 0.0 AS mwe_amount FROM Off_Payroll WHERE ref_code = 0", selectConnection);
+		myMonthDAGrid.Fill(myMonthDSGrid, "RPPayrollDeMinimis");
+		array5[0] = myMonthDSGrid.Tables[4].Columns["employee_code"];
+		array5[1] = myMonthDSGrid.Tables[4].Columns["ref_code"];
+		array5[2] = myMonthDSGrid.Tables[4].Columns["benefit_code"];
+		array5[3] = myMonthDSGrid.Tables[4].Columns["date"];
+		myMonthDSGrid.Tables[4].PrimaryKey = array5;
+		DataColumn[] array6 = new DataColumn[8];
+		myMonthDAGrid = new SqlDataAdapter("SELECT 0 AS employee_code, 0 AS ref_code, 0 AS period_month, CONVERT(date, '01/01/0001') AS date_day, 0 AS trip_code, '' AS trip_name, 0 AS destination_code, 0 AS trip_type_code, '' AS trip_type_name, '' AS basic_mode, 0.0 AS salary, 0.0 AS eemr, 0.0 AS cola, '' AS mwe, 0.0 AS no_work, 0.0 AS present FROM Payroll WHERE ref_code = 0", selectConnection);
+		myMonthDAGrid.Fill(myMonthDSGrid, "RPPayrollTrip");
+		array6[0] = myMonthDSGrid.Tables[5].Columns["employee_code"];
+		array6[1] = myMonthDSGrid.Tables[5].Columns["ref_code"];
+		array6[2] = myMonthDSGrid.Tables[5].Columns["period_month"];
+		array6[3] = myMonthDSGrid.Tables[5].Columns["date_day"];
+		array6[4] = myMonthDSGrid.Tables[5].Columns["trip_code"];
+		array6[5] = myMonthDSGrid.Tables[5].Columns["destination_code"];
+		array6[6] = myMonthDSGrid.Tables[5].Columns["trip_type_code"];
+		array6[7] = myMonthDSGrid.Tables[5].Columns["basic_mode"];
+		myMonthDSGrid.Tables[5].PrimaryKey = array6;
+	}
+
+	private void MonthGridDelete()
+	{
+		myMonthDSGrid.Clear();
+	}
+
+	public void CheckComputeType(int intEmployeeCode, DateTime datRangeFrom, DateTime datRangeTo, ref int intDayRateCounter, ref int intMonthRateCounter)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		sqlCommand.Connection = sqlConnection;
+		sqlConnection.Open();
+		intDayRateCounter = 0;
+		intMonthRateCounter = 0;
+		sqlCommand.CommandText = "SELECT * FROM (SELECT employee_code, [date] AS from_date, CASE WHEN LEAD ([date]) OVER (PARTITION BY employee_code ORDER BY [date]) IS NULL THEN '12/31/9999' ELSE DATEADD(DAY, -1, LEAD ([date]) OVER (PARTITION BY employee_code ORDER BY [date])) END  AS to_date, [type] FROM Employee_Salary_Rate) AS Employee_Salary_Rate WHERE '" + Conversions.ToString(datRangeFrom) + "' <= to_date AND '" + Conversions.ToString(datRangeTo) + "' >= from_date AND employee_code = " + Conversions.ToString(intEmployeeCode);
+		SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+		checked
+		{
+			if (sqlDataReader.Read())
+			{
+				do
+				{
+					if (Operators.ConditionalCompareObjectEqual(sqlDataReader.GetValue(3), "D", TextCompare: false))
+					{
+						intDayRateCounter++;
+					}
+					else if (Operators.ConditionalCompareObjectEqual(sqlDataReader.GetValue(3), "M", TextCompare: false))
+					{
+						intMonthRateCounter++;
+					}
+				}
+				while (sqlDataReader.Read());
+			}
+			sqlDataReader.Close();
+			sqlConnection.Close();
+		}
+	}
+
+	public decimal CheckEmploymentDay(int intEmployeeCode, DateTime datCurrentMonthStart, DateTime datCurrentMonthEnd)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		sqlCommand.Connection = sqlConnection;
+		sqlConnection.Open();
+		sqlCommand.CommandText = "SELECT start_date, end_date, type FROM Employee_Employment WHERE status = 'U' AND employee_code = " + Conversions.ToString(intEmployeeCode) + " AND [start_date] <= '" + Conversions.ToString(datCurrentMonthEnd) + "' AND end_date >= '" + Conversions.ToString(datCurrentMonthStart) + "'";
+		SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+		DateTime date;
+		DateTime dateTime;
+		if (sqlDataReader.Read())
+		{
+			date = Conversions.ToDate(sqlDataReader.GetValue(0));
+			dateTime = Conversions.ToDate(sqlDataReader.GetValue(1));
+		}
+		else
+		{
+			date = new DateTime(1, 1, 1);
+			dateTime = new DateTime(1, 1, 1);
+		}
+		sqlDataReader.Close();
+		sqlConnection.Close();
+		return new decimal(DateAndTime.DateDiff(DateInterval.Day, date, dateTime.AddDays(1.0)));
+	}
+
+	public decimal CheckEmploymentDayCalendarYear(int intEmployeeCode, DateTime datCurrentMonthStart, DateTime datCurrentMonthEnd)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		bool flag = false;
+		sqlCommand.Connection = sqlConnection;
+		sqlConnection.Open();
+		sqlCommand.CommandText = "SELECT start_date, end_date, type FROM Employee_Employment WHERE status = 'U' AND employee_code = " + Conversions.ToString(intEmployeeCode) + " AND [start_date] <= '" + Conversions.ToString(datCurrentMonthEnd) + "' AND end_date >= '" + Conversions.ToString(datCurrentMonthStart) + "'";
+		SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+		DateTime dateTime;
+		DateTime t;
+		if (sqlDataReader.Read())
+		{
+			dateTime = Conversions.ToDate(sqlDataReader.GetValue(0));
+			t = Conversions.ToDate(sqlDataReader.GetValue(1));
+			flag = false;
+		}
+		else
+		{
+			dateTime = new DateTime(1, 1, 1);
+			t = new DateTime(1, 1, 1);
+			flag = true;
+		}
+		sqlDataReader.Close();
+		sqlConnection.Close();
+		decimal result;
+		if (!flag)
+		{
+			string left = strCompanyPeriodSchedule;
+			DateTime dateTime2 = default;
+			if (Operators.CompareString(left, "R", TextCompare: false) != 0)
+			{
+				if (Operators.CompareString(left, "I", TextCompare: false) == 0)
+				{
+					dateTime2 = datGlobeGetStartingYearFromCheckPeriod;
+				}
+			}
+			else
+			{
+				dateTime2 = new DateTime(intGlobeSelectedPeriodYear, 1, 1);
+			}
+			DateTime dateTime3 = dateTime2.AddMonths(12).AddDays(-1.0);
+			if (DateTime.Compare(dateTime, dateTime2) < 0)
+			{
+				dateTime = dateTime2;
+			}
+			if (DateTime.Compare(t, dateTime3) > 0)
+			{
+				t = dateTime3;
+			}
+			result = new decimal(DateAndTime.DateDiff(DateInterval.Day, dateTime, t.AddDays(1.0)));
+		}
+		else
+		{
+			result = 0m;
+		}
+		return result;
+	}
+
+	public decimal CheckEmploymentDayEndCalendarYear(int intEmployeeCode, DateTime datCurrentMonthStart, DateTime datCurrentMonthEnd)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		bool flag = false;
+		sqlCommand.Connection = sqlConnection;
+		sqlConnection.Open();
+		sqlCommand.CommandText = "SELECT start_date, end_date, type FROM Employee_Employment WHERE status = 'U' AND employee_code = " + Conversions.ToString(intEmployeeCode) + " AND [start_date] <= '" + Conversions.ToString(datCurrentMonthEnd) + "' AND end_date >= '" + Conversions.ToString(datCurrentMonthStart) + "'";
+		SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+		DateTime date;
+		DateTime t;
+		if (sqlDataReader.Read())
+		{
+			date = Conversions.ToDate(sqlDataReader.GetValue(0));
+			t = Conversions.ToDate(sqlDataReader.GetValue(1));
+			flag = false;
+		}
+		else
+		{
+			date = new DateTime(1, 1, 1);
+			t = new DateTime(1, 1, 1);
+			flag = true;
+		}
+		sqlDataReader.Close();
+		sqlConnection.Close();
+		decimal result;
+		if (!flag)
+		{
+			string left = strCompanyPeriodSchedule;
+			DateTime dateTime = default;
+			if (Operators.CompareString(left, "R", TextCompare: false) != 0)
+			{
+				if (Operators.CompareString(left, "I", TextCompare: false) == 0)
+				{
+					dateTime = datGlobeGetStartingYearFromCheckPeriod;
+				}
+			}
+			else
+			{
+				dateTime = new DateTime(intGlobeSelectedPeriodYear, 1, 1);
+			}
+			DateTime dateTime2 = dateTime.AddMonths(12).AddDays(-1.0);
+			if (DateTime.Compare(t, dateTime2) > 0)
+			{
+				t = dateTime2;
+			}
+			result = new decimal(DateAndTime.DateDiff(DateInterval.Day, date, t.AddDays(1.0)));
+		}
+		else
+		{
+			result = 0m;
+		}
+		return result;
+	}
+
+	public void CheckEmploymentStatus(int intEmployeeCode, DateTime datCurrentMonthStart, DateTime datCurrentMonthEnd, ref bool blnGettingAnnual, ref DateTime datStart, ref DateTime datEnd, ref string strBenefit)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		string text = "";
+		bool flag = false;
+		blnGettingAnnual = false;
+		sqlCommand.Connection = sqlConnection;
+		sqlConnection.Open();
+		sqlCommand.CommandText = "SELECT start_date, end_date, type FROM Employee_Employment WHERE status = 'U' AND employee_code = " + Conversions.ToString(intEmployeeCode) + " AND [start_date] <= '" + Conversions.ToString(datCurrentMonthEnd) + "' AND end_date >= '" + Conversions.ToString(datCurrentMonthStart) + "'";
+		SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+		checked
+		{
+			if (sqlDataReader.Read())
+			{
+				text = modFunctions.GetCompanyPeriodSchedule();
+				if (Operators.CompareString(text, "R", TextCompare: false) != 0)
+				{
+					if (Operators.CompareString(text, "I", TextCompare: false) == 0)
+					{
+						DateTime t = new DateTime(Conversions.ToDate(sqlDataReader.GetValue(1)).Year - 1, datCurrentMonthStart.Month, datCurrentMonthStart.Day);
+						DateTime t2 = t.AddMonths(1).AddDays(-1.0);
+						DateTime t3 = Conversions.ToDate(sqlDataReader.GetValue(1));
+						do
+						{
+							if ((DateTime.Compare(t3, t) >= 0) & (DateTime.Compare(t3, t2) <= 0))
+							{
+								flag = true;
+								blnGettingAnnual = true;
+								strBenefit = Strings.Trim(Conversions.ToString(sqlDataReader.GetValue(2)));
+							}
+							else if (DateTime.Compare(t3, datCurrentMonthEnd) > 0)
+							{
+								flag = true;
+								blnGettingAnnual = false;
+								strBenefit = "";
+							}
+							t = t.AddMonths(1);
+							t2 = t.AddMonths(1).AddDays(-1.0);
+						}
+						while (!flag);
+					}
+				}
+				else if ((datCurrentMonthEnd.Year == Conversions.ToDate(sqlDataReader.GetValue(1)).Year) & (datCurrentMonthEnd.Month == Conversions.ToDate(sqlDataReader.GetValue(1)).Month))
+				{
+					blnGettingAnnual = true;
+					strBenefit = Strings.Trim(Conversions.ToString(sqlDataReader.GetValue(2)));
+				}
+				else
+				{
+					blnGettingAnnual = false;
+					strBenefit = "";
+				}
+				datStart = Conversions.ToDate(sqlDataReader.GetValue(0));
+				datEnd = Conversions.ToDate(sqlDataReader.GetValue(1));
+			}
+			else
+			{
+				datStart = new DateTime(1, 1, 1);
+				datEnd = new DateTime(1, 1, 1);
+				strBenefit = "";
+			}
+			sqlDataReader.Close();
+			sqlConnection.Close();
+			string left = strCompanyPeriodSchedule;
+			if (Operators.CompareString(left, "R", TextCompare: false) != 0)
+			{
+				if (Operators.CompareString(left, "I", TextCompare: false) == 0)
+				{
+					datGlobeBeginCalendarYear = datGlobeGetStartingYearFromCheckPeriod;
+				}
+			}
+			else
+			{
+				datGlobeBeginCalendarYear = new DateTime(intGlobeSelectedPeriodYear, 1, 1);
+			}
+			datGlobeEndCalendarYear = datGlobeBeginCalendarYear.AddMonths(12);
+			datGlobeEndCalendarYear = datGlobeEndCalendarYear.AddDays(-1.0);
+			if (DateTime.Compare(datEnd, datGlobeEndCalendarYear) < 0)
+			{
+				DateTime dateTime = datGlobeEndCalendarYear;
+				int num = 12;
+				int num2 = -1;
+				do
+				{
+					dateTime = datGlobeEndCalendarYear.AddMonths(num2);
+					if (DateTime.Compare(datEnd, dateTime) > 0)
+					{
+						intGlobeWithinCurrentEndPeriodMonth = num;
+						break;
+					}
+					num--;
+					num2--;
+				}
+				while (num != 0);
+			}
+			else
+			{
+				intGlobeWithinCurrentEndPeriodMonth = 12;
+			}
+		}
+	}
+
+	private void CheckPeriod()
+	{
+		int[] array = new int[12]
+		{
+			1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+			11, 12
+		};
+		int[] array2 = new int[12]
+		{
+			1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+			11, 12
+		};
+		int[] array3 = new int[12]
+		{
+			1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+			11, 12
+		};
+		int num = (Versioned.IsNumeric(nudOtherMonth.Value) ? Convert.ToInt32(nudOtherMonth.Value) : 0);
+		int num2 = (Versioned.IsNumeric(nudOtherYear.Value) ? Convert.ToInt32(nudOtherYear.Value) : 0);
+		intGlobeSelectedPeriodMonth = num;
+		intGlobeSelectedPeriodYear = num2;
+		string left = strCompanyPeriodSchedule;
+		checked
+		{
+			if (Operators.CompareString(left, "R", TextCompare: false) != 0)
+			{
+				if (Operators.CompareString(left, "I", TextCompare: false) == 0)
+				{
+					int num3 = intCompanyPeriodMonth;
+					int num4 = 0;
+					int num5 = 0;
+					int month = 0;
+					int num6 = 0;
+					do
+					{
+						array2[num6] = num3;
+						num3 = ((num3 == 12) ? 1 : (num3 + 1));
+						num6++;
+					}
+					while (num6 <= 11);
+					num3 = intCompanyPeriodMonth;
+					int num7 = 0;
+					do
+					{
+						if ((num7 == 0) & (num3 == 12))
+						{
+							array3[num7] = -1;
+							num3 = 1;
+							num4 = 2;
+						}
+						else if ((num7 > 0) & (num3 == 12))
+						{
+							array3[num7] = 0;
+							if (num4 != 2)
+							{
+								num4 = 1;
+							}
+							num3 = 1;
+						}
+						else
+						{
+							if ((num4 == 0) | (num4 == 2))
+							{
+								array3[num7] = 0;
+							}
+							else
+							{
+								array3[num7] = 1;
+							}
+							num3++;
+						}
+						num7++;
+					}
+					while (num7 <= 11);
+					int num8 = 0;
+					do
+					{
+						if (array[num8] == num)
+						{
+							month = array2[num8];
+							num5 = array3[num8];
+						}
+						num8++;
+					}
+					while (num8 <= 11);
+					DateTime dateTime = (datGlobeBeginSelection = new DateTime(num2 + num5, month, intCompanyPeriodDay));
+					datGlobeEndSelection = dateTime.AddMonths(1);
+					datGlobeEndSelection = datGlobeEndSelection.AddDays(-1.0);
+					int num9 = Convert.ToInt32(nudOtherMonth.Value);
+					datGlobeGetStartingYearFromCheckPeriod = datGlobeBeginSelection;
+					if (num9 != 1)
+					{
+						do
+						{
+							datGlobeGetStartingYearFromCheckPeriod = datGlobeGetStartingYearFromCheckPeriod.AddMonths(-1);
+							num9--;
+						}
+						while (num9 != 1);
+					}
+				}
+			}
+			else
+			{
+				DateTime dateTime = (datGlobeBeginSelection = new DateTime(num2, num, 1));
+				datGlobeEndSelection = dateTime.AddMonths(1);
+				datGlobeEndSelection = datGlobeEndSelection.AddDays(-1.0);
+			}
+			lblDateRangeData.Text = Strings.Format(datGlobeBeginSelection, "MMMM dd, yyyy") + " - " + Strings.Format(datGlobeEndSelection, "MMMM dd, yyyy");
+		}
+	}
+
+	private void ComputeDeduction(double dblRefCode, int intEmployeeCode, string strName, DateTime datBeginCoverage, DateTime datEndCoverage, string strTableMode, string strComputeMode)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		object[] array = new object[11];
+		decimal num = 0m;
+		decimal num2 = 0m;
+		decimal num3 = 0m;
+		decimal num4 = 0m;
+		decimal num5 = 0m;
+		decimal num6 = 0m;
+		decimal num7 = 0m;
+		decimal num8 = 0m;
+		decimal num9 = 0m;
+		decimal num10 = 0m;
+		decimal num11 = 0m;
+		decimal num12 = 0m;
+		decimal num13 = 0m;
+		decimal num14 = 0m;
+		decimal num15 = 0m;
+		decimal num16 = 0m;
+		decimal num17 = 0m;
+		decimal num18 = 0m;
+		decimal num19 = 0m;
+		decimal num20 = 0m;
+		decimal num21 = 0m;
+		decimal num22 = 0m;
+		decimal num23 = 0m;
+		decimal num24 = 0m;
+		decimal num25 = 0m;
+		decimal num26 = 0m;
+		decimal num27 = 0m;
+		decimal num28 = 0m;
+		decimal num29 = 0m;
+		decimal num30 = 0m;
+		decimal num31 = 0m;
+		decimal num32 = 0m;
+		decimal num33 = 0m;
+		decimal num34 = 0m;
+		decimal num35 = 0m;
+		decimal num36 = 0m;
+		decimal num37 = 0m;
+		decimal num38 = 0m;
+		decimal num39 = 0m;
+		decimal num40 = 0m;
+		decimal num41 = 0m;
+		decimal num42 = 0m;
+		decimal num43 = 0m;
+		decimal num44 = 0m;
+		decimal num45 = 0m;
+		decimal num46 = 0m;
+		decimal num47 = 0m;
+		decimal num48 = 0m;
+		decimal num49 = 0m;
+		string strProRata = "";
+		bool flag = false;
+		bool flag2 = false;
+		bool flag3 = false;
+		bool flag4 = false;
+		decimal num50 = 0m;
+		decimal num51 = 0m;
+		decimal d = 0m;
+		decimal num52 = 0m;
+		decimal num53 = 0m;
+		decimal d2 = 0m;
+		bool flag5 = false;
+		bool flag6 = false;
+		bool flag7 = false;
+		bool flag8 = false;
+		bool flag9 = false;
+		decimal num54 = 0m;
+		int num55 = 0;
+		decimal num56 = 0m;
+		decimal num57 = 0m;
+		int num58 = 0;
+		DataTable dataTable;
+		if (Operators.CompareString(strComputeMode, "ANNUAL", TextCompare: false) == 0)
+		{
+			dataTable = myMonthDSGrid.Tables["RPPayrollAnnual"];
+			DataRow[] array2 = dataTable.Select("employee_code = " + Conversions.ToString(intEmployeeCode) + " AND payroll_type <> 'D'");
+			foreach (DataRow dataRow in array2)
+			{
+				if (!Operators.ConditionalCompareObjectLess(dataRow["period_month"], intGlobeWithinCurrentEndPeriodMonth, TextCompare: false))
+				{
+					continue;
+				}
+				object left = dataRow["payroll_type"];
+				if (Operators.ConditionalCompareObjectEqual(left, "PA", TextCompare: false))
+				{
+					if (Operators.ConditionalCompareObjectEqual(dataRow["day_type_code"], 1, TextCompare: false))
+					{
+						if (Operators.ConditionalCompareObjectLess(dataRow["period_month"], intGlobeWithinCurrentEndPeriodMonth, TextCompare: false))
+						{
+							num39 = Conversions.ToDecimal(Operators.AddObject(num39, dataRow["amount"]));
+							num40 = Conversions.ToDecimal(Operators.AddObject(num40, dataRow["mwe_amount"]));
+						}
+						num21 = Conversions.ToDecimal(Operators.AddObject(num21, dataRow["amount"]));
+						num22 = Conversions.ToDecimal(Operators.AddObject(num22, dataRow["mwe_amount"]));
+					}
+					else
+					{
+						num33 = Conversions.ToDecimal(Operators.AddObject(num33, dataRow["amount"]));
+						num34 = Conversions.ToDecimal(Operators.AddObject(num34, dataRow["mwe_amount"]));
+					}
+				}
+				else if (Operators.ConditionalCompareObjectEqual(left, "PAE", TextCompare: false))
+				{
+					num35 = Conversions.ToDecimal(Operators.AddObject(num35, dataRow["cola"]));
+					num36 = Conversions.ToDecimal(Operators.AddObject(num36, dataRow["mwe_cola"]));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(left, "PAI", TextCompare: false))
+				{
+					num21 = Conversions.ToDecimal(Operators.AddObject(num21, dataRow["amount"]));
+					num22 = Conversions.ToDecimal(Operators.AddObject(num22, dataRow["mwe_amount"]));
+					num39 = Conversions.ToDecimal(Operators.AddObject(num39, dataRow["amount"]));
+					num40 = Conversions.ToDecimal(Operators.AddObject(num40, dataRow["mwe_amount"]));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(left, "PAO", TextCompare: false))
+				{
+					num33 = Conversions.ToDecimal(Operators.AddObject(num33, dataRow["amount"]));
+					num34 = Conversions.ToDecimal(Operators.AddObject(num34, dataRow["mwe_amount"]));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(left, "PL", TextCompare: false))
+				{
+					num25 = Conversions.ToDecimal(Operators.AddObject(num25, dataRow["amount"]));
+					num26 = Conversions.ToDecimal(Operators.AddObject(num26, dataRow["mwe_amount"]));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(left, "PLD", TextCompare: false))
+				{
+					num27 = Conversions.ToDecimal(Operators.AddObject(num27, dataRow["amount"]));
+					num28 = Conversions.ToDecimal(Operators.AddObject(num28, dataRow["mwe_amount"]));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(left, "TP", TextCompare: false))
+				{
+					if (Operators.ConditionalCompareObjectLess(dataRow["period_month"], intGlobeWithinCurrentEndPeriodMonth, TextCompare: false))
+					{
+						num39 = Conversions.ToDecimal(Operators.AddObject(num39, dataRow["amount"]));
+						num40 = Conversions.ToDecimal(Operators.AddObject(num40, dataRow["mwe_amount"]));
+					}
+					num21 = Conversions.ToDecimal(Operators.AddObject(num21, dataRow["amount"]));
+					num22 = Conversions.ToDecimal(Operators.AddObject(num22, dataRow["mwe_amount"]));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(left, "TPN", TextCompare: false))
+				{
+					num33 = Conversions.ToDecimal(Operators.AddObject(num33, dataRow["amount"]));
+					num34 = Conversions.ToDecimal(Operators.AddObject(num34, dataRow["mwe_amount"]));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(left, "B", TextCompare: false))
+				{
+					num23 = Conversions.ToDecimal(Operators.AddObject(num23, dataRow["amount"]));
+					num24 = Conversions.ToDecimal(Operators.AddObject(num24, dataRow["mwe_amount"]));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(left, "I", TextCompare: false))
+				{
+					num29 = Conversions.ToDecimal(Operators.AddObject(num29, dataRow["amount"]));
+					num30 = Conversions.ToDecimal(Operators.AddObject(num30, dataRow["mwe_amount"]));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(left, "F", TextCompare: false))
+				{
+					num31 = Conversions.ToDecimal(Operators.AddObject(num31, dataRow["amount"]));
+					num32 = Conversions.ToDecimal(Operators.AddObject(num32, dataRow["mwe_amount"]));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(left, "SEP", TextCompare: false))
+				{
+					num37 = Conversions.ToDecimal(Operators.AddObject(num37, dataRow["amount"]));
+					num38 = Conversions.ToDecimal(Operators.AddObject(num38, dataRow["mwe_amount"]));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(left, "DEC", TextCompare: false))
+				{
+					if (Operators.ConditionalCompareObjectEqual(dataRow["detail_name"], "Pagibig", TextCompare: false))
+					{
+						num41 = Conversions.ToDecimal(Operators.AddObject(num41, dataRow["amount"]));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(dataRow["detail_name"], "Philhealth", TextCompare: false))
+					{
+						num42 = Conversions.ToDecimal(Operators.AddObject(num42, dataRow["amount"]));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(dataRow["detail_name"], "SSS", TextCompare: false))
+					{
+						num43 = Conversions.ToDecimal(Operators.AddObject(num43, dataRow["amount"]));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(dataRow["detail_name"], "Withholding Tax", TextCompare: false))
+					{
+						num44 = Conversions.ToDecimal(Operators.AddObject(num44, dataRow["amount"]));
+					}
+				}
+			}
+		}
+		dataTable = ((Operators.CompareString(strTableMode, "MONTH", TextCompare: false) != 0) ? myMonthDSGrid.Tables["RPPayrollAnnual"] : myMonthDSGrid.Tables["RPPayroll"]);
+		DataRow[] array3 = dataTable.Select("ref_code = " + Conversions.ToString(dblRefCode) + " AND employee_code = " + Conversions.ToString(intEmployeeCode) + " AND payroll_type <> 'D'");
+		foreach (DataRow dataRow in array3)
+		{
+			num58 = Conversions.ToInteger(dataRow["period_month"]);
+			object left2 = dataRow["payroll_type"];
+			if (Operators.ConditionalCompareObjectEqual(left2, "PA", TextCompare: false))
+			{
+				if (Operators.ConditionalCompareObjectEqual(dataRow["day_type_code"], 1, TextCompare: false))
+				{
+					num = Conversions.ToDecimal(Operators.AddObject(num, dataRow["amount"]));
+					num2 = Conversions.ToDecimal(Operators.AddObject(num2, dataRow["mwe_amount"]));
+				}
+				else
+				{
+					num15 = Conversions.ToDecimal(Operators.AddObject(num15, dataRow["amount"]));
+					num16 = Conversions.ToDecimal(Operators.AddObject(num16, dataRow["mwe_amount"]));
+				}
+			}
+			else if (Operators.ConditionalCompareObjectEqual(left2, "PAE", TextCompare: false))
+			{
+				num17 = Conversions.ToDecimal(Operators.AddObject(num17, dataRow["cola"]));
+				num18 = Conversions.ToDecimal(Operators.AddObject(num18, dataRow["mwe_cola"]));
+			}
+			else if (Operators.ConditionalCompareObjectEqual(left2, "PAI", TextCompare: false))
+			{
+				num = Conversions.ToDecimal(Operators.AddObject(num, dataRow["amount"]));
+				num2 = Conversions.ToDecimal(Operators.AddObject(num2, dataRow["mwe_amount"]));
+			}
+			else if (Operators.ConditionalCompareObjectEqual(left2, "PAO", TextCompare: false))
+			{
+				num15 = Conversions.ToDecimal(Operators.AddObject(num15, dataRow["amount"]));
+				num16 = Conversions.ToDecimal(Operators.AddObject(num16, dataRow["mwe_amount"]));
+			}
+			else if (Operators.ConditionalCompareObjectEqual(left2, "PL", TextCompare: false))
+			{
+				num3 = Conversions.ToDecimal(Operators.AddObject(num3, dataRow["amount"]));
+				num4 = Conversions.ToDecimal(Operators.AddObject(num4, dataRow["mwe_amount"]));
+			}
+			else if (Operators.ConditionalCompareObjectEqual(left2, "PLD", TextCompare: false))
+			{
+				num5 = Conversions.ToDecimal(Operators.AddObject(num5, dataRow["amount"]));
+				num6 = Conversions.ToDecimal(Operators.AddObject(num6, dataRow["mwe_amount"]));
+			}
+			else if (Operators.ConditionalCompareObjectEqual(left2, "TP", TextCompare: false))
+			{
+				num = Conversions.ToDecimal(Operators.AddObject(num, dataRow["amount"]));
+				num2 = Conversions.ToDecimal(Operators.AddObject(num2, dataRow["mwe_amount"]));
+			}
+			else if (Operators.ConditionalCompareObjectEqual(left2, "TPN", TextCompare: false))
+			{
+				num15 = Conversions.ToDecimal(Operators.AddObject(num15, dataRow["amount"]));
+				num16 = Conversions.ToDecimal(Operators.AddObject(num16, dataRow["mwe_amount"]));
+			}
+			else if (Operators.ConditionalCompareObjectEqual(left2, "B", TextCompare: false))
+			{
+				num7 = Conversions.ToDecimal(Operators.AddObject(num7, dataRow["amount"]));
+				num8 = Conversions.ToDecimal(Operators.AddObject(num8, dataRow["mwe_amount"]));
+			}
+			else if (Operators.ConditionalCompareObjectEqual(left2, "I", TextCompare: false))
+			{
+				num11 = Conversions.ToDecimal(Operators.AddObject(num11, dataRow["amount"]));
+				num12 = Conversions.ToDecimal(Operators.AddObject(num12, dataRow["mwe_amount"]));
+			}
+			else if (Operators.ConditionalCompareObjectEqual(left2, "F", TextCompare: false))
+			{
+				num13 = Conversions.ToDecimal(Operators.AddObject(num13, dataRow["amount"]));
+				num14 = Conversions.ToDecimal(Operators.AddObject(num14, dataRow["mwe_amount"]));
+			}
+			else if (Operators.ConditionalCompareObjectEqual(left2, "SEP", TextCompare: false))
+			{
+				num19 = Conversions.ToDecimal(Operators.AddObject(num19, dataRow["amount"]));
+				num20 = Conversions.ToDecimal(Operators.AddObject(num20, dataRow["mwe_amount"]));
+			}
+		}
+		SqlDataReader sqlDataReader;
+		if (num58 == 0)
+		{
+			sqlCommand.Connection = sqlConnection;
+			sqlConnection.Open();
+			sqlCommand.CommandText = "SELECT period_month FROM Payroll WHERE ref_code = " + Conversions.ToString(dblRefCode);
+			sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				num58 = Conversions.ToInteger(sqlDataReader.GetValue(0));
+			}
+			sqlDataReader.Close();
+			sqlConnection.Close();
+		}
+		if (Operators.CompareString(strComputeMode, "ANNUAL", TextCompare: false) == 0)
+		{
+			dataTable = myMonthDSGrid.Tables["RPPayrollDeMinimis"];
+			sqlCommand.Connection = sqlConnection;
+			sqlConnection.Open();
+			sqlCommand.CommandText = "SELECT Benefit.code FROM Benefit WHERE [type] = 'D'";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				decimal num59 = default;
+				decimal num60 = default;
+				do
+				{
+					DataRow[] array4 = dataTable.Select(Conversions.ToString(Operators.ConcatenateObject("employee_code = " + Conversions.ToString(intEmployeeCode) + " AND benefit_code = ", sqlDataReader.GetValue(0))));
+					string text = "";
+					DataRow[] array5 = array4;
+					foreach (DataRow dataRow in array5)
+					{
+						if (Operators.CompareString(text, "", TextCompare: false) == 0)
+						{
+							text = Conversions.ToString(dataRow["pay_period"]);
+						}
+						num59 = Conversions.ToDecimal(dataRow["max_amount"]);
+						object left3 = dataRow["pay_period"];
+						if (Operators.ConditionalCompareObjectEqual(left3, "D", TextCompare: false))
+						{
+							if (Operators.ConditionalCompareObjectGreater(dataRow["amount"], num59, TextCompare: false))
+							{
+								num9 = decimal.Add(num9, num59);
+								num7 = Conversions.ToDecimal(Operators.AddObject(num7, Operators.SubtractObject(dataRow["amount"], num59)));
+							}
+							else
+							{
+								num9 = Conversions.ToDecimal(Operators.AddObject(num9, dataRow["amount"]));
+							}
+						}
+						else if (Operators.ConditionalCompareObjectEqual(left3, "M", TextCompare: false))
+						{
+							num60 = Conversions.ToDecimal(Operators.AddObject(num60, dataRow["amount"]));
+						}
+						else if (Operators.ConditionalCompareObjectEqual(left3, "Y", TextCompare: false))
+						{
+							if (Operators.CompareString(strComputeMode, "ANNUAL", TextCompare: false) == 0)
+							{
+								num60 = Conversions.ToDecimal(Operators.AddObject(num60, dataRow["amount"]));
+							}
+							else
+							{
+								num9 = Conversions.ToDecimal(Operators.AddObject(num9, dataRow["amount"]));
+							}
+						}
+						num10 = Conversions.ToDecimal(Operators.AddObject(num10, dataRow["mwe_amount"]));
+					}
+					switch (text)
+					{
+					case "M":
+						if (decimal.Compare(num60, num59) > 0)
+						{
+							num9 = decimal.Add(num9, num59);
+							num7 = decimal.Add(num7, decimal.Subtract(num60, num59));
+						}
+						else
+						{
+							num9 = decimal.Add(num9, num60);
+						}
+						break;
+					case "Y":
+						if (Operators.CompareString(strComputeMode, "ANNUAL", TextCompare: false) == 0)
+						{
+							if (decimal.Compare(num60, num59) > 0)
+							{
+								num9 = decimal.Add(num9, num59);
+								num7 = decimal.Add(num7, decimal.Subtract(num60, num59));
+							}
+							else
+							{
+								num9 = decimal.Add(num9, num60);
+							}
+						}
+						break;
+					}
+				}
+				while (sqlDataReader.Read());
+			}
+			sqlDataReader.Close();
+			sqlConnection.Close();
+			num9 = decimal.Add(decimal.Add(num9, num27), num28);
+		}
+		sqlCommand.Connection = sqlConnection;
+		sqlConnection.Open();
+		sqlCommand.CommandText = "SELECT compute_pagibig, compute_philhealth, compute_SSS, compute_tax FROM Off_Payroll WHERE ref_code = " + Conversions.ToString(dblRefCode) + " AND employee_code = " + Conversions.ToString(intEmployeeCode);
+		sqlDataReader = sqlCommand.ExecuteReader();
+		if (sqlDataReader.Read())
+		{
+			object value = sqlDataReader.GetValue(0);
+			if (Operators.ConditionalCompareObjectEqual(value, "Y", TextCompare: false))
+			{
+				flag = true;
+			}
+			else if (Operators.ConditionalCompareObjectEqual(value, "N", TextCompare: false))
+			{
+				flag = false;
+			}
+			object value2 = sqlDataReader.GetValue(1);
+			if (Operators.ConditionalCompareObjectEqual(value2, "Y", TextCompare: false))
+			{
+				flag2 = true;
+			}
+			else if (Operators.ConditionalCompareObjectEqual(value2, "N", TextCompare: false))
+			{
+				flag2 = false;
+			}
+			object value3 = sqlDataReader.GetValue(2);
+			if (Operators.ConditionalCompareObjectEqual(value3, "Y", TextCompare: false))
+			{
+				flag3 = true;
+			}
+			else if (Operators.ConditionalCompareObjectEqual(value3, "N", TextCompare: false))
+			{
+				flag3 = false;
+			}
+			object value4 = sqlDataReader.GetValue(3);
+			if (Operators.ConditionalCompareObjectEqual(value4, "Y", TextCompare: false))
+			{
+				flag4 = true;
+			}
+			else if (Operators.ConditionalCompareObjectEqual(value4, "N", TextCompare: false))
+			{
+				flag4 = false;
+			}
+		}
+		sqlDataReader.Close();
+		if (flag2)
+		{
+			sqlCommand.CommandText = "SELECT Table_Philhealth.[date], bracket, from_range, to_range, employer, employee, type FROM Table_Philhealth INNER JOIN Table_Philhealth_Detail ON Table_Philhealth.code = Table_Philhealth_Detail.ref_code WHERE (from_range <= " + Conversions.ToString(decimal.Add(num, num2)) + " AND to_range >= " + Conversions.ToString(decimal.Add(num, num2)) + ") AND Table_Philhealth.[date] <='" + Conversions.ToString(datEndCoverage) + "' ORDER BY Table_Philhealth.[date] DESC";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				if (!sqlDataReader.IsDBNull(0))
+				{
+					Conversions.ToInteger(sqlDataReader.GetValue(1));
+					if (Operators.CompareString(sqlDataReader.GetString(6).Trim(), "C", TextCompare: false) == 0)
+					{
+						num52 = Conversions.ToDecimal(Strings.Format(Convert.ToDouble(decimal.Add(num, num2)) * (sqlDataReader.GetSqlMoney(5).ToDouble() / 100.0), "#.00"));
+						if (decimal.Compare(num52, Conversion.Int(num52)) == 0)
+						{
+							d = Conversions.ToDecimal(Strings.Format(decimal.Divide(num52, 2m), "#.00"));
+							Conversions.ToDecimal(Strings.Format(decimal.Divide(num52, 2m), "#.00"));
+						}
+						else
+						{
+							num53 = 0m;
+							num53 = Conversions.ToDecimal(Strings.Format(decimal.Divide(num52, 2m), "#.00"));
+							if (decimal.Compare(decimal.Add(num53, num53), num52) > 0)
+							{
+								d = decimal.Subtract(num52, num53);
+							}
+							else
+							{
+								d = Conversions.ToDecimal(Strings.Format(decimal.Divide(num52, 2m), "#.00"));
+								Conversions.ToDecimal(Strings.Format(decimal.Divide(num52, 2m), "#.00"));
+							}
+						}
+					}
+					else if (Operators.CompareString(sqlDataReader.GetString(6).Trim(), "I", TextCompare: false) == 0)
+					{
+						d = Conversions.ToDecimal(Strings.Format(Convert.ToDouble(decimal.Add(num, num2)) * (sqlDataReader.GetSqlMoney(5).ToDouble() / 100.0), "#.00"));
+						Conversions.ToDecimal(Strings.Format(Convert.ToDouble(decimal.Add(num, num2)) * (sqlDataReader.GetSqlMoney(4).ToDouble() / 100.0), "#.00"));
+					}
+					else
+					{
+						d = Conversions.ToDecimal(Strings.Format(sqlDataReader.GetSqlMoney(5).ToDouble(), "#.00"));
+						Conversions.ToDecimal(Strings.Format(sqlDataReader.GetSqlMoney(4).ToDouble(), "#.00"));
+					}
+				}
+				else
+				{
+					d = 0m;
+				}
+			}
+			else
+			{
+				d = 0m;
+			}
+			sqlDataReader.Close();
+		}
+		if (false)
+		{
+			sqlCommand.CommandText = "SELECT TOP 1 type, eemr, salary FROM Employee_Salary_Rate WHERE employee_code = " + Conversions.ToString(intEmployeeCode) + " AND [date] <= '" + Conversions.ToString(datEndCoverage) + "' ORDER BY [date] DESC";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				object value5 = sqlDataReader.GetValue(0);
+				if (Operators.ConditionalCompareObjectEqual(value5, "M", TextCompare: false))
+				{
+					num50 = Conversions.ToDecimal(sqlDataReader.GetValue(2));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(value5, "D", TextCompare: false))
+				{
+					num50 = Conversions.ToDecimal(Operators.DivideObject(Operators.MultiplyObject(sqlDataReader.GetValue(2), sqlDataReader.GetValue(1)), 12));
+				}
+			}
+			sqlDataReader.Close();
+		}
+		if (flag)
+		{
+			sqlCommand.CommandText = "SELECT TOP 1 percent_er, percent_ee, max_share, first_max, first_percent_er, first_percent_ee, second_max FROM Table_Pagibig WHERE [date] <='" + Conversions.ToString(datEndCoverage) + "' ORDER BY [date] DESC";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				if (flag)
+				{
+					if (Operators.ConditionalCompareObjectLess(decimal.Add(decimal.Add(decimal.Add(num, num2), num17), num18), sqlDataReader.GetValue(3), TextCompare: false))
+					{
+						num51 = Conversions.ToDecimal(Operators.MultiplyObject(decimal.Add(decimal.Add(decimal.Add(num, num2), num17), num18), Operators.DivideObject(sqlDataReader.GetValue(5), 100)));
+					}
+					else
+					{
+						num51 = Conversions.ToDecimal(Operators.MultiplyObject(decimal.Add(decimal.Add(decimal.Add(num, num2), num17), num18), Operators.DivideObject(sqlDataReader.GetValue(1), 100)));
+					}
+				}
+				else if (Operators.ConditionalCompareObjectLess(num50, sqlDataReader.GetValue(3), TextCompare: false))
+				{
+					num51 = Conversions.ToDecimal(Operators.MultiplyObject(num50, Operators.DivideObject(sqlDataReader.GetValue(5), 100)));
+				}
+				else
+				{
+					num51 = Conversions.ToDecimal(Operators.MultiplyObject(num50, Operators.DivideObject(sqlDataReader.GetValue(1), 100)));
+				}
+				num51 = Conversions.ToDecimal(Operators.MultiplyObject(decimal.Add(decimal.Add(decimal.Add(num, num2), num17), num18), Operators.DivideObject(sqlDataReader.GetValue(1), 100)));
+				if (Operators.ConditionalCompareObjectGreater(num51, sqlDataReader.GetValue(2), TextCompare: false))
+				{
+					num51 = Conversions.ToDecimal(sqlDataReader.GetValue(2));
+				}
+			}
+			sqlDataReader.Close();
+			num51 = Conversions.ToDecimal(Strings.Format(num51, "#,###.00"));
+		}
+		if (flag3)
+		{
+			sqlCommand.CommandText = "SELECT code, [date], basic_salary, overtime_salary, cola, deminimis_benefit, other_compensation FROM Table_SSS WHERE [date] <='" + Conversions.ToString(datEndCoverage) + "' ORDER BY [date] DESC";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				num55 = Conversions.ToInteger(sqlDataReader.GetValue(0));
+				object value6 = sqlDataReader.GetValue(2);
+				if (Operators.ConditionalCompareObjectEqual(value6, "Y", TextCompare: false))
+				{
+					flag5 = true;
+				}
+				else if (Operators.ConditionalCompareObjectEqual(value6, "N", TextCompare: false))
+				{
+					flag5 = false;
+				}
+				object value7 = sqlDataReader.GetValue(3);
+				if (Operators.ConditionalCompareObjectEqual(value7, "Y", TextCompare: false))
+				{
+					flag6 = true;
+				}
+				else if (Operators.ConditionalCompareObjectEqual(value7, "N", TextCompare: false))
+				{
+					flag6 = false;
+				}
+				object value8 = sqlDataReader.GetValue(4);
+				if (Operators.ConditionalCompareObjectEqual(value8, "Y", TextCompare: false))
+				{
+					flag7 = true;
+				}
+				else if (Operators.ConditionalCompareObjectEqual(value8, "N", TextCompare: false))
+				{
+					flag7 = false;
+				}
+				object value9 = sqlDataReader.GetValue(5);
+				if (Operators.ConditionalCompareObjectEqual(value9, "Y", TextCompare: false))
+				{
+					flag8 = true;
+				}
+				else if (Operators.ConditionalCompareObjectEqual(value9, "N", TextCompare: false))
+				{
+					flag8 = false;
+				}
+				object value10 = sqlDataReader.GetValue(6);
+				if (Operators.ConditionalCompareObjectEqual(value10, "Y", TextCompare: false))
+				{
+					flag9 = true;
+				}
+				else if (Operators.ConditionalCompareObjectEqual(value10, "N", TextCompare: false))
+				{
+					flag9 = false;
+				}
+			}
+			sqlDataReader.Close();
+			num54 = 0m;
+			if (flag5)
+			{
+				num54 = decimal.Add(decimal.Add(num54, num), num2);
+			}
+			if (flag6)
+			{
+				num54 = decimal.Add(decimal.Add(num54, num15), num16);
+			}
+			if (flag7)
+			{
+				num54 = decimal.Add(decimal.Add(num54, num17), num18);
+			}
+			if (flag8)
+			{
+				num54 = decimal.Add(decimal.Add(num54, num9), num10);
+			}
+			if (flag9)
+			{
+				num54 = decimal.Add(decimal.Add(decimal.Add(decimal.Add(num54, num13), num14), num3), num4);
+			}
+			sqlCommand.CommandText = "SELECT bracket, from_range, to_range, employer, employee, ec, mf_employer, mf_employee FROM Table_SSS_Detail WHERE (from_range <= " + Conversions.ToString(num54) + " AND to_range >= " + Conversions.ToString(num54) + ") AND ref_code = " + Conversions.ToString(num55);
+			sqlDataReader = sqlCommand.ExecuteReader();
+			d2 = ((!sqlDataReader.Read()) ? 0m : Conversions.ToDecimal(Strings.Format(sqlDataReader.GetSqlMoney(4).ToDouble() + sqlDataReader.GetSqlMoney(7).ToDouble(), "#.00")));
+			sqlDataReader.Close();
+		}
+		if (Operators.CompareString(strComputeMode, "ANNUAL", TextCompare: false) == 0)
+		{
+			num21 = decimal.Add(num21, num);
+			num33 = decimal.Add(num33, num15);
+			num31 = decimal.Add(num31, num13);
+			num41 = decimal.Add(num41, num51);
+			num42 = decimal.Add(num42, d);
+			num43 = decimal.Add(num43, d2);
+			decimal d3 = 0m;
+			decimal d4 = 0m;
+			decimal d5 = 0m;
+			decimal d6 = 0m;
+			decimal num61 = 0m;
+			sqlCommand.CommandText = "SELECT SUM(nt_basic_salary) AS nt_basic_salary, SUM(nt_holiday) AS nt_holiday, SUM(nt_ot) AS nt_ot, SUM(nt_nd) AS nt_nd, SUM(nt_hazard) AS nt_hazard, SUM(nt_13th_month) AS nt_13th_month, SUM(nt_de_minimis) AS nt_de_minimis, SUM(nt_contribution) AS nt_contribution, SUM(nt_other_compensation) AS nt_other_compensation, SUM(t_13th_month) AS t_13th_month, SUM(t_basic_salary) AS t_basic_salary, SUM(t_other_compensation) AS t_other_compensation, SUM(tax_withheld) AS tax_withheld FROM Previous_Employment WHERE employee_code = " + Conversions.ToString(intEmployeeCode) + " AND period_year = " + Conversions.ToString(intGlobeSelectedPeriodYear) + " AND period_month <= " + Conversions.ToString(intGlobeWithinCurrentEndPeriodMonth) + " GROUP BY employee_code";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				Conversions.ToDecimal(sqlDataReader.GetValue(0));
+				Conversions.ToDecimal(sqlDataReader.GetValue(1));
+				Conversions.ToDecimal(sqlDataReader.GetValue(2));
+				Conversions.ToDecimal(sqlDataReader.GetValue(3));
+				Conversions.ToDecimal(sqlDataReader.GetValue(4));
+				d3 = Conversions.ToDecimal(sqlDataReader.GetValue(5));
+				Conversions.ToDecimal(sqlDataReader.GetValue(6));
+				Conversions.ToDecimal(sqlDataReader.GetValue(7));
+				Conversions.ToDecimal(sqlDataReader.GetValue(8));
+				d4 = Conversions.ToDecimal(sqlDataReader.GetValue(9));
+				d5 = Conversions.ToDecimal(sqlDataReader.GetValue(10));
+				d6 = Conversions.ToDecimal(sqlDataReader.GetValue(11));
+				num61 = Conversions.ToDecimal(sqlDataReader.GetValue(12));
+			}
+			sqlDataReader.Close();
+			decimal d7 = 0m;
+			decimal d8 = 0m;
+			sqlCommand.CommandText = "SELECT SUM(nt_basic_salary) AS nt_basic_salary, SUM(nt_holiday) AS nt_holiday, SUM(nt_ot) AS nt_ot, SUM(nt_nd) AS nt_nd, SUM(nt_hazard) AS nt_hazard, SUM(nt_other_benefit) AS nt_other_benefit, SUM(nt_de_minimis) AS nt_de_minimis, SUM(nt_contribution) AS nt_contribution, SUM(nt_other_compensation) AS nt_other_compensation, SUM(t_other_benefit) AS t_other_benefit, SUM(t_basic_salary) AS t_basic_salary, SUM(t_other_compensation) AS t_other_compensation, SUM(tax_withheld) AS tax_withheld FROM Current_Employment WHERE employee_code = " + Conversions.ToString(intEmployeeCode) + " AND period_year = " + Conversions.ToString(intGlobeSelectedPeriodYear) + " AND period_month <= " + Conversions.ToString(intGlobeWithinCurrentEndPeriodMonth) + " GROUP BY employee_code";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				d7 = Conversions.ToDecimal(sqlDataReader.GetValue(0));
+				d8 = Conversions.ToDecimal(sqlDataReader.GetValue(10));
+			}
+			sqlDataReader.Close();
+			bool flag10 = false;
+			decimal num62 = CheckEmploymentDayCalendarYear(intEmployeeCode, datBeginCoverage, datEndCoverage);
+			if (decimal.Compare(num62, 365m) > 0)
+			{
+				num62 = 365m;
+			}
+			intGlobeAnnualEmployeeEmploymentCalendarYearDays = Convert.ToInt32(decimal.Add(new decimal(intGlobeAnnualEmployeeEmploymentCalendarYearDays), num62));
+			if (intGlobeAnnualEmployeeEmploymentCalendarYearDays >= 30)
+			{
+				flag10 = true;
+			}
+			if (flag10)
+			{
+				num45 = decimal.Add(decimal.Add(decimal.Add(num, num2), num39), num40);
+				string strShareCompanyConnectionName = modVariable.strShareCompanyConnectionName;
+				if (Operators.CompareString(strShareCompanyConnectionName, "HomeCartel", TextCompare: false) == 0 || Operators.CompareString(strShareCompanyConnectionName, "Potato", TextCompare: false) == 0)
+				{
+					num45 = decimal.Add(decimal.Add(num45, d7), d8);
+				}
+				num46 = Conversions.ToDecimal(Strings.Format(decimal.Divide(num45, 12m), "#,##0.00"));
+				if (decimal.Compare(num46, decGlobePrintedFor13thMonth) > 0)
+				{
+					num47 = decimal.Subtract(num46, decGlobePrintedFor13thMonth);
+					decGlobePrintedFor13thMonth = decimal.Add(decGlobePrintedFor13thMonth, decimal.Subtract(num46, decGlobePrintedFor13thMonth));
+				}
+			}
+			bool flag11 = false;
+			decimal num63 = 0m;
+			decimal num64 = 0m;
+			decimal num65 = 0m;
+			decimal num66 = 0m;
+			num62 = CheckEmploymentDayEndCalendarYear(intEmployeeCode, datBeginCoverage, datEndCoverage);
+			intGlobeAnnualEmployeeEmploymentEndCalendarYearDays = Convert.ToInt32(decimal.Add(new decimal(intGlobeAnnualEmployeeEmploymentEndCalendarYearDays), num62));
+			if (intGlobeAnnualEmployeeEmploymentEndCalendarYearDays >= 365)
+			{
+				flag11 = true;
+			}
+			if (flag11)
+			{
+				num63 = GetLeaveWithPay(intEmployeeCode, datBeginCoverage, datEndCoverage);
+				num64 = modFunctions.GetCurrentSIL(datEndCoverage, ref strProRata, intEmployeeCode);
+				num66 = modFunctions.GetCurrentSalaryRate(intEmployeeCode, datEndCoverage);
+				if (decimal.Compare(num63, 0m) == 0)
+				{
+					num48 = ((Operators.CompareString(strProRata, "Y", TextCompare: false) != 0) ? Conversions.ToDecimal(Strings.Format(decimal.Multiply(num66, num64), "#,##0.00")) : Conversions.ToDecimal(Strings.Format(Convert.ToDouble(num66) * ((double)intGlobeAnnualEmployeeEmploymentCalendarYearDays / 365.0 * Convert.ToDouble(num64)), "#,##0.00")));
+				}
+				else
+				{
+					num63 = decimal.Divide(num63, 8m);
+					if (decimal.Compare(num63, num64) < 0)
+					{
+						num65 = decimal.Subtract(num64, num63);
+						num48 = ((Operators.CompareString(strProRata, "Y", TextCompare: false) != 0) ? Conversions.ToDecimal(Strings.Format(decimal.Multiply(num66, num65), "#,##0.00")) : Conversions.ToDecimal(Strings.Format(Convert.ToDouble(num66) * ((double)intGlobeAnnualEmployeeEmploymentCalendarYearDays / 365.0 * Convert.ToDouble(num65)), "#,##0.00")));
+					}
+					else
+					{
+						num48 = 0m;
+					}
+				}
+				if (decimal.Compare(num48, decGlobePrintedForSIL) > 0)
+				{
+					num49 = decimal.Subtract(num48, decGlobePrintedForSIL);
+					decGlobePrintedForSIL = decimal.Add(decGlobePrintedForSIL, decimal.Subtract(num48, decGlobePrintedForSIL));
+				}
+				else
+				{
+					num49 = 0m;
+				}
+			}
+			else
+			{
+				num49 = 0m;
+			}
+			num23 = decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(num23, num7), num17), num18), num35), num36), num46), num49), decimal.Subtract(decimal.Subtract(decimal.Add(num25, num26), num27), num28)), decimal.Subtract(decimal.Subtract(decimal.Add(num3, num4), num5), num6));
+			decimal num67 = 0m;
+			sqlCommand.CommandText = "SELECT max_other_benefit, max_health_insurance FROM Table_Annual_Tax WHERE Table_Annual_Tax.[date] <='" + Conversions.ToString(datEndCoverage) + "' ORDER BY Table_Annual_Tax.[date] DESC";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			num67 = ((!sqlDataReader.Read()) ? 0m : Conversions.ToDecimal(sqlDataReader.GetValue(0)));
+			sqlDataReader.Close();
+			num23 = decimal.Add(num23, d3);
+			if (decimal.Compare(num23, num67) > 0)
+			{
+				num31 = decimal.Add(num31, decimal.Subtract(num23, num67));
+				num23 = num67;
+			}
+			num56 = decimal.Subtract(decimal.Subtract(decimal.Subtract(decimal.Add(decimal.Add(decimal.Add(num21, num33), num31), num35), num41), num42), num43);
+			num56 = decimal.Add(decimal.Add(decimal.Add(num56, d4), d5), d6);
+			string text2 = "";
+			int num68 = 0;
+			decimal num69 = 0m;
+			sqlCommand.CommandText = "SELECT TOP 1 Tax_Status.personal_exemption, no_children FROM Tax_Status INNER JOIN Employee_Tax_Status ON Tax_Status.code = Employee_Tax_Status.tax_status_code AND employee_code = " + Conversions.ToString(intEmployeeCode) + " AND [date] <= '" + Conversions.ToString(datEndCoverage) + "' ORDER BY Employee_Tax_Status.[date] DESC";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				text2 = Strings.Trim(Conversions.ToString(sqlDataReader.GetValue(0)));
+				num68 = Conversions.ToInteger(sqlDataReader.GetValue(1));
+			}
+			else
+			{
+				text2 = "";
+				num68 = 0;
+			}
+			sqlDataReader.Close();
+			sqlCommand.CommandText = "SELECT TOP 1 * FROM Table_Annual_Tax WHERE [date] <= '" + Conversions.ToString(datEndCoverage) + "' ORDER BY [date] DESC";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				switch (text2)
+				{
+				case "Single":
+					num69 = Conversions.ToDecimal(sqlDataReader.GetValue(2));
+					break;
+				case "Married":
+					num69 = Conversions.ToDecimal(sqlDataReader.GetValue(3));
+					break;
+				case "None":
+					num69 = 0m;
+					break;
+				}
+				num69 = Conversions.ToDecimal(Operators.AddObject(num69, Operators.MultiplyObject(num68, sqlDataReader.GetValue(4))));
+			}
+			else
+			{
+				num69 = 0m;
+			}
+			sqlDataReader.Close();
+			num56 = decimal.Subtract(num56, num69);
+			sqlCommand.CommandText = "SELECT from_range, tax_due, percent_over FROM Table_Annual_Tax INNER JOIN Table_Annual_Tax_Detail ON Table_Annual_Tax.code = Table_Annual_Tax_Detail.ref_code WHERE (from_range <= " + Conversions.ToString(num56) + " AND to_range >= " + Conversions.ToString(num56) + ") AND Table_Annual_Tax.[date] <='" + Conversions.ToString(datEndCoverage) + "' ORDER BY Table_Annual_Tax.[date] DESC";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			num57 = ((!sqlDataReader.Read()) ? 0m : Conversions.ToDecimal(Strings.Format(sqlDataReader.GetSqlMoney(1).ToDouble() + (Convert.ToDouble(num56) - (sqlDataReader.GetSqlMoney(0).ToDouble() - 0.01)) * (sqlDataReader.GetSqlMoney(2).ToDouble() / 100.0), "#.00")));
+			sqlDataReader.Close();
+			string text3 = "";
+			text3 = Strings.Format(num57, "0.00");
+			if (Conversions.ToDouble(Strings.Right(text3, 2)) >= 50.0)
+			{
+				num57 = decimal.Add(decimal.Truncate(num57), 1m);
+			}
+			else
+			{
+				num57 = ((decimal.Compare(decimal.Truncate(new decimal(Conversions.ToDouble(text3))), decimal.Truncate(num57)) <= 0) ? decimal.Truncate(num57) : decimal.Add(decimal.Truncate(num57), 1m));
+			}
+			num57 = decimal.Subtract(num57, num44);
+			num57 = decimal.Subtract(num57, decimal.Subtract(num61, decGlobeClaimTaxWithheld));
+			decGlobeClaimTaxWithheld = decimal.Add(decGlobeClaimTaxWithheld, num61);
+		}
+		else if (flag4)
+		{
+			num56 = decimal.Subtract(decimal.Subtract(decimal.Subtract(decimal.Add(decimal.Add(decimal.Add(num, num15), num13), num17), num51), d), d2);
+			sqlCommand.CommandText = "SELECT from_range, tax_due, percent_over FROM Table_Withholding_Tax INNER JOIN Table_Withholding_Tax_Detail ON Table_Withholding_Tax.code = Table_Withholding_Tax_Detail.ref_code WHERE (from_range <= " + Conversions.ToString(num56) + " AND to_range >= " + Conversions.ToString(num56) + ") AND Table_Withholding_Tax.[date] <='" + Conversions.ToString(datEndCoverage) + "' ORDER BY Table_Withholding_Tax.[date] DESC";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				num57 = Conversions.ToDecimal(Strings.Format(sqlDataReader.GetSqlMoney(1).ToDouble() + (Convert.ToDouble(num56) - (sqlDataReader.GetSqlMoney(0).ToDouble() - 0.01)) * (sqlDataReader.GetSqlMoney(2).ToDouble() / 100.0), "#.00"));
+			}
+			else
+			{
+				num57 = 0m;
+			}
+			sqlDataReader.Close();
+		}
+		else
+		{
+			num57 = 0m;
+		}
+		sqlConnection.Close();
+		dataTable = ((Operators.CompareString(strTableMode, "MONTH", TextCompare: false) != 0) ? myMonthDSGrid.Tables["RPPayrollAnnual"] : myMonthDSGrid.Tables["RPPayroll"]);
+		if (decimal.Compare(num47, 0m) > 0 && Operators.CompareString(strComputeMode, "ANNUAL", TextCompare: false) == 0)
+		{
+			array[0] = intEmployeeCode;
+			array[1] = dblRefCode;
+			array[2] = num58;
+			array[3] = "13";
+			array[4] = 0;
+			array[5] = "";
+			array[6] = 0;
+			array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+			array[8] = 1;
+			array[9] = 0;
+			array[10] = 0;
+			DataRow dataRow = dataTable.Rows.Find(array);
+			if (dataRow != null)
+			{
+				modMessages.ItemInError();
+				return;
+			}
+			dataRow = dataTable.NewRow();
+			dataRow["employee_code"] = intEmployeeCode;
+			dataRow["ref_code"] = dblRefCode;
+			dataRow["period_month"] = num58;
+			dataRow["payroll_type"] = "13";
+			dataRow["salary_rate"] = 0;
+			dataRow["salary_rate_type"] = "";
+			dataRow["day_type_code"] = 0;
+			dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+			dataRow["detail_code"] = 1;
+			dataRow["detail_name"] = "13th Month Pay";
+			dataRow["hour_absent"] = 0;
+			dataRow["hour_attendance"] = 0;
+			dataRow["remark"] = "";
+			dataRow["amount"] = num47;
+			dataRow["mwe_amount"] = 0;
+			dataRow["cola"] = 0;
+			dataRow["mwe_cola"] = 0;
+			dataRow["mwe"] = "";
+			dataRow["trip_code"] = 0;
+			dataRow["trip_name"] = "";
+			dataRow["trip_type_code"] = 0;
+			dataRow["trip_type_name"] = "";
+			dataTable.Rows.Add(dataRow);
+		}
+		if (decimal.Compare(num49, 0m) > 0 && Operators.CompareString(strComputeMode, "ANNUAL", TextCompare: false) == 0)
+		{
+			array[0] = intEmployeeCode;
+			array[1] = dblRefCode;
+			array[2] = num58;
+			array[3] = "SIL";
+			array[4] = 0;
+			array[5] = "";
+			array[6] = 0;
+			array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+			array[8] = 1;
+			array[9] = 0;
+			array[10] = 0;
+			DataRow dataRow = dataTable.Rows.Find(array);
+			if (dataRow == null)
+			{
+				dataRow = dataTable.NewRow();
+				dataRow["employee_code"] = intEmployeeCode;
+				dataRow["ref_code"] = dblRefCode;
+				dataRow["period_month"] = num58;
+				dataRow["payroll_type"] = "SIL";
+				dataRow["salary_rate"] = 0;
+				dataRow["salary_rate_type"] = "";
+				dataRow["day_type_code"] = 0;
+				dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+				dataRow["detail_code"] = 1;
+				dataRow["detail_name"] = "Service Incentive Leave";
+				dataRow["hour_absent"] = 0;
+				dataRow["hour_attendance"] = 0;
+				dataRow["remark"] = "";
+				dataRow["amount"] = num49;
+				dataRow["mwe_amount"] = 0;
+				dataRow["cola"] = 0;
+				dataRow["mwe_cola"] = 0;
+				dataRow["mwe"] = "";
+				dataRow["trip_code"] = 0;
+				dataRow["trip_name"] = "";
+				dataRow["trip_type_code"] = 0;
+				dataRow["trip_type_name"] = "";
+				dataTable.Rows.Add(dataRow);
+			}
+			else
+			{
+				modMessages.ItemInError();
+			}
+		}
+	}
+
+	private void ComputeEmploymentSeparationBenefit(double dblRefCode, int intEmployeeCode, string strName, DateTime datBeginCoverage, DateTime datEndCoverage, string strTableMode)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		object[] array = new object[11];
+		int num = 0;
+		int num2 = 0;
+		int num3 = 0;
+		string left = "";
+		decimal num4 = 0m;
+		decimal num5 = 0m;
+		decimal d = 0m;
+		decimal num6 = 0m;
+		decimal num7 = 0m;
+		decimal num8 = 0m;
+		decimal num9 = 0m;
+		bool flag = false;
+		decimal num10 = 0m;
+		decimal num11 = 0m;
+		DataTable dataTable = ((Operators.CompareString(strTableMode, "MONTH", TextCompare: false) != 0) ? myMonthDSGrid.Tables["RPPayrollAnnual"] : myMonthDSGrid.Tables["RPPayroll"]);
+		sqlCommand.Connection = sqlConnection;
+		sqlConnection.Open();
+		sqlCommand.CommandText = "SELECT TOP 1 [type], eemr, salary, cola, mwe FROM Employee_Salary_Rate WHERE employee_code = " + Conversions.ToString(intEmployeeCode) + " AND [date] <= '" + Conversions.ToString(datGlobeEmploymentEnd) + "' ORDER BY [date] DESC";
+		SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+		if (sqlDataReader.Read())
+		{
+			left = Conversions.ToString(sqlDataReader.GetValue(0));
+			num4 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+			num5 = ((Operators.CompareString(left, "M", TextCompare: false) != 0) ? Conversions.ToDecimal(Operators.DivideObject(Operators.MultiplyObject(sqlDataReader.GetValue(2), num4), 12)) : Conversions.ToDecimal(sqlDataReader.GetValue(2)));
+			d = Conversions.ToDecimal(Operators.DivideObject(Operators.MultiplyObject(sqlDataReader.GetValue(3), num4), 12));
+			flag = !Operators.ConditionalCompareObjectEqual(sqlDataReader.GetValue(4), "N", TextCompare: false);
+		}
+		else
+		{
+			flag = false;
+		}
+		sqlDataReader.Close();
+		sqlCommand.CommandText = "SELECT amount, pay_period FROM Employee_DeMinimis_Benefit WHERE employee_code = " + Conversions.ToString(intEmployeeCode) + " AND from_date <= '" + Strings.Format(datGlobeEmploymentEnd, "MM/dd/yyyy") + "' AND '" + Strings.Format(datGlobeEmploymentEnd, "MM/dd/yyyy") + "' <= to_date";
+		sqlDataReader = sqlCommand.ExecuteReader();
+		if (sqlDataReader.Read())
+		{
+			do
+			{
+				object value = sqlDataReader.GetValue(1);
+				if (Operators.ConditionalCompareObjectEqual(value, "A", TextCompare: false))
+				{
+					num6 = Conversions.ToDecimal(Operators.AddObject(num6, sqlDataReader.GetValue(0)));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(value, "M", TextCompare: false))
+				{
+					num7 = Conversions.ToDecimal(Operators.AddObject(num7, sqlDataReader.GetValue(0)));
+				}
+				else if (Operators.ConditionalCompareObjectEqual(value, "Y", TextCompare: false))
+				{
+					num8 = Conversions.ToDecimal(Operators.AddObject(num8, sqlDataReader.GetValue(0)));
+				}
+			}
+			while (sqlDataReader.Read());
+		}
+		sqlDataReader.Close();
+		sqlCommand.CommandText = "SELECT period_month FROM Off_Payroll WHERE employee_code = " + Conversions.ToString(intEmployeeCode) + " AND from_date = '" + Strings.Format(datBeginCoverage, "MM/dd/yyyy") + "'";
+		sqlDataReader = sqlCommand.ExecuteReader();
+		num3 = (sqlDataReader.Read() ? Conversions.ToInteger(sqlDataReader.GetValue(0)) : 0);
+		sqlDataReader.Close();
+		sqlConnection.Close();
+		num9 = decimal.Divide(decimal.Multiply(num6, num4), 12m);
+		num9 = decimal.Add(num9, decimal.Divide(decimal.Multiply(num7, 12m), num4));
+		num9 = decimal.Add(num9, decimal.Divide(num8, num4));
+		num = Convert.ToInt32(CheckEmploymentDay(intEmployeeCode, datBeginCoverage, datEndCoverage));
+		num2 = num / 365;
+		if (num % 365 >= 120)
+		{
+			num2 = checked(num2 + 1);
+		}
+		switch (Strings.Trim(strGlobeEmploymentBenefit))
+		{
+		case "SC":
+			num5 = Conversions.ToDecimal(Strings.Format(decimal.Add(decimal.Add(num5, d), num9), "#,###.00"));
+			if (num >= 120)
+			{
+				if (flag)
+				{
+					num10 = 0m;
+					num11 = Conversions.ToDecimal(Strings.Format(decimal.Multiply(decimal.Divide(num5, 2m), new decimal(num2)), "#,###.00"));
+					if (decimal.Compare(num5, num11) > 0)
+					{
+						num11 = num5;
+					}
+				}
+				else
+				{
+					num10 = Conversions.ToDecimal(Strings.Format(decimal.Multiply(decimal.Divide(num5, 2m), new decimal(num2)), "#,###.00"));
+					if (decimal.Compare(num5, num10) > 0)
+					{
+						num10 = num5;
+					}
+					num11 = 0m;
+				}
+			}
+			else
+			{
+				num10 = 0m;
+				num11 = 0m;
+			}
+			break;
+		case "SR":
+			num5 = Conversions.ToDecimal(Strings.Format(decimal.Add(decimal.Add(num5, d), num9), " #,###.00"));
+			if (num >= 120)
+			{
+				if (flag)
+				{
+					num10 = 0m;
+					num11 = Conversions.ToDecimal(Strings.Format(decimal.Multiply(num5, new decimal(num2)), "#,###.00"));
+					if (decimal.Compare(num5, num11) > 0)
+					{
+						num11 = num5;
+					}
+				}
+				else
+				{
+					num10 = Conversions.ToDecimal(Strings.Format(decimal.Multiply(num5, new decimal(num2)), "#,###.00"));
+					if (decimal.Compare(num5, num10) > 0)
+					{
+						num10 = num5;
+					}
+					num11 = 0m;
+				}
+			}
+			else
+			{
+				num10 = 0m;
+				num11 = 0m;
+			}
+			break;
+		case "R":
+			if (num > 1825 && Operators.CompareString(left, "D", TextCompare: false) == 0)
+			{
+				if (flag)
+				{
+					num10 = 0m;
+					num11 = Conversions.ToDecimal(Strings.Format(Convert.ToDouble(num5) * 22.5 * (double)num2, "#,###.00"));
+				}
+				else
+				{
+					num10 = Conversions.ToDecimal(Strings.Format(Convert.ToDouble(num5) * 22.5 * (double)num2, "#,###.00"));
+					num11 = 0m;
+				}
+			}
+			break;
+		}
+		if (((0 - ((decimal.Compare(num10, 0m) > 0) ? 1 : 0)) | Convert.ToInt64(num11)) == 0)
+		{
+			return;
+		}
+		array[0] = intEmployeeCode;
+		array[1] = dblRefCode;
+		array[2] = num3;
+		array[3] = "SEP";
+		array[4] = 0;
+		array[5] = "";
+		array[6] = 0;
+		array[7] = datGlobeEmploymentEnd;
+		switch (Strings.Trim(strGlobeEmploymentBenefit))
+		{
+		case "SC":
+			array[8] = 1;
+			break;
+		case "SR":
+			array[8] = 2;
+			break;
+		case "R":
+			array[8] = 3;
+			break;
+		default:
+			array[8] = 0;
+			break;
+		}
+		array[9] = 0;
+		array[10] = 0;
+		DataRow dataRow = dataTable.Rows.Find(array);
+		if (dataRow == null)
+		{
+			dataRow = dataTable.NewRow();
+			dataRow["employee_code"] = intEmployeeCode;
+			dataRow["ref_code"] = dblRefCode;
+			dataRow["period_month"] = num3;
+			dataRow["payroll_type"] = "SEP";
+			dataRow["salary_rate"] = 0;
+			dataRow["salary_rate_type"] = "";
+			dataRow["day_type_code"] = 0;
+			dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+			switch (Strings.Trim(strGlobeEmploymentBenefit))
+			{
+			case "SC":
+				dataRow["detail_code"] = 1;
+				dataRow["detail_name"] = "Separation Pay Closure/Retrenchment";
+				break;
+			case "SR":
+				dataRow["detail_code"] = 2;
+				dataRow["detail_name"] = "Separation Pay Redundancy";
+				break;
+			case "R":
+				dataRow["detail_code"] = 3;
+				dataRow["detail_name"] = "Retirement Pay";
+				break;
+			default:
+				dataRow["detail_code"] = 0;
+				dataRow["detail_name"] = "";
+				break;
+			}
+			dataRow["hour_absent"] = 0;
+			dataRow["hour_attendance"] = 0;
+			dataRow["remark"] = "";
+			dataRow["amount"] = num10;
+			dataRow["mwe_amount"] = num11;
+			dataRow["cola"] = 0;
+			dataRow["mwe_cola"] = 0;
+			dataTable.Rows.Add(dataRow);
+		}
+		else
+		{
+			modMessages.ItemInError();
+		}
+	}
+
+	private void ComputeIncludeBasicSalary(double dblRefCode, int intEmployeeCode, string strName, DateTime datBeginCoverage, DateTime datEndCoverage, string strTableMode)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		object[] array = new object[11];
+		int num = 0;
+		string value = "";
+		decimal num2 = 0m;
+		decimal num3 = 0m;
+		int num4 = 0;
+		DataTable dataTable = ((Operators.CompareString(strTableMode, "MONTH", TextCompare: false) != 0) ? myMonthDSGrid.Tables["RPPayrollAnnual"] : myMonthDSGrid.Tables["RPPayroll"]);
+		sqlCommand.Connection = sqlConnection;
+		sqlConnection.Open();
+		sqlCommand.CommandText = "SELECT period_month FROM Off_Payroll INNER JOIN Off_Payroll_Adjustment ON Off_Payroll.ref_code = Off_Payroll_Adjustment.ref_code WHERE Off_Payroll_Adjustment.ref_code = " + Conversions.ToString(dblRefCode) + " AND employee_code = " + Conversions.ToString(intEmployeeCode) + " AND (Off_Payroll_Adjustment.adjustment_code = " + Conversions.ToString(3) + " OR Off_Payroll_Adjustment.adjustment_code = " + Conversions.ToString(4) + " OR Off_Payroll_Adjustment.adjustment_code = " + Conversions.ToString(6) + " OR Off_Payroll_Adjustment.adjustment_code = " + Conversions.ToString(7) + ")";
+		SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+		if (sqlDataReader.Read())
+		{
+			num4 = Conversions.ToInteger(sqlDataReader.GetValue(0));
+		}
+		sqlDataReader.Close();
+		sqlCommand.CommandText = "SELECT adjustment_code, SUM(amount) AS amount FROM Off_Payroll_Adjustment INNER JOIN Off_Payroll ON Off_Payroll_Adjustment.ref_code = Off_Payroll.ref_code WHERE Off_Payroll_Adjustment.ref_code = " + Conversions.ToString(dblRefCode) + " AND employee_code = " + Conversions.ToString(intEmployeeCode) + " AND (Off_Payroll_Adjustment.adjustment_code = " + Conversions.ToString(3) + " OR Off_Payroll_Adjustment.adjustment_code = " + Conversions.ToString(4) + ")  GROUP BY Off_Payroll_Adjustment.ref_code, adjustment_code";
+		sqlDataReader = sqlCommand.ExecuteReader();
+		if (sqlDataReader.Read())
+		{
+			do
+			{
+				num = Conversions.ToInteger(sqlDataReader.GetValue(0));
+				if (num == 3)
+				{
+					value = "Include in Basic Salary";
+					num2 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+					num3 = 0m;
+				}
+				else
+				{
+					value = "Include in Basic Salary MWE";
+					num2 = 0m;
+					num3 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+				}
+				array[0] = intEmployeeCode;
+				array[1] = dblRefCode;
+				array[2] = num4;
+				array[3] = "PAI";
+				array[4] = 0;
+				array[5] = "";
+				array[6] = 0;
+				array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+				array[8] = num;
+				array[9] = 0;
+				array[10] = 0;
+				DataRow dataRow = dataTable.Rows.Find(array);
+				if (dataRow == null)
+				{
+					dataRow = dataTable.NewRow();
+					dataRow["employee_code"] = intEmployeeCode;
+					dataRow["ref_code"] = dblRefCode;
+					dataRow["period_month"] = num4;
+					dataRow["payroll_type"] = "PAI";
+					dataRow["salary_rate"] = 0;
+					dataRow["salary_rate_type"] = "";
+					dataRow["day_type_code"] = 0;
+					dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+					dataRow["detail_code"] = num;
+					dataRow["detail_name"] = value;
+					dataRow["hour_absent"] = 0;
+					dataRow["hour_attendance"] = 0;
+					dataRow["amount"] = num2;
+					dataRow["mwe_amount"] = num3;
+					dataRow["remark"] = "";
+					dataRow["cola"] = 0;
+					dataRow["mwe_cola"] = 0;
+					dataTable.Rows.Add(dataRow);
+				}
+				else
+				{
+					dataRow["amount"] = Operators.AddObject(dataRow["amount"], num2);
+					dataRow["mwe_amount"] = Operators.AddObject(dataRow["mwe_amount"], num3);
+				}
+			}
+			while (sqlDataReader.Read());
+		}
+		sqlDataReader.Close();
+		sqlCommand.CommandText = "SELECT adjustment_code, SUM(amount) AS amount FROM Off_Payroll_Adjustment INNER JOIN Off_Payroll ON Off_Payroll_Adjustment.ref_code = Off_Payroll.ref_code WHERE Off_Payroll_Adjustment.ref_code = " + Conversions.ToString(dblRefCode) + " AND employee_code = " + Conversions.ToString(intEmployeeCode) + " AND (Off_Payroll_Adjustment.adjustment_code = " + Conversions.ToString(6) + " OR Off_Payroll_Adjustment.adjustment_code = " + Conversions.ToString(7) + ")  GROUP BY Off_Payroll_Adjustment.ref_code, adjustment_code";
+		sqlDataReader = sqlCommand.ExecuteReader();
+		if (sqlDataReader.Read())
+		{
+			do
+			{
+				num = Conversions.ToInteger(sqlDataReader.GetValue(0));
+				switch (num)
+				{
+				case 6:
+					value = "Include in OT";
+					num2 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+					num3 = 0m;
+					break;
+				case 7:
+					value = "Include in OT MWE";
+					num2 = 0m;
+					num3 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+					break;
+				}
+				array[0] = intEmployeeCode;
+				array[1] = dblRefCode;
+				array[2] = num4;
+				array[3] = "PAO";
+				array[4] = 0;
+				array[5] = "";
+				array[6] = 0;
+				array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+				array[8] = num;
+				array[9] = 0;
+				array[10] = 0;
+				DataRow dataRow = dataTable.Rows.Find(array);
+				if (dataRow == null)
+				{
+					dataRow = dataTable.NewRow();
+					dataRow["employee_code"] = intEmployeeCode;
+					dataRow["ref_code"] = dblRefCode;
+					dataRow["period_month"] = num4;
+					dataRow["payroll_type"] = "PAO";
+					dataRow["salary_rate"] = 0;
+					dataRow["salary_rate_type"] = "";
+					dataRow["day_type_code"] = 0;
+					dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+					dataRow["detail_code"] = num;
+					dataRow["detail_name"] = value;
+					dataRow["hour_absent"] = 0;
+					dataRow["hour_attendance"] = 0;
+					dataRow["amount"] = num2;
+					dataRow["mwe_amount"] = num3;
+					dataRow["remark"] = "";
+					dataRow["cola"] = 0;
+					dataRow["mwe_cola"] = 0;
+					dataTable.Rows.Add(dataRow);
+				}
+				else
+				{
+					dataRow["amount"] = Operators.AddObject(dataRow["amount"], num2);
+					dataRow["mwe_amount"] = Operators.AddObject(dataRow["mwe_amount"], num3);
+				}
+			}
+			while (sqlDataReader.Read());
+		}
+		sqlDataReader.Close();
+		sqlConnection.Close();
+	}
+
+	private void ComputePayroll(double dblRefCode, int intEmployeeCode, string strName, DateTime datBeginCoverage, DateTime datEndCoverage, string strTableMode)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		SqlConnection sqlConnection2 = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand2 = new SqlCommand();
+		SqlConnection sqlConnection3 = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand3 = new SqlCommand();
+		object[] array = new object[11];
+		decimal num = 0m;
+		decimal num2 = 0m;
+		decimal num3 = 0m;
+		decimal num4 = 0m;
+		decimal num5 = 0m;
+		decimal num6 = 0m;
+		decimal num7 = 0m;
+		decimal num8 = 0m;
+		string text = "";
+		string text2 = "";
+		int num9 = 0;
+		int num10 = 0;
+		string text3 = "";
+		decimal num11 = 0m;
+		decimal num12 = 0m;
+		decimal num13 = 0m;
+		int num14 = 0;
+		decimal d = 0m;
+		decimal d2 = 0m;
+		decimal d3 = 0m;
+		decimal num15 = 0m;
+		decimal d4 = 0m;
+		string companyPeriodSchedule = modFunctions.GetCompanyPeriodSchedule();
+		int num16 = modFunctions.GetCompanyMonthlyRateMinimumDay();
+		blnPass = true;
+		DataTable dataTable = ((Operators.CompareString(strTableMode, "MONTH", TextCompare: false) != 0) ? myMonthDSGrid.Tables["RPPayrollAnnual"] : myMonthDSGrid.Tables["RPPayroll"]);
+		sqlCommand.Connection = sqlConnection;
+		sqlConnection.Open();
+		int num17 = 0;
+		checked
+		{
+			int intDayRateCounter = default;
+			int intMonthRateCounter = default;
+			SqlDataReader sqlDataReader;
+			do
+			{
+				DateTime dateTime;
+				DateTime dateTime2;
+				if (num17 == 0)
+				{
+					if (Operators.CompareString(companyPeriodSchedule, "R", TextCompare: false) == 0)
+					{
+						dateTime = datBeginCoverage;
+						dateTime2 = datBeginCoverage.AddDays(14.0);
+					}
+					else
+					{
+						dateTime = datBeginCoverage;
+						dateTime2 = datEndCoverage.AddDays(-15.0);
+					}
+					CheckComputeType(intEmployeeCode, dateTime, dateTime2, ref intDayRateCounter, ref intMonthRateCounter);
+				}
+				else
+				{
+					if (Operators.CompareString(companyPeriodSchedule, "R", TextCompare: false) == 0)
+					{
+						dateTime = datBeginCoverage.AddDays(15.0);
+						dateTime2 = datEndCoverage;
+					}
+					else
+					{
+						dateTime = datEndCoverage.AddDays(-14.0);
+						dateTime2 = datEndCoverage;
+					}
+					CheckComputeType(intEmployeeCode, dateTime, dateTime2, ref intDayRateCounter, ref intMonthRateCounter);
+				}
+				sqlCommand3.Connection = sqlConnection3;
+				sqlConnection3.Open();
+				if ((intDayRateCounter > 0) & (intMonthRateCounter == 0))
+				{
+					if (Operators.CompareString(strSourceRate, "2", TextCompare: false) == 0)
+					{
+						sqlCommand.CommandText = "SELECT Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, cola, mwe, day_type_code, day_type_rate_value, period_month, SUM([absent]) AS [absent], SUM(present) AS present, SUM(tardiness) AS tardiness, SUM(undertime) AS undertime FROM (SELECT ref_code, date_day, salary, salary_type, eemr, cola, mwe, day_type_code,  (SELECT TOP 1 rate_value FROM Day_Type_Rate_UO INNER JOIN Day_Type_Rate_UO_Detail ON Day_Type_Rate_UO.code = Day_Type_Rate_UO_Detail.ref_code WHERE Day_Type_Rate_UO.[date] <= Off_Payroll_Attendance.date_day AND Day_Type_Rate_UO_Detail.day_type_code = Off_Payroll_Attendance.day_type_code  ORDER BY [date] DESC) AS day_type_rate_value, [absent], present, tardiness, undertime FROM Off_Payroll_Attendance WHERE Off_Payroll_Attendance.ref_code = " + Conversions.ToString(dblRefCode) + " AND date_day BETWEEN '" + Conversions.ToString(dateTime) + "' AND '" + Conversions.ToString(dateTime2) + "') AS Off_Payroll_Attendance INNER JOIN Off_Payroll ON Off_Payroll_Attendance.ref_code = Off_Payroll.ref_code GROUP BY Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, cola, mwe, day_type_code, day_type_rate_value, period_month";
+					}
+					else
+					{
+						sqlCommand.CommandText = "SELECT Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, cola, mwe, day_type_code, day_type_rate_value, period_month, SUM([absent]) AS [absent], SUM(present) AS present, SUM(tardiness) AS tardiness, SUM(undertime) AS undertime FROM (SELECT ref_code, date_day, salary, salary_type, eemr, cola, mwe, day_type_code,  (SELECT TOP 1 rate_value FROM Day_Type_Rate INNER JOIN Day_Type_Rate_Detail ON Day_Type_Rate.code = Day_Type_Rate_Detail.ref_code WHERE Day_Type_Rate.[date] <= Off_Payroll_Attendance.date_day AND Day_Type_Rate_Detail.day_type_code = Off_Payroll_Attendance.day_type_code  ORDER BY [date] DESC) AS day_type_rate_value, [absent], present, tardiness, undertime FROM Off_Payroll_Attendance WHERE Off_Payroll_Attendance.ref_code = " + Conversions.ToString(dblRefCode) + " AND date_day BETWEEN '" + Conversions.ToString(dateTime) + "' AND '" + Conversions.ToString(dateTime2) + "') AS Off_Payroll_Attendance INNER JOIN Off_Payroll ON Off_Payroll_Attendance.ref_code = Off_Payroll.ref_code GROUP BY Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, cola, mwe, day_type_code, day_type_rate_value, period_month";
+					}
+					sqlDataReader = sqlCommand.ExecuteReader();
+					if (sqlDataReader.Read())
+					{
+						do
+						{
+							num8 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+							text = Conversions.ToString(sqlDataReader.GetValue(2));
+							Conversions.ToDecimal(sqlDataReader.GetValue(4));
+							text2 = Conversions.ToString(sqlDataReader.GetValue(5));
+							num14 = Conversions.ToInteger(sqlDataReader.GetValue(6));
+							d = Conversions.ToDecimal(sqlDataReader.GetValue(7));
+							num4 = Conversions.ToDecimal(sqlDataReader.GetValue(10));
+							num6 = Conversions.ToDecimal(sqlDataReader.GetValue(11));
+							num7 = Conversions.ToDecimal(sqlDataReader.GetValue(12));
+							num9 = Conversions.ToInteger(sqlDataReader.GetValue(8));
+							if (Operators.CompareString(text2, "Y", TextCompare: false) != 0)
+							{
+								if (Operators.CompareString(text2, "N", TextCompare: false) == 0)
+								{
+									num2 = decimal.Multiply(decimal.Multiply(num8, decimal.Divide(num4, 8m)), d);
+									num3 = 0m;
+								}
+							}
+							else
+							{
+								num2 = 0m;
+								num3 = decimal.Multiply(decimal.Multiply(num8, decimal.Divide(num4, 8m)), d);
+							}
+							array[0] = intEmployeeCode;
+							array[1] = dblRefCode;
+							array[2] = num9;
+							array[3] = "PA";
+							array[4] = num8;
+							array[5] = text;
+							array[6] = num14;
+							array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+							array[8] = 0;
+							array[9] = 0;
+							array[10] = 0;
+							DataRow dataRow = dataTable.Rows.Find(array);
+							if (dataRow == null)
+							{
+								dataRow = dataTable.NewRow();
+								dataRow["employee_code"] = intEmployeeCode;
+								dataRow["ref_code"] = dblRefCode;
+								dataRow["period_month"] = num9;
+								dataRow["payroll_type"] = "PA";
+								dataRow["salary_rate"] = num8;
+								dataRow["salary_rate_type"] = text;
+								dataRow["day_type_code"] = num14;
+								dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+								dataRow["detail_code"] = 0;
+								dataRow["detail_name"] = "";
+								dataRow["hour_absent"] = 0;
+								dataRow["hour_attendance"] = num4;
+								dataRow["hour_tardiness"] = num6;
+								dataRow["hour_undertime"] = num7;
+								dataRow["remark"] = "";
+								dataRow["amount"] = num2;
+								dataRow["mwe_amount"] = num3;
+								dataRow["cola"] = 0;
+								dataRow["mwe_cola"] = 0;
+								dataRow["mwe"] = text2;
+								dataRow["trip_code"] = 0;
+								dataRow["trip_name"] = "";
+								dataRow["trip_type_code"] = 0;
+								dataRow["trip_type_name"] = "";
+								dataTable.Rows.Add(dataRow);
+							}
+							else
+							{
+								dataRow["hour_attendance"] = Operators.AddObject(dataRow["hour_attendance"], num4);
+								dataRow["hour_tardiness"] = Operators.AddObject(dataRow["hour_tardiness"], num6);
+								dataRow["hour_undertime"] = Operators.AddObject(dataRow["hour_undertime"], num7);
+								dataRow["amount"] = Operators.AddObject(dataRow["amount"], num2);
+								dataRow["mwe_amount"] = Operators.AddObject(dataRow["mwe_amount"], num3);
+							}
+						}
+						while (sqlDataReader.Read());
+					}
+					sqlDataReader.Close();
+				}
+				else if ((intDayRateCounter == 0) & (intMonthRateCounter == 1))
+				{
+					int num18 = 0;
+					sqlCommand.CommandText = "SELECT [start_date], end_date FROM Employee_Employment WHERE '" + Conversions.ToString(dateTime) + "' <= end_date AND '" + Conversions.ToString(dateTime2) + "' >= [start_date] AND employee_code = " + Conversions.ToString(intEmployeeCode);
+					sqlDataReader = sqlCommand.ExecuteReader();
+					if (sqlDataReader.Read())
+					{
+						num18 = ((!Operators.ConditionalCompareObjectLess(sqlDataReader.GetValue(0), dateTime, TextCompare: false)) ? ((int)(DateAndTime.DateDiff(DateInterval.Day, Conversions.ToDate(sqlDataReader.GetValue(0)), Conversions.ToDate(sqlDataReader.GetValue(1))) + 1)) : ((int)(DateAndTime.DateDiff(DateInterval.Day, dateTime, Conversions.ToDate(sqlDataReader.GetValue(1))) + 1)));
+					}
+					sqlDataReader.Close();
+					sqlCommand.CommandText = "SELECT COUNT(*) FROM (SELECT employee_code, [date] AS from_date, CASE WHEN LEAD ([date]) OVER (PARTITION BY employee_code ORDER BY [date]) IS NULL THEN '12/31/9999' ELSE DATEADD(DAY, -1, LEAD ([date]) OVER (PARTITION BY employee_code ORDER BY [date])) END  AS to_date, [type] FROM Employee_Salary_Rate) AS Employee_Salary_Rate WHERE '" + Conversions.ToString(dateTime) + "' <= to_date AND '" + Conversions.ToString(dateTime2) + "' >= from_date AND employee_code = " + Conversions.ToString(intEmployeeCode);
+					sqlDataReader = sqlCommand.ExecuteReader();
+					if (sqlDataReader.Read())
+					{
+						Conversions.ToInteger(sqlDataReader.GetValue(0));
+					}
+					sqlDataReader.Close();
+					sqlCommand2.Connection = sqlConnection2;
+					sqlConnection2.Open();
+					sqlCommand2.CommandText = "SELECT first_half, second_half FROM Off_Payroll WHERE ref_code = " + Conversions.ToString(dblRefCode);
+					SqlDataReader sqlDataReader2 = sqlCommand2.ExecuteReader();
+					if (sqlDataReader2.Read())
+					{
+						d4 = Conversions.ToDecimal(sqlDataReader2.GetValue(0));
+						Conversions.ToDecimal(sqlDataReader2.GetValue(1));
+					}
+					sqlDataReader2.Close();
+					sqlCommand2.CommandText = "SELECT Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, period_month, SUM([absent]) AS [absent], SUM(present) AS present, SUM(tardiness) AS tardiness, SUM(undertime) AS undertime FROM Off_Payroll_Attendance INNER JOIN Off_Payroll ON Off_Payroll_Attendance.ref_code = Off_Payroll.ref_code WHERE day_type_code = " + Conversions.ToString(1) + " AND Off_Payroll_Attendance.ref_code = " + Conversions.ToString(dblRefCode) + " AND date_day BETWEEN '" + Strings.Format(dateTime, "MM/dd/yyyy") + "' AND '" + Strings.Format(dateTime2, "MM/dd/yyyy") + "' GROUP BY  Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, period_month";
+					sqlDataReader2 = sqlCommand2.ExecuteReader();
+					if (sqlDataReader2.Read())
+					{
+						num8 = Conversions.ToDecimal(sqlDataReader2.GetValue(1));
+						text = Conversions.ToString(sqlDataReader2.GetValue(2));
+						d3 = Conversions.ToDecimal(sqlDataReader2.GetValue(3));
+						text2 = Conversions.ToString(sqlDataReader2.GetValue(4));
+						num5 = Conversions.ToDecimal(sqlDataReader2.GetValue(7));
+						num4 = Conversions.ToDecimal(sqlDataReader2.GetValue(8));
+						num6 = Conversions.ToDecimal(sqlDataReader2.GetValue(9));
+						num7 = Conversions.ToDecimal(sqlDataReader2.GetValue(10));
+						num9 = Conversions.ToInteger(sqlDataReader2.GetValue(6));
+						num14 = 1;
+						if (Operators.CompareString(strSourceRate, "2", TextCompare: false) == 0)
+						{
+							sqlCommand3.CommandText = "SELECT TOP 1 rate_value FROM Day_Type_Rate_UO INNER JOIN Day_Type_Rate_UO_Detail ON Day_Type_Rate_UO.code = Day_Type_Rate_UO_Detail.ref_code WHERE Day_Type_Rate_UO.[date] <= '" + Strings.Format(dateTime2, "MM/dd/yyyy") + "' AND Day_Type_Rate_UO_Detail.day_type_code = " + Conversions.ToString(1) + " ORDER BY [date] DESC";
+						}
+						else
+						{
+							sqlCommand3.CommandText = "SELECT TOP 1 rate_value FROM Day_Type_Rate INNER JOIN Day_Type_Rate_Detail ON Day_Type_Rate.code = Day_Type_Rate_Detail.ref_code WHERE Day_Type_Rate.[date] <= '" + Strings.Format(dateTime2, "MM/dd/yyyy") + "' AND Day_Type_Rate_Detail.day_type_code = " + Conversions.ToString(1) + " ORDER BY [date] DESC";
+						}
+						SqlDataReader sqlDataReader3 = sqlCommand3.ExecuteReader();
+						if (sqlDataReader3.Read())
+						{
+							d = Conversions.ToDecimal(sqlDataReader3.GetValue(0));
+						}
+						sqlDataReader3.Close();
+						d2 = Conversions.ToDecimal(Strings.Format(decimal.Divide(decimal.Multiply(num8, 12m), d3), "#,###.##"));
+						if (!((Operators.CompareString(modVariable.strShareCompanyConnectionName, "Kainitz", TextCompare: false) == 0) | (Operators.CompareString(modVariable.strShareCompanyConnectionName, "Signal", TextCompare: false) == 0)))
+						{
+							if (DateTime.Compare(dateTime, Conversions.ToDate("02/25/2025")) > 0)
+							{
+								num15 = ((decimal.Compare(decimal.Divide(num4, 8m), new decimal(num16)) < 0) ? decimal.Multiply(decimal.Multiply(d2, decimal.Divide(num4, 8m)), d) : decimal.Subtract(d2: (decimal.Compare(decimal.Divide(num5, 8m), d4) < 0) ? decimal.Multiply(decimal.Multiply(d2, decimal.Divide(num5, 8m)), d) : decimal.Divide(num8, 2m), d1: decimal.Divide(num8, 2m)));
+							}
+							else
+							{
+								num15 = ((num18 < num16) ? decimal.Multiply(decimal.Multiply(d2, decimal.Divide(num4, 8m)), d) : decimal.Subtract(d2: (decimal.Compare(decimal.Divide(num5, 8m), d4) < 0) ? decimal.Multiply(decimal.Multiply(d2, decimal.Divide(num5, 8m)), d) : decimal.Divide(num8, 2m), d1: decimal.Divide(num8, 2m)));
+							}
+						}
+						else if (DateTime.Compare(dateTime, Conversions.ToDate("05/25/2025")) > 0)
+						{
+							num15 = ((decimal.Compare(decimal.Divide(num4, 8m), new decimal(num16)) < 0) ? decimal.Multiply(decimal.Multiply(d2, decimal.Divide(num4, 8m)), d) : decimal.Subtract(d2: (decimal.Compare(decimal.Divide(num5, 8m), d4) < 0) ? decimal.Multiply(decimal.Multiply(d2, decimal.Divide(num5, 8m)), d) : decimal.Divide(num8, 2m), d1: decimal.Divide(num8, 2m)));
+						}
+						else
+						{
+							num16 = 11;
+							num15 = ((num18 < num16) ? decimal.Multiply(decimal.Multiply(d2, decimal.Divide(num4, 8m)), d) : decimal.Subtract(d2: (decimal.Compare(decimal.Divide(num5, 8m), d4) < 0) ? decimal.Multiply(decimal.Multiply(d2, decimal.Divide(num5, 8m)), d) : decimal.Divide(num8, 2m), d1: decimal.Divide(num8, 2m)));
+						}
+						if (Operators.CompareString(text2, "Y", TextCompare: false) != 0)
+						{
+							if (Operators.CompareString(text2, "N", TextCompare: false) == 0)
+							{
+								num2 = num15;
+								num3 = 0m;
+							}
+						}
+						else
+						{
+							num2 = 0m;
+							num3 = num15;
+						}
+						array[0] = intEmployeeCode;
+						array[1] = dblRefCode;
+						array[2] = num9;
+						array[3] = "PA";
+						array[4] = num8;
+						array[5] = text;
+						array[6] = num14;
+						array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+						array[8] = 0;
+						array[9] = 0;
+						array[10] = 0;
+						DataRow dataRow = dataTable.Rows.Find(array);
+						if (dataRow == null)
+						{
+							dataRow = dataTable.NewRow();
+							dataRow["employee_code"] = intEmployeeCode;
+							dataRow["ref_code"] = dblRefCode;
+							dataRow["period_month"] = num9;
+							dataRow["payroll_type"] = "PA";
+							dataRow["salary_rate"] = num8;
+							dataRow["salary_rate_type"] = text;
+							dataRow["day_type_code"] = num14;
+							dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+							dataRow["detail_code"] = 0;
+							dataRow["detail_name"] = "";
+							dataRow["hour_absent"] = num5;
+							dataRow["hour_attendance"] = num4;
+							dataRow["hour_tardiness"] = num6;
+							dataRow["hour_undertime"] = num7;
+							dataRow["remark"] = "";
+							dataRow["amount"] = num2;
+							dataRow["mwe_amount"] = num3;
+							dataRow["cola"] = 0;
+							dataRow["mwe_cola"] = 0;
+							dataRow["mwe"] = text2;
+							dataRow["trip_code"] = 0;
+							dataRow["trip_name"] = "";
+							dataRow["trip_type_code"] = 0;
+							dataRow["trip_type_name"] = "";
+							dataTable.Rows.Add(dataRow);
+						}
+						else
+						{
+							dataRow["hour_absent"] = Operators.AddObject(dataRow["hour_absent"], num5);
+							dataRow["hour_attendance"] = Operators.AddObject(dataRow["hour_attendance"], num4);
+							dataRow["hour_tardiness"] = Operators.AddObject(dataRow["hour_tardiness"], num6);
+							dataRow["hour_undertime"] = Operators.AddObject(dataRow["hour_undertime"], num7);
+							dataRow["amount"] = Operators.AddObject(dataRow["amount"], num2);
+							dataRow["mwe_amount"] = Operators.AddObject(dataRow["mwe_amount"], num3);
+						}
+					}
+					sqlDataReader2.Close();
+					if (Operators.CompareString(strSourceRate, "2", TextCompare: false) == 0)
+					{
+						sqlCommand.CommandText = "SELECT Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, day_type_rate_value, period_month, SUM([absent]) AS [absent], SUM(present) AS present, SUM(tardiness) AS tardiness, SUM(undertime) AS undertime FROM (SELECT ref_code, date_day, salary, salary_type, eemr, mwe, day_type_code,  (SELECT TOP 1 rate_value FROM Day_Type_Rate_UO INNER JOIN Day_Type_Rate_UO_Detail ON Day_Type_Rate_UO.code = Day_Type_Rate_UO_Detail.ref_code WHERE Day_Type_Rate_UO.[date] <= Off_Payroll_Attendance.date_day AND Day_Type_Rate_UO_Detail.day_type_code = Off_Payroll_Attendance.day_type_code  ORDER BY [date] DESC) AS day_type_rate_value, [absent], present, tardiness, undertime FROM Off_Payroll_Attendance WHERE Off_Payroll_Attendance.ref_code = " + Conversions.ToString(dblRefCode) + " AND day_type_code <> " + Conversions.ToString(1) + " AND date_day BETWEEN '" + Conversions.ToString(dateTime) + "' AND '" + Conversions.ToString(dateTime2) + "') AS Off_Payroll_Attendance INNER JOIN Off_Payroll ON Off_Payroll_Attendance.ref_code = Off_Payroll.ref_code GROUP BY Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, day_type_rate_value, period_month";
+					}
+					else
+					{
+						sqlCommand.CommandText = "SELECT Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, day_type_rate_value, period_month, SUM([absent]) AS [absent], SUM(present) AS present, SUM(tardiness) AS tardiness, SUM(undertime) AS undertime FROM (SELECT ref_code, date_day, salary, salary_type, eemr, mwe, day_type_code,  (SELECT TOP 1 rate_value FROM Day_Type_Rate INNER JOIN Day_Type_Rate_Detail ON Day_Type_Rate.code = Day_Type_Rate_Detail.ref_code WHERE Day_Type_Rate.[date] <= Off_Payroll_Attendance.date_day AND Day_Type_Rate_Detail.day_type_code = Off_Payroll_Attendance.day_type_code  ORDER BY [date] DESC) AS day_type_rate_value, [absent], present, tardiness, undertime FROM Off_Payroll_Attendance WHERE Off_Payroll_Attendance.ref_code = " + Conversions.ToString(dblRefCode) + " AND day_type_code <> " + Conversions.ToString(1) + " AND date_day BETWEEN '" + Conversions.ToString(dateTime) + "' AND '" + Conversions.ToString(dateTime2) + "') AS Off_Payroll_Attendance INNER JOIN Off_Payroll ON Off_Payroll_Attendance.ref_code = Off_Payroll.ref_code GROUP BY Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, day_type_rate_value, period_month";
+					}
+					sqlDataReader = sqlCommand.ExecuteReader();
+					if (sqlDataReader.Read())
+					{
+						do
+						{
+							num8 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+							text = Conversions.ToString(sqlDataReader.GetValue(2));
+							d3 = Conversions.ToDecimal(sqlDataReader.GetValue(3));
+							text2 = Conversions.ToString(sqlDataReader.GetValue(4));
+							num14 = Conversions.ToInteger(sqlDataReader.GetValue(5));
+							d = Conversions.ToDecimal(sqlDataReader.GetValue(6));
+							num4 = Conversions.ToDecimal(sqlDataReader.GetValue(9));
+							num6 = Conversions.ToDecimal(sqlDataReader.GetValue(10));
+							num7 = Conversions.ToDecimal(sqlDataReader.GetValue(11));
+							num9 = Conversions.ToInteger(sqlDataReader.GetValue(7));
+							d2 = Conversions.ToDecimal(Strings.Format(decimal.Divide(decimal.Multiply(num8, 12m), d3), "#,###.##"));
+							num15 = decimal.Multiply(decimal.Multiply(d2, decimal.Divide(num4, 8m)), d);
+							if (Operators.CompareString(text2, "Y", TextCompare: false) != 0)
+							{
+								if (Operators.CompareString(text2, "N", TextCompare: false) == 0)
+								{
+									num2 = num15;
+									num3 = 0m;
+								}
+							}
+							else
+							{
+								num2 = 0m;
+								num3 = num15;
+							}
+							array[0] = intEmployeeCode;
+							array[1] = dblRefCode;
+							array[2] = num9;
+							array[3] = "PA";
+							array[4] = num8;
+							array[5] = text;
+							array[6] = num14;
+							array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+							array[8] = 0;
+							array[9] = 0;
+							array[10] = 0;
+							DataRow dataRow = dataTable.Rows.Find(array);
+							if (dataRow == null)
+							{
+								dataRow = dataTable.NewRow();
+								dataRow["employee_code"] = intEmployeeCode;
+								dataRow["ref_code"] = dblRefCode;
+								dataRow["period_month"] = num9;
+								dataRow["payroll_type"] = "PA";
+								dataRow["salary_rate"] = num8;
+								dataRow["salary_rate_type"] = text;
+								dataRow["day_type_code"] = num14;
+								dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+								dataRow["detail_code"] = 0;
+								dataRow["detail_name"] = "";
+								dataRow["hour_absent"] = 0;
+								dataRow["hour_attendance"] = num4;
+								dataRow["hour_tardiness"] = num6;
+								dataRow["hour_undertime"] = num7;
+								dataRow["remark"] = "";
+								dataRow["amount"] = num2;
+								dataRow["mwe_amount"] = num3;
+								dataRow["cola"] = 0;
+								dataRow["mwe_cola"] = 0;
+								dataRow["mwe"] = text2;
+								dataRow["trip_code"] = 0;
+								dataRow["trip_name"] = "";
+								dataRow["trip_type_code"] = 0;
+								dataRow["trip_type_name"] = "";
+								dataTable.Rows.Add(dataRow);
+							}
+							else
+							{
+								dataRow["hour_attendance"] = Operators.AddObject(dataRow["hour_attendance"], num4);
+								dataRow["hour_tardiness"] = Operators.AddObject(dataRow["hour_tardiness"], num6);
+								dataRow["hour_undertime"] = Operators.AddObject(dataRow["hour_undertime"], num7);
+								dataRow["amount"] = Operators.AddObject(dataRow["amount"], num2);
+								dataRow["mwe_amount"] = Operators.AddObject(dataRow["mwe_amount"], num3);
+							}
+						}
+						while (sqlDataReader.Read());
+					}
+					sqlDataReader.Close();
+					sqlConnection2.Close();
+				}
+				else
+				{
+					sqlCommand2.Connection = sqlConnection2;
+					sqlConnection2.Open();
+					sqlCommand.CommandText = "SELECT * FROM (SELECT employee_code, [date] AS from_date, CASE WHEN LEAD ([date]) OVER (PARTITION BY employee_code ORDER BY [date]) IS NULL THEN '12/31/9999' ELSE DATEADD(DAY, -1, LEAD ([date]) OVER (PARTITION BY employee_code ORDER BY [date])) END  AS to_date, [type] FROM Employee_Salary_Rate) AS Employee_Salary_Rate WHERE '" + Conversions.ToString(dateTime) + "' <= to_date AND '" + Conversions.ToString(dateTime2) + "' >= from_date AND employee_code = " + Conversions.ToString(intEmployeeCode);
+					sqlDataReader = sqlCommand.ExecuteReader();
+					if (sqlDataReader.Read())
+					{
+						do
+						{
+							DateTime dateTime3;
+							DateTime dateTime4;
+							if (Operators.ConditionalCompareObjectLess(sqlDataReader.GetValue(1), dateTime, TextCompare: false))
+							{
+								dateTime3 = dateTime;
+								dateTime4 = Conversions.ToDate(sqlDataReader.GetValue(2));
+							}
+							else if (Operators.ConditionalCompareObjectGreater(sqlDataReader.GetValue(2), dateTime2, TextCompare: false))
+							{
+								dateTime3 = Conversions.ToDate(sqlDataReader.GetValue(1));
+								dateTime4 = dateTime2;
+							}
+							else
+							{
+								dateTime3 = Conversions.ToDate(sqlDataReader.GetValue(1));
+								dateTime4 = Conversions.ToDate(sqlDataReader.GetValue(2));
+							}
+							sqlCommand2.CommandText = "SELECT Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, period_month, SUM([absent]) AS [absent], SUM(present) AS present, SUM(tardiness) AS tardiness, SUM(undertime) AS undertime FROM Off_Payroll_Attendance INNER JOIN Off_Payroll ON Off_Payroll_Attendance.ref_code = Off_Payroll.ref_code WHERE date_day BETWEEN '" + Strings.Format(dateTime3, "MM/dd/yyyy") + "' AND '" + Strings.Format(dateTime4, "MM/dd/yyyy") + "' AND day_type_code = " + Conversions.ToString(1) + " AND Off_Payroll.ref_code = " + Conversions.ToString(dblRefCode) + " AND salary_type = 'M' GROUP BY Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, period_month";
+							SqlDataReader sqlDataReader2 = sqlCommand2.ExecuteReader();
+							if (sqlDataReader2.Read())
+							{
+								num8 = Conversions.ToDecimal(sqlDataReader2.GetValue(1));
+								text = Conversions.ToString(sqlDataReader2.GetValue(2));
+								d3 = Conversions.ToDecimal(sqlDataReader2.GetValue(3));
+								text2 = Conversions.ToString(sqlDataReader2.GetValue(4));
+								num5 = Conversions.ToDecimal(sqlDataReader2.GetValue(7));
+								num4 = Conversions.ToDecimal(sqlDataReader2.GetValue(8));
+								num6 = Conversions.ToDecimal(sqlDataReader2.GetValue(9));
+								num7 = Conversions.ToDecimal(sqlDataReader2.GetValue(10));
+								num9 = Conversions.ToInteger(sqlDataReader2.GetValue(6));
+								num14 = 1;
+								if (Operators.CompareString(strSourceRate, "2", TextCompare: false) == 0)
+								{
+									sqlCommand3.CommandText = "SELECT TOP 1 rate_value FROM Day_Type_Rate_UO INNER JOIN Day_Type_Rate_UO_Detail ON Day_Type_Rate_UO.code = Day_Type_Rate_UO_Detail.ref_code WHERE Day_Type_Rate_UO.[date] <= '" + Strings.Format(dateTime4, "MM/dd/yyyy") + "' AND Day_Type_Rate_UO_Detail.day_type_code = " + Conversions.ToString(1) + " ORDER BY [date] DESC";
+								}
+								else
+								{
+									sqlCommand3.CommandText = "SELECT TOP 1 rate_value FROM Day_Type_Rate INNER JOIN Day_Type_Rate_Detail ON Day_Type_Rate.code = Day_Type_Rate_Detail.ref_code WHERE Day_Type_Rate.[date] <= '" + Strings.Format(dateTime4, "MM/dd/yyyy") + "' AND Day_Type_Rate_Detail.day_type_code = " + Conversions.ToString(1) + " ORDER BY [date] DESC";
+								}
+								SqlDataReader sqlDataReader3 = sqlCommand3.ExecuteReader();
+								if (sqlDataReader3.Read())
+								{
+									d = Conversions.ToDecimal(sqlDataReader3.GetValue(0));
+								}
+								sqlDataReader3.Close();
+								d2 = Conversions.ToDecimal(Strings.Format(decimal.Divide(decimal.Multiply(num8, 12m), d3), "#,###.##"));
+								num15 = decimal.Multiply(decimal.Multiply(d2, decimal.Divide(num4, 8m)), d);
+								if (Operators.CompareString(text2, "Y", TextCompare: false) != 0)
+								{
+									if (Operators.CompareString(text2, "N", TextCompare: false) == 0)
+									{
+										num2 = num15;
+										num3 = 0m;
+									}
+								}
+								else
+								{
+									num2 = 0m;
+									num3 = num15;
+								}
+								array[0] = intEmployeeCode;
+								array[1] = dblRefCode;
+								array[2] = num9;
+								array[3] = "PA";
+								array[4] = num8;
+								array[5] = text;
+								array[6] = num14;
+								array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+								array[8] = 0;
+								array[9] = 0;
+								array[10] = 0;
+								DataRow dataRow = dataTable.Rows.Find(array);
+								if (dataRow == null)
+								{
+									dataRow = dataTable.NewRow();
+									dataRow["employee_code"] = intEmployeeCode;
+									dataRow["ref_code"] = dblRefCode;
+									dataRow["period_month"] = num9;
+									dataRow["payroll_type"] = "PA";
+									dataRow["salary_rate"] = num8;
+									dataRow["salary_rate_type"] = text;
+									dataRow["day_type_code"] = num14;
+									dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+									dataRow["detail_code"] = 0;
+									dataRow["detail_name"] = "";
+									dataRow["hour_absent"] = num5;
+									dataRow["hour_attendance"] = num4;
+									dataRow["hour_tardiness"] = num6;
+									dataRow["hour_undertime"] = num7;
+									dataRow["remark"] = "";
+									dataRow["amount"] = num2;
+									dataRow["mwe_amount"] = num3;
+									dataRow["cola"] = 0;
+									dataRow["mwe_cola"] = 0;
+									dataRow["mwe"] = text2;
+									dataRow["trip_code"] = 0;
+									dataRow["trip_name"] = "";
+									dataRow["trip_type_code"] = 0;
+									dataRow["trip_type_name"] = "";
+									dataTable.Rows.Add(dataRow);
+								}
+								else
+								{
+									dataRow["hour_absent"] = Operators.AddObject(dataRow["hour_absent"], num5);
+									dataRow["hour_attendance"] = Operators.AddObject(dataRow["hour_attendance"], num4);
+									dataRow["hour_tardiness"] = Operators.AddObject(dataRow["hour_tardiness"], num6);
+									dataRow["hour_undertime"] = Operators.AddObject(dataRow["hour_undertime"], num7);
+									dataRow["amount"] = Operators.AddObject(dataRow["amount"], num2);
+									dataRow["mwe_amount"] = Operators.AddObject(dataRow["mwe_amount"], num3);
+								}
+							}
+							sqlDataReader2.Close();
+						}
+						while (sqlDataReader.Read());
+					}
+					sqlDataReader.Close();
+					if (Operators.CompareString(strSourceRate, "2", TextCompare: false) == 0)
+					{
+						sqlCommand.CommandText = "SELECT Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, day_type_rate_value, period_month, SUM([absent]) AS [absent], SUM(present) AS present, SUM(tardiness) AS tardiness, SUM(undertime) AS undertime FROM (SELECT ref_code, date_day, salary, salary_type, eemr, mwe, day_type_code,  (SELECT TOP 1 rate_value FROM Day_Type_Rate_UO INNER JOIN Day_Type_Rate_UO_Detail ON Day_Type_Rate_UO.code = Day_Type_Rate_UO_Detail.ref_code WHERE Day_Type_Rate_UO.[date] <= Off_Payroll_Attendance.date_day AND Day_Type_Rate_UO_Detail.day_type_code = Off_Payroll_Attendance.day_type_code  ORDER BY [date] DESC) AS day_type_rate_value, [absent], present, tardiness, undertime FROM Off_Payroll_Attendance WHERE ref_code = " + Conversions.ToString(dblRefCode) + " AND salary_type = 'M' AND day_type_code <> " + Conversions.ToString(1) + " AND date_day BETWEEN '" + Conversions.ToString(dateTime) + "' AND '" + Conversions.ToString(dateTime2) + "') AS Off_Payroll_Attendance INNER JOIN Off_Payroll ON Off_Payroll_Attendance.ref_code = Off_Payroll.ref_code GROUP BY Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, day_type_rate_value, period_month";
+					}
+					else
+					{
+						sqlCommand.CommandText = "SELECT Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, day_type_rate_value, period_month, SUM([absent]) AS [absent], SUM(present) AS present, SUM(tardiness) AS tardiness, SUM(undertime) AS undertime FROM (SELECT ref_code, date_day, salary, salary_type, eemr, mwe, day_type_code,  (SELECT TOP 1 rate_value FROM Day_Type_Rate INNER JOIN Day_Type_Rate_Detail ON Day_Type_Rate.code = Day_Type_Rate_Detail.ref_code WHERE Day_Type_Rate.[date] <= Off_Payroll_Attendance.date_day AND Day_Type_Rate_Detail.day_type_code = Off_Payroll_Attendance.day_type_code  ORDER BY [date] DESC) AS day_type_rate_value, [absent], present, tardiness, undertime FROM Off_Payroll_Attendance WHERE ref_code = " + Conversions.ToString(dblRefCode) + " AND salary_type = 'M' AND day_type_code <> " + Conversions.ToString(1) + " AND date_day BETWEEN '" + Conversions.ToString(dateTime) + "' AND '" + Conversions.ToString(dateTime2) + "') AS Off_Payroll_Attendance INNER JOIN Off_Payroll ON Off_Payroll_Attendance.ref_code = Off_Payroll.ref_code GROUP BY Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, day_type_rate_value, period_month";
+					}
+					sqlDataReader = sqlCommand.ExecuteReader();
+					if (sqlDataReader.Read())
+					{
+						do
+						{
+							num8 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+							text = Conversions.ToString(sqlDataReader.GetValue(2));
+							d3 = Conversions.ToDecimal(sqlDataReader.GetValue(3));
+							text2 = Conversions.ToString(sqlDataReader.GetValue(4));
+							num14 = Conversions.ToInteger(sqlDataReader.GetValue(5));
+							d = Conversions.ToDecimal(sqlDataReader.GetValue(6));
+							num4 = Conversions.ToDecimal(sqlDataReader.GetValue(9));
+							num6 = Conversions.ToDecimal(sqlDataReader.GetValue(10));
+							num7 = Conversions.ToDecimal(sqlDataReader.GetValue(11));
+							num9 = Conversions.ToInteger(sqlDataReader.GetValue(7));
+							d2 = Conversions.ToDecimal(Strings.Format(decimal.Divide(decimal.Multiply(num8, 12m), d3), "#,###.##"));
+							num15 = decimal.Multiply(decimal.Multiply(d2, decimal.Divide(num4, 8m)), d);
+							if (Operators.CompareString(text2, "Y", TextCompare: false) != 0)
+							{
+								if (Operators.CompareString(text2, "N", TextCompare: false) == 0)
+								{
+									num2 = num15;
+									num3 = 0m;
+								}
+							}
+							else
+							{
+								num2 = 0m;
+								num3 = num15;
+							}
+							array[0] = intEmployeeCode;
+							array[1] = dblRefCode;
+							array[2] = num9;
+							array[3] = "PA";
+							array[4] = num8;
+							array[5] = text;
+							array[6] = num14;
+							array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+							array[8] = 0;
+							array[9] = 0;
+							array[10] = 0;
+							DataRow dataRow = dataTable.Rows.Find(array);
+							if (dataRow == null)
+							{
+								dataRow = dataTable.NewRow();
+								dataRow["employee_code"] = intEmployeeCode;
+								dataRow["ref_code"] = dblRefCode;
+								dataRow["period_month"] = num9;
+								dataRow["payroll_type"] = "PA";
+								dataRow["salary_rate"] = num8;
+								dataRow["salary_rate_type"] = text;
+								dataRow["day_type_code"] = num14;
+								dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+								dataRow["detail_code"] = 0;
+								dataRow["detail_name"] = "";
+								dataRow["hour_absent"] = 0;
+								dataRow["hour_attendance"] = num4;
+								dataRow["hour_tardiness"] = num6;
+								dataRow["hour_undertime"] = num7;
+								dataRow["remark"] = "";
+								dataRow["amount"] = num2;
+								dataRow["mwe_amount"] = num3;
+								dataRow["cola"] = 0;
+								dataRow["mwe_cola"] = 0;
+								dataRow["mwe"] = text2;
+								dataRow["trip_code"] = 0;
+								dataRow["trip_name"] = "";
+								dataRow["trip_type_code"] = 0;
+								dataRow["trip_type_name"] = "";
+								dataTable.Rows.Add(dataRow);
+							}
+							else
+							{
+								dataRow["hour_attendance"] = Operators.AddObject(dataRow["hour_attendance"], num4);
+								dataRow["amount"] = Operators.AddObject(dataRow["amount"], num2);
+								dataRow["mwe_amount"] = Operators.AddObject(dataRow["mwe_amount"], num3);
+							}
+						}
+						while (sqlDataReader.Read());
+					}
+					sqlDataReader.Close();
+					if (intDayRateCounter > 0)
+					{
+						if (Operators.CompareString(strSourceRate, "2", TextCompare: false) == 0)
+						{
+							sqlCommand.CommandText = "SELECT Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, day_type_rate_value, period_month, SUM([absent]) AS [absent], SUM(present) AS present, SUM(tardiness) AS tardiness, SUM(undertime) AS undertime FROM (SELECT ref_code, date_day, salary, salary_type, eemr, mwe, day_type_code,  (SELECT TOP 1 rate_value FROM Day_Type_Rate_UO INNER JOIN Day_Type_Rate_UO_Detail ON Day_Type_Rate_UO.code = Day_Type_Rate_UO_Detail.ref_code WHERE Day_Type_Rate_UO.[date] <= Off_Payroll_Attendance.date_day AND Day_Type_Rate_UO_Detail.day_type_code = Off_Payroll_Attendance.day_type_code  ORDER BY [date] DESC) AS day_type_rate_value, [absent], present, tardiness, undertime FROM Off_Payroll_Attendance WHERE ref_code = " + Conversions.ToString(dblRefCode) + " AND salary_type = 'D' AND date_day BETWEEN '" + Conversions.ToString(dateTime) + "' AND '" + Conversions.ToString(dateTime2) + "') AS Off_Payroll_Attendance INNER JOIN Off_Payroll ON Off_Payroll_Attendance.ref_code = Off_Payroll.ref_code GROUP BY Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, day_type_rate_value, period_month";
+						}
+						else
+						{
+							sqlCommand.CommandText = "SELECT Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, day_type_rate_value, period_month, SUM([absent]) AS [absent], SUM(present) AS present, SUM(tardiness) AS tardiness, SUM(undertime) AS undertime FROM (SELECT ref_code, date_day, salary, salary_type, eemr, mwe, day_type_code,  (SELECT TOP 1 rate_value FROM Day_Type_Rate INNER JOIN Day_Type_Rate_Detail ON Day_Type_Rate.code = Day_Type_Rate_Detail.ref_code WHERE Day_Type_Rate.[date] <= Off_Payroll_Attendance.date_day AND Day_Type_Rate_Detail.day_type_code = Off_Payroll_Attendance.day_type_code  ORDER BY [date] DESC) AS day_type_rate_value, [absent], present, tardiness, undertime FROM Off_Payroll_Attendance WHERE ref_code = " + Conversions.ToString(dblRefCode) + " AND salary_type = 'D' AND date_day BETWEEN '" + Conversions.ToString(dateTime) + "' AND '" + Conversions.ToString(dateTime2) + "') AS Off_Payroll_Attendance INNER JOIN Off_Payroll ON Off_Payroll_Attendance.ref_code = Off_Payroll.ref_code GROUP BY Off_Payroll_Attendance.ref_code, salary, salary_type, eemr, mwe, day_type_code, day_type_rate_value, period_month";
+						}
+						sqlDataReader = sqlCommand.ExecuteReader();
+						if (sqlDataReader.Read())
+						{
+							do
+							{
+								num8 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+								text = Conversions.ToString(sqlDataReader.GetValue(2));
+								text2 = Conversions.ToString(sqlDataReader.GetValue(4));
+								num14 = Conversions.ToInteger(sqlDataReader.GetValue(5));
+								d = Conversions.ToDecimal(sqlDataReader.GetValue(6));
+								num4 = Conversions.ToDecimal(sqlDataReader.GetValue(9));
+								num6 = Conversions.ToDecimal(sqlDataReader.GetValue(10));
+								num7 = Conversions.ToDecimal(sqlDataReader.GetValue(11));
+								num9 = Conversions.ToInteger(sqlDataReader.GetValue(7));
+								num15 = decimal.Multiply(decimal.Multiply(num8, decimal.Divide(num4, 8m)), d);
+								if (Operators.CompareString(text2, "Y", TextCompare: false) != 0)
+								{
+									if (Operators.CompareString(text2, "N", TextCompare: false) == 0)
+									{
+										num2 = num15;
+										num3 = 0m;
+									}
+								}
+								else
+								{
+									num2 = 0m;
+									num3 = num15;
+								}
+								array[0] = intEmployeeCode;
+								array[1] = dblRefCode;
+								array[2] = num9;
+								array[3] = "PA";
+								array[4] = num8;
+								array[5] = text;
+								array[6] = num14;
+								array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+								array[8] = 0;
+								array[9] = 0;
+								array[10] = 0;
+								DataRow dataRow = dataTable.Rows.Find(array);
+								if (dataRow == null)
+								{
+									dataRow = dataTable.NewRow();
+									dataRow["employee_code"] = intEmployeeCode;
+									dataRow["ref_code"] = dblRefCode;
+									dataRow["period_month"] = num9;
+									dataRow["payroll_type"] = "PA";
+									dataRow["salary_rate"] = num8;
+									dataRow["salary_rate_type"] = text;
+									dataRow["day_type_code"] = num14;
+									dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+									dataRow["detail_code"] = 0;
+									dataRow["detail_name"] = "";
+									dataRow["hour_absent"] = 0;
+									dataRow["hour_attendance"] = num4;
+									dataRow["hour_tardiness"] = num6;
+									dataRow["hour_undertime"] = num7;
+									dataRow["remark"] = "";
+									dataRow["amount"] = num2;
+									dataRow["mwe_amount"] = num3;
+									dataRow["cola"] = 0;
+									dataRow["mwe_cola"] = 0;
+									dataRow["mwe"] = text2;
+									dataRow["trip_code"] = 0;
+									dataRow["trip_name"] = "";
+									dataRow["trip_type_code"] = 0;
+									dataRow["trip_type_name"] = "";
+									dataTable.Rows.Add(dataRow);
+								}
+								else
+								{
+									dataRow["hour_attendance"] = Operators.AddObject(dataRow["hour_attendance"], num4);
+									dataRow["hour_tardiness"] = Operators.AddObject(dataRow["hour_tardiness"], num6);
+									dataRow["hour_undertime"] = Operators.AddObject(dataRow["hour_undertime"], num7);
+									dataRow["amount"] = Operators.AddObject(dataRow["amount"], num2);
+									dataRow["mwe_amount"] = Operators.AddObject(dataRow["mwe_amount"], num3);
+								}
+							}
+							while (sqlDataReader.Read());
+						}
+						sqlDataReader.Close();
+					}
+					sqlConnection2.Close();
+				}
+				sqlCommand.CommandText = "SELECT ref_code, salary, salary_type, eemr, cola, mwe, benefit_code, Benefit.name, SUM(leave_hour) AS leave_hour FROM Off_Payroll_Leave INNER JOIN Benefit ON Off_Payroll_Leave.benefit_code = Benefit.code WHERE ref_code = " + Conversions.ToString(dblRefCode) + " AND leave_with_pay = 'Y' AND date_day BETWEEN '" + Conversions.ToString(dateTime) + "' AND '" + Conversions.ToString(dateTime2) + "' GROUP BY ref_code, salary, salary_type, eemr, cola, mwe, benefit_code, Benefit.name";
+				sqlDataReader = sqlCommand.ExecuteReader();
+				if (sqlDataReader.Read())
+				{
+					do
+					{
+						num8 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+						text = Conversions.ToString(sqlDataReader.GetValue(2));
+						d3 = Conversions.ToDecimal(sqlDataReader.GetValue(3));
+						Conversions.ToDecimal(sqlDataReader.GetValue(4));
+						text2 = Conversions.ToString(sqlDataReader.GetValue(5));
+						num10 = Conversions.ToInteger(sqlDataReader.GetValue(6));
+						text3 = Conversions.ToString(sqlDataReader.GetValue(7));
+						num11 = Conversions.ToDecimal(sqlDataReader.GetValue(8));
+						object value = sqlDataReader.GetValue(2);
+						if (Operators.ConditionalCompareObjectEqual(value, "M", TextCompare: false))
+						{
+							d2 = Conversions.ToDecimal(Strings.Format(decimal.Divide(decimal.Multiply(num8, 12m), d3), "#,###.##"));
+						}
+						else if (Operators.ConditionalCompareObjectEqual(value, "D", TextCompare: false))
+						{
+							d2 = num8;
+						}
+						if (Operators.CompareString(text2, "Y", TextCompare: false) != 0)
+						{
+							if (Operators.CompareString(text2, "N", TextCompare: false) == 0)
+							{
+								num2 = decimal.Multiply(d2, decimal.Divide(num11, 8m));
+								num3 = 0m;
+							}
+						}
+						else
+						{
+							num2 = 0m;
+							num3 = decimal.Multiply(d2, decimal.Divide(num11, 8m));
+						}
+						array[0] = intEmployeeCode;
+						array[1] = dblRefCode;
+						array[2] = num9;
+						array[3] = "PL";
+						array[4] = num8;
+						array[5] = text;
+						array[6] = 0;
+						array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+						array[8] = num10;
+						array[9] = 0;
+						array[10] = 0;
+						DataRow dataRow = dataTable.Rows.Find(array);
+						if (dataRow == null)
+						{
+							dataRow = dataTable.NewRow();
+							dataRow["employee_code"] = intEmployeeCode;
+							dataRow["ref_code"] = dblRefCode;
+							dataRow["period_month"] = num9;
+							dataRow["payroll_type"] = "PL";
+							dataRow["salary_rate"] = num8;
+							dataRow["salary_rate_type"] = text;
+							dataRow["day_type_code"] = 0;
+							dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+							dataRow["detail_code"] = num10;
+							dataRow["detail_name"] = text3;
+							dataRow["hour_absent"] = 0;
+							dataRow["hour_attendance"] = num11;
+							dataRow["hour_tardiness"] = 0;
+							dataRow["hour_undertime"] = 0;
+							dataRow["remark"] = "";
+							dataRow["amount"] = num2;
+							dataRow["mwe_amount"] = num3;
+							dataRow["cola"] = 0;
+							dataRow["mwe_cola"] = 0;
+							dataRow["mwe"] = text2;
+							dataRow["trip_code"] = 0;
+							dataRow["trip_name"] = "";
+							dataRow["trip_type_code"] = 0;
+							dataRow["trip_type_name"] = "";
+							dataTable.Rows.Add(dataRow);
+						}
+						else
+						{
+							dataRow["hour_attendance"] = Operators.AddObject(dataRow["hour_attendance"], num11);
+							dataRow["amount"] = Operators.AddObject(dataRow["amount"], num2);
+							dataRow["mwe_amount"] = Operators.AddObject(dataRow["mwe_amount"], num3);
+						}
+					}
+					while (sqlDataReader.Read());
+				}
+				sqlDataReader.Close();
+				sqlCommand.CommandText = "SELECT ref_code, salary, salary_type, eemr, cola, mwe, benefit_code, Benefit.name, SUM(leave_hour) AS leave_hour FROM Off_Payroll_Leave INNER JOIN Benefit ON Off_Payroll_Leave.benefit_code = Benefit.code WHERE ref_code = " + Conversions.ToString(dblRefCode) + " AND leave_with_pay = 'Y' AND de_minimis = 'Y' AND benefit_code = " + Conversions.ToString(1) + " AND date_day BETWEEN '" + Conversions.ToString(dateTime) + "' AND '" + Conversions.ToString(dateTime2) + "' GROUP BY ref_code, salary, salary_type, eemr, cola, mwe, benefit_code, Benefit.name";
+				sqlDataReader = sqlCommand.ExecuteReader();
+				if (sqlDataReader.Read())
+				{
+					do
+					{
+						num8 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+						text = Conversions.ToString(sqlDataReader.GetValue(2));
+						Conversions.ToDecimal(sqlDataReader.GetValue(4));
+						text2 = Conversions.ToString(sqlDataReader.GetValue(5));
+						num10 = Conversions.ToInteger(sqlDataReader.GetValue(6));
+						text3 = Conversions.ToString(sqlDataReader.GetValue(7));
+						num11 = Conversions.ToDecimal(sqlDataReader.GetValue(8));
+						object value2 = sqlDataReader.GetValue(2);
+						if (Operators.ConditionalCompareObjectEqual(value2, "M", TextCompare: false))
+						{
+							d2 = Conversions.ToDecimal(Strings.Format(decimal.Divide(decimal.Multiply(num8, 12m), d3), "#,###.##"));
+						}
+						else if (Operators.ConditionalCompareObjectEqual(value2, "D", TextCompare: false))
+						{
+							d2 = num8;
+						}
+						if (Operators.CompareString(text2, "Y", TextCompare: false) != 0)
+						{
+							if (Operators.CompareString(text2, "N", TextCompare: false) == 0)
+							{
+								num2 = decimal.Multiply(d2, decimal.Divide(num11, 8m));
+								num3 = 0m;
+							}
+						}
+						else
+						{
+							num2 = 0m;
+							num3 = decimal.Multiply(d2, decimal.Divide(num11, 8m));
+						}
+						array[0] = intEmployeeCode;
+						array[1] = dblRefCode;
+						array[2] = num9;
+						array[3] = "PLD";
+						array[4] = num8;
+						array[5] = text;
+						array[6] = 0;
+						array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+						array[8] = num10;
+						array[9] = 0;
+						array[10] = 0;
+						DataRow dataRow = dataTable.Rows.Find(array);
+						if (dataRow == null)
+						{
+							dataRow = dataTable.NewRow();
+							dataRow["employee_code"] = intEmployeeCode;
+							dataRow["ref_code"] = dblRefCode;
+							dataRow["period_month"] = num9;
+							dataRow["payroll_type"] = "PLD";
+							dataRow["salary_rate"] = num8;
+							dataRow["salary_rate_type"] = text;
+							dataRow["day_type_code"] = 0;
+							dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+							dataRow["detail_code"] = num10;
+							dataRow["detail_name"] = text3;
+							dataRow["hour_absent"] = 0;
+							dataRow["hour_attendance"] = num11;
+							dataRow["hour_tardiness"] = 0;
+							dataRow["hour_undertime"] = 0;
+							dataRow["remark"] = "";
+							dataRow["amount"] = num2;
+							dataRow["mwe_amount"] = num3;
+							dataRow["cola"] = 0;
+							dataRow["mwe_cola"] = 0;
+							dataRow["mwe"] = text2;
+							dataRow["trip_code"] = 0;
+							dataRow["trip_name"] = "";
+							dataRow["trip_type_code"] = 0;
+							dataRow["trip_type_name"] = "";
+							dataTable.Rows.Add(dataRow);
+						}
+						else
+						{
+							dataRow["hour_attendance"] = Operators.AddObject(dataRow["hour_attendance"], num11);
+							dataRow["amount"] = Operators.AddObject(dataRow["amount"], num2);
+							dataRow["mwe_amount"] = Operators.AddObject(dataRow["mwe_amount"], num3);
+						}
+					}
+					while (sqlDataReader.Read());
+				}
+				sqlDataReader.Close();
+				sqlConnection3.Close();
+				num17++;
+			}
+			while (num17 <= 1);
+			sqlCommand.CommandText = "SELECT ref_code, SUM(cola_amount) AS cola_amount, SUM(mwecola_amount) AS  mwecola_amount FROM ( SELECT ref_code, cola, mwe, CASE mwe WHEN 'N' THEN CASE WHEN present > 0 THEN cola ELSE 0 END ELSE 0 END AS cola_amount, CASE mwe WHEN 'Y' THEN CASE WHEN present > 0 THEN cola ELSE 0 END ELSE 0 END AS mwecola_amount FROM ( SELECT ref_code, date_day, cola, mwe, SUM([absent]) AS [absent], SUM(present) AS present FROM Off_Payroll_Attendance WHERE day_type_code NOT IN (3, 4, 7, 17, 19, 20, 23, 33, 37, 6, 8, 22, 24, 34, 38) AND ref_code = " + Conversions.ToString(dblRefCode) + " GROUP BY ref_code, date_day, cola, mwe  ) AS Payroll_ECOLA) AS Payroll_ECOLA GROUP BY ref_code";
+			sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				array[0] = intEmployeeCode;
+				array[1] = dblRefCode;
+				array[2] = num9;
+				array[3] = "PAE";
+				array[4] = 0;
+				array[5] = "";
+				array[6] = 0;
+				array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+				array[8] = 0;
+				array[9] = 0;
+				array[10] = 0;
+				num12 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+				num13 = Conversions.ToDecimal(sqlDataReader.GetValue(2));
+				DataRow dataRow = dataTable.Rows.Find(array);
+				if (dataRow == null)
+				{
+					dataRow = dataTable.NewRow();
+					dataRow["employee_code"] = intEmployeeCode;
+					dataRow["ref_code"] = dblRefCode;
+					dataRow["period_month"] = num9;
+					dataRow["payroll_type"] = "PAE";
+					dataRow["salary_rate"] = 0;
+					dataRow["salary_rate_type"] = "";
+					dataRow["day_type_code"] = 0;
+					dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+					dataRow["detail_code"] = 0;
+					dataRow["detail_name"] = "Ecola";
+					dataRow["hour_absent"] = 0;
+					dataRow["hour_attendance"] = 0;
+					dataRow["hour_tardiness"] = 0;
+					dataRow["hour_undertime"] = 0;
+					dataRow["remark"] = "";
+					dataRow["amount"] = 0;
+					dataRow["mwe_amount"] = 0;
+					dataRow["cola"] = num12;
+					dataRow["mwe_cola"] = num13;
+					dataRow["mwe"] = "";
+					dataRow["trip_code"] = 0;
+					dataRow["trip_name"] = "";
+					dataRow["trip_type_code"] = 0;
+					dataRow["trip_type_name"] = "";
+					dataTable.Rows.Add(dataRow);
+				}
+				else
+				{
+					dataRow["cola"] = Operators.AddObject(dataRow["cola"], num12);
+					dataRow["mwe_cola"] = Operators.AddObject(dataRow["mwe_cola"], num13);
+				}
+			}
+			sqlDataReader.Close();
+			string[] array2 = new string[3] { "4, 20, 33, 37", "7, 23, 6, 22, 34, 38", "8, 24" };
+			string[] array3 = new string[3] { "", "* 2", "* 3" };
+			int num19 = 0;
+			do
+			{
+				sqlCommand.CommandText = "SELECT ref_code, SUM(cola_amount) AS cola_amount, SUM(mwecola_amount) AS  mwecola_amount FROM ( SELECT ref_code, day_type_code, cola, mwe, CASE mwe WHEN 'N' THEN CASE WHEN present > 0 THEN cola " + array3[num19] + " ELSE 0 END ELSE 0 END AS cola_amount, CASE mwe WHEN 'Y' THEN CASE WHEN present > 0 THEN cola " + array3[num19] + " ELSE 0 END ELSE 0 END AS mwecola_amount FROM ( SELECT ref_code, date_day, day_type_code, cola, mwe, SUM([absent]) AS [absent], SUM(present) AS present FROM Off_Payroll_Attendance WHERE day_type_code IN (" + array2[num19] + ") AND ref_code = " + Conversions.ToString(dblRefCode) + " GROUP BY ref_code, date_day, day_type_code, cola, mwe  ) AS Payroll_ECOLA) AS Payroll_ECOLA GROUP BY ref_code";
+				sqlDataReader = sqlCommand.ExecuteReader();
+				if (sqlDataReader.Read())
+				{
+					array[0] = intEmployeeCode;
+					array[1] = dblRefCode;
+					array[2] = num9;
+					array[3] = "PAE";
+					array[4] = 0;
+					array[5] = "";
+					array[6] = 0;
+					array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+					array[8] = 0;
+					array[9] = 0;
+					array[10] = 0;
+					num12 = Conversions.ToDecimal(sqlDataReader.GetValue(1));
+					num13 = Conversions.ToDecimal(sqlDataReader.GetValue(2));
+					DataRow dataRow = dataTable.Rows.Find(array);
+					if (dataRow == null)
+					{
+						dataRow = dataTable.NewRow();
+						dataRow["employee_code"] = intEmployeeCode;
+						dataRow["ref_code"] = dblRefCode;
+						dataRow["period_month"] = num9;
+						dataRow["payroll_type"] = "PAE";
+						dataRow["salary_rate"] = 0;
+						dataRow["salary_rate_type"] = "";
+						dataRow["day_type_code"] = 0;
+						dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+						dataRow["detail_code"] = 0;
+						dataRow["detail_name"] = "Cola";
+						dataRow["hour_absent"] = 0;
+						dataRow["hour_attendance"] = 0;
+						dataRow["hour_tardiness"] = 0;
+						dataRow["hour_undertime"] = 0;
+						dataRow["remark"] = "";
+						dataRow["amount"] = 0;
+						dataRow["mwe_amount"] = 0;
+						dataRow["cola"] = num12;
+						dataRow["mwe_cola"] = num13;
+						dataRow["mwe"] = "";
+						dataRow["trip_code"] = 0;
+						dataRow["trip_name"] = "";
+						dataRow["trip_type_code"] = 0;
+						dataRow["trip_type_name"] = "";
+						dataTable.Rows.Add(dataRow);
+					}
+					else
+					{
+						dataRow["cola"] = Operators.AddObject(dataRow["cola"], num12);
+						dataRow["mwe_cola"] = Operators.AddObject(dataRow["mwe_cola"], num13);
+					}
+				}
+				sqlDataReader.Close();
+				num19++;
+			}
+			while (num19 <= 2);
+			sqlConnection.Close();
+		}
+	}
+
+	private void ComputePayrollOther(double dblRefCode, int intEmployeeCode, string strName, DateTime datBeginCoverage, DateTime datEndCoverage, string strTableMode, string strDeMinimisMode)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		SqlConnection sqlConnection2 = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand2 = new SqlCommand();
+		object[] array = new object[11];
+		object[] array2 = new object[4];
+		string text = "";
+		int num = 0;
+		int num2 = 0;
+		blnPass = true;
+		DataTable dataTable = ((Operators.CompareString(strTableMode, "MONTH", TextCompare: false) != 0) ? myMonthDSGrid.Tables["RPPayrollAnnual"] : myMonthDSGrid.Tables["RPPayroll"]);
+		string[] array3 = new string[8] { "Off_Payroll_Adjustment", "Off_Payroll_DeMinimis_Benefit", "Off_Payroll_Insurance", "Off_Payroll_Other_Benefit", "Off_Payroll_Other_Form_Compensation", "Off_Payroll_Loan", "Off_Payroll_Loan", "Off_Payroll_Loan" };
+		string[] array4 = new string[8] { "Adjustment", "Benefit", "Benefit", "Benefit", "Other_Form_Compensation", "Company_Loan", "Pagibig_Loan", "SSS_Loan" };
+		string[] array5 = new string[8] { "adjustment_code", "benefit_code", "benefit_code", "benefit_code", "other_form_compensation_code", "C", "P", "S" };
+		string[] array6 = new string[8] { "Off_Payroll_Adjustment.remark", "'' AS remark", "'' AS remark", "'' AS remark", "'' AS remark", "Company Loan", "Pagibig Loan", "SSS Loan" };
+		string[] array7 = new string[8] { "A", "D", "I", "B", "F", "LC", "LP", "LS" };
+		string[] array8 = new string[8]
+		{
+			Conversions.ToString(0),
+			Conversions.ToString(0),
+			Conversions.ToString(0),
+			Conversions.ToString(0),
+			Conversions.ToString(0),
+			Conversions.ToString(1),
+			Conversions.ToString(2),
+			Conversions.ToString(3)
+		};
+		string[] array9 = new string[7]
+		{
+			" AND NOT (adjustment_code = " + Conversions.ToString(3) + " OR adjustment_code = " + Conversions.ToString(4) + " OR adjustment_code = " + Conversions.ToString(6) + " OR adjustment_code = " + Conversions.ToString(7) + ") ",
+			"",
+			"",
+			"",
+			"",
+			"",
+			""
+		};
+		num = ((!optIncludeAdjustment.Checked) ? 1 : 0);
+		sqlCommand.Connection = sqlConnection;
+		sqlConnection.Open();
+		sqlCommand.CommandText = "SELECT * FROM (SELECT employee_code, [date] AS from_date, CASE WHEN LEAD ([date]) OVER (PARTITION BY employee_code ORDER BY [date]) IS NULL THEN '12/31/9999' ELSE DATEADD(DAY, -1, LEAD ([date]) OVER (PARTITION BY employee_code ORDER BY [date])) END  AS to_date, mwe, [type] FROM Employee_Salary_Rate) AS Employee_Salary_Rate WHERE '" + Conversions.ToString(datBeginCoverage) + "' <= to_date AND '" + Conversions.ToString(datEndCoverage) + "' >= from_date AND employee_code = " + Conversions.ToString(intEmployeeCode);
+		SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+		checked
+		{
+			if (sqlDataReader.Read())
+			{
+				do
+				{
+					DateTime dateTime;
+					DateTime dateTime2;
+					if (Operators.ConditionalCompareObjectLess(sqlDataReader.GetValue(1), datBeginCoverage, TextCompare: false))
+					{
+						dateTime = datBeginCoverage;
+						dateTime2 = ((!Operators.ConditionalCompareObjectGreater(sqlDataReader.GetValue(2), datEndCoverage, TextCompare: false)) ? Conversions.ToDate(sqlDataReader.GetValue(2)) : datEndCoverage);
+					}
+					else if (Operators.ConditionalCompareObjectGreater(sqlDataReader.GetValue(2), datEndCoverage, TextCompare: false))
+					{
+						dateTime = Conversions.ToDate(sqlDataReader.GetValue(1));
+						dateTime2 = datEndCoverage;
+					}
+					else
+					{
+						dateTime = Conversions.ToDate(sqlDataReader.GetValue(1));
+						dateTime2 = Conversions.ToDate(sqlDataReader.GetValue(2));
+					}
+					text = Conversions.ToString(sqlDataReader.GetValue(3));
+					sqlConnection2.Open();
+					sqlCommand2.Connection = sqlConnection2;
+					for (int i = num; i <= 4; i++)
+					{
+						sqlCommand2.CommandText = "SELECT " + array3[i] + ".ref_code, " + array5[i] + ", " + array4[i] + ".name AS name, period_month, SUM(amount) AS amount FROM " + array3[i] + " INNER JOIN " + array4[i] + " ON " + array3[i] + "." + array5[i] + " = " + array4[i] + ".code INNER JOIN Off_Payroll ON " + array3[i] + ".ref_code = Off_Payroll.ref_code WHERE date_day BETWEEN '" + Strings.Format(dateTime, "MM/dd/yyyy") + "' AND '" + Strings.Format(dateTime2, "MM/dd/yyyy") + "' AND " + array3[i] + ".ref_code = " + Conversions.ToString(dblRefCode) + array9[i] + " GROUP BY " + array3[i] + ".ref_code, " + array3[i] + "." + array5[i] + ", " + array4[i] + ".name, period_month";
+						SqlDataReader sqlDataReader2 = sqlCommand2.ExecuteReader();
+						if (sqlDataReader2.Read())
+						{
+							do
+							{
+								num2 = Conversions.ToInteger(sqlDataReader2.GetValue(3));
+								array[0] = intEmployeeCode;
+								array[1] = dblRefCode;
+								array[2] = num2;
+								array[3] = array7[i];
+								array[4] = 0;
+								array[5] = "";
+								array[6] = 0;
+								array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+								array[8] = RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(1));
+								array[9] = 0;
+								array[10] = 0;
+								DataRow dataRow = dataTable.Rows.Find(array);
+								if (dataRow == null)
+								{
+									dataRow = dataTable.NewRow();
+									dataRow["employee_code"] = intEmployeeCode;
+									dataRow["ref_code"] = dblRefCode;
+									dataRow["period_month"] = num2;
+									dataRow["payroll_type"] = array7[i];
+									dataRow["salary_rate"] = 0;
+									dataRow["salary_rate_type"] = "";
+									dataRow["day_type_code"] = 0;
+									dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+									dataRow["detail_code"] = RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(1));
+									dataRow["detail_name"] = RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(2));
+									dataRow["hour_absent"] = 0;
+									dataRow["hour_attendance"] = 0;
+									dataRow["remark"] = "";
+									if (Operators.CompareString(text, "Y", TextCompare: false) != 0)
+									{
+										if (Operators.CompareString(text, "N", TextCompare: false) == 0)
+										{
+											dataRow["amount"] = RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(4));
+											dataRow["mwe_amount"] = 0;
+										}
+									}
+									else
+									{
+										dataRow["amount"] = 0;
+										dataRow["mwe_amount"] = RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(4));
+									}
+									dataRow["cola"] = 0;
+									dataRow["mwe_cola"] = 0;
+									dataRow["mwe"] = text;
+									dataRow["trip_code"] = 0;
+									dataRow["trip_name"] = "";
+									dataRow["trip_type_code"] = 0;
+									dataRow["trip_type_name"] = "";
+									dataTable.Rows.Add(dataRow);
+								}
+								else if (Operators.CompareString(text, "Y", TextCompare: false) != 0)
+								{
+									if (Operators.CompareString(text, "N", TextCompare: false) == 0)
+									{
+										dataRow["amount"] = Operators.AddObject(dataRow["amount"], sqlDataReader2.GetValue(4));
+									}
+								}
+								else
+								{
+									dataRow["mwe_amount"] = Operators.AddObject(dataRow["mwe_amount"], sqlDataReader2.GetValue(4));
+								}
+							}
+							while (sqlDataReader2.Read());
+						}
+						sqlDataReader2.Close();
+					}
+					sqlConnection2.Close();
+				}
+				while (sqlDataReader.Read());
+			}
+			sqlDataReader.Close();
+			num = ((!optIncludeAdjustment.Checked) ? 6 : 5);
+			for (int j = num; j <= 7; j++)
+			{
+				sqlCommand.CommandText = "SELECT " + array3[j] + ".ref_code, period_month, SUM(amount) AS amount FROM " + array3[j] + " INNER JOIN " + array4[j] + " ON " + array3[j] + ".form_no = " + array4[j] + ".form_no INNER JOIN Off_Payroll ON " + array3[j] + ".ref_code = Off_Payroll.ref_code WHERE " + array3[j] + ".loan_type = '" + array5[j] + "' AND " + array3[j] + ".ref_code = " + Conversions.ToString(dblRefCode) + " GROUP BY " + array3[j] + ".ref_code, period_month";
+				sqlDataReader = sqlCommand.ExecuteReader();
+				if (sqlDataReader.Read())
+				{
+					do
+					{
+						num2 = Conversions.ToInteger(sqlDataReader.GetValue(1));
+						array[0] = intEmployeeCode;
+						array[1] = dblRefCode;
+						array[2] = num2;
+						array[3] = array7[j];
+						array[4] = 0;
+						array[5] = "";
+						array[6] = 0;
+						array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+						array[8] = array8[j];
+						array[9] = 0;
+						array[10] = 0;
+						DataRow dataRow = dataTable.Rows.Find(array);
+						if (dataRow == null)
+						{
+							dataRow = dataTable.NewRow();
+							dataRow["employee_code"] = intEmployeeCode;
+							dataRow["ref_code"] = dblRefCode;
+							dataRow["period_month"] = num2;
+							dataRow["payroll_type"] = array7[j];
+							dataRow["salary_rate"] = 0;
+							dataRow["salary_rate_type"] = "";
+							dataRow["day_type_code"] = 0;
+							dataRow["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+							dataRow["detail_code"] = array8[j];
+							dataRow["detail_name"] = array6[j];
+							dataRow["hour_absent"] = 0;
+							dataRow["hour_attendance"] = 0;
+							dataRow["remark"] = "";
+							dataRow["amount"] = RuntimeHelpers.GetObjectValue(sqlDataReader.GetValue(2));
+							dataRow["mwe_amount"] = 0;
+							dataRow["cola"] = 0;
+							dataRow["mwe_cola"] = 0;
+							dataRow["mwe"] = "";
+							dataRow["trip_code"] = 0;
+							dataRow["trip_name"] = "";
+							dataRow["trip_type_code"] = 0;
+							dataRow["trip_type_name"] = "";
+							dataTable.Rows.Add(dataRow);
+							continue;
+						}
+						modMessages.ItemInError();
+						return;
+					}
+					while (sqlDataReader.Read());
+				}
+				sqlDataReader.Close();
+			}
+			if (Operators.CompareString(strDeMinimisMode, "YES", TextCompare: false) == 0)
+			{
+				dataTable = myMonthDSGrid.Tables["RPPayrollDeMinimis"];
+				sqlCommand.CommandText = "SELECT * FROM (SELECT employee_code, [date] AS from_date, CASE WHEN LEAD ([date]) OVER (PARTITION BY employee_code ORDER BY [date]) IS NULL THEN '12/31/9999' ELSE DATEADD(DAY, -1, LEAD ([date]) OVER (PARTITION BY employee_code ORDER BY [date])) END  AS to_date, mwe, [type] FROM Employee_Salary_Rate) AS Employee_Salary_Rate WHERE '" + Conversions.ToString(datBeginCoverage) + "' <= to_date AND '" + Conversions.ToString(datEndCoverage) + "' >= from_date AND employee_code = " + Conversions.ToString(intEmployeeCode);
+				sqlDataReader = sqlCommand.ExecuteReader();
+				if (sqlDataReader.Read())
+				{
+					do
+					{
+						DateTime dateTime;
+						DateTime dateTime2;
+						if (Operators.ConditionalCompareObjectLess(sqlDataReader.GetValue(1), datBeginCoverage, TextCompare: false))
+						{
+							dateTime = datBeginCoverage;
+							dateTime2 = Conversions.ToDate(sqlDataReader.GetValue(2));
+						}
+						else if (Operators.ConditionalCompareObjectGreater(sqlDataReader.GetValue(2), datEndCoverage, TextCompare: false))
+						{
+							dateTime = Conversions.ToDate(sqlDataReader.GetValue(1));
+							dateTime2 = datEndCoverage;
+						}
+						else
+						{
+							dateTime = Conversions.ToDate(sqlDataReader.GetValue(1));
+							dateTime2 = Conversions.ToDate(sqlDataReader.GetValue(2));
+						}
+						text = Conversions.ToString(sqlDataReader.GetValue(3));
+						sqlConnection2.Open();
+						sqlCommand2.Connection = sqlConnection2;
+						sqlCommand2.CommandText = "SELECT ref_code, benefit_code, Off_Payroll_DeMinimis_Benefit.date_day, Benefit.name AS name, (SELECT TOP 1 Table_Benefit_Detail.period FROM Table_Benefit INNER JOIN Table_Benefit_Detail ON Table_Benefit.code = Table_Benefit_Detail.ref_code WHERE Table_Benefit_Detail.benefit_code = Benefit.code ORDER BY [date] DESC) AS pay_period,  (SELECT TOP 1 Table_Benefit_Detail.amount FROM Table_Benefit INNER JOIN Table_Benefit_Detail ON Table_Benefit.code = Table_Benefit_Detail.ref_code WHERE Table_Benefit_Detail.benefit_code = Benefit.code ORDER BY [date] DESC) AS max_amount,  amount FROM Benefit INNER JOIN Off_Payroll_DeMinimis_Benefit ON Off_Payroll_DeMinimis_Benefit.benefit_code = Benefit.code  WHERE date_day BETWEEN '" + Strings.Format(dateTime, "MM/dd/yyyy") + "' AND '" + Strings.Format(dateTime2, "MM/dd/yyyy") + "' AND Off_Payroll_DeMinimis_Benefit.ref_code = " + Conversions.ToString(dblRefCode);
+						SqlDataReader sqlDataReader2 = sqlCommand2.ExecuteReader();
+						if (sqlDataReader2.Read())
+						{
+							do
+							{
+								array2[0] = intEmployeeCode;
+								array2[1] = dblRefCode;
+								array2[2] = RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(1));
+								array2[3] = Strings.Format(RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(2)), "MM/dd/yyyy");
+								DataRow dataRow = dataTable.Rows.Find(array2);
+								if (dataRow == null)
+								{
+									dataRow = dataTable.NewRow();
+									dataRow["employee_code"] = intEmployeeCode;
+									dataRow["ref_code"] = dblRefCode;
+									dataRow["benefit_code"] = RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(1));
+									dataRow["date"] = Strings.Format(RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(2)), "MM/dd/yyyy");
+									dataRow["benefit_name"] = RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(3));
+									if (Information.IsDBNull(RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(4))))
+									{
+										dataRow["pay_period"] = "";
+										dataRow["max_amount"] = 0;
+									}
+									else
+									{
+										dataRow["pay_period"] = Strings.Trim(Conversions.ToString(sqlDataReader2.GetValue(4)));
+										dataRow["max_amount"] = RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(5));
+									}
+									if (Operators.CompareString(text, "Y", TextCompare: false) != 0)
+									{
+										if (Operators.CompareString(text, "N", TextCompare: false) == 0)
+										{
+											dataRow["amount"] = RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(6));
+											dataRow["mwe_amount"] = 0;
+										}
+									}
+									else
+									{
+										dataRow["amount"] = 0;
+										dataRow["mwe_amount"] = RuntimeHelpers.GetObjectValue(sqlDataReader2.GetValue(6));
+									}
+									dataTable.Rows.Add(dataRow);
+								}
+								else if (Operators.CompareString(text, "Y", TextCompare: false) != 0)
+								{
+									if (Operators.CompareString(text, "N", TextCompare: false) == 0)
+									{
+										dataRow["amount"] = Operators.AddObject(dataRow["amount"], sqlDataReader2.GetValue(6));
+									}
+								}
+								else
+								{
+									dataRow["mwe_amount"] = Operators.AddObject(dataRow["mwe_amount"], sqlDataReader2.GetValue(6));
+								}
+							}
+							while (sqlDataReader2.Read());
+						}
+						sqlDataReader2.Close();
+						sqlConnection2.Close();
+					}
+					while (sqlDataReader.Read());
+				}
+				sqlDataReader.Close();
+			}
+			sqlConnection.Close();
+		}
+	}
+
+	private void ComputeTrip(double dblRefCode, int intEmployeeCode, string strName, DateTime datBeginCoverage, DateTime datEndCoverage, string strTableMode)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		object[] array = new object[11];
+		object[] array2 = new object[8];
+		int num = 0;
+		string text = "";
+		int num2 = 0;
+		int num3 = 0;
+		string text2 = "";
+		decimal num4 = 0m;
+		decimal num5 = 0m;
+		decimal num6 = 0m;
+		decimal num7 = 0m;
+		string text3 = "";
+		decimal num8 = 0m;
+		decimal num9 = 0m;
+		decimal num10 = 0m;
+		decimal num11 = 0m;
+		decimal num12 = 0m;
+		int num13 = 0;
+		int num14 = 0;
+		bool flag = false;
+		string text4 = "";
+		string text5 = "";
+		int num15 = 0;
+		int num16 = 0;
+		string companyPeriodSchedule = modFunctions.GetCompanyPeriodSchedule();
+		sqlCommand.Connection = sqlConnection;
+		sqlConnection.Open();
+		blnPass = true;
+		DataTable dataTable = myMonthDSGrid.Tables["RPPayrollTrip"];
+		int num17 = 0;
+		checked
+		{
+			int intDayRateCounter = default;
+			int intMonthRateCounter = default;
+			do
+			{
+				DateTime dateTime;
+				DateTime dateTime2;
+				if (num17 == 0)
+				{
+					if (Operators.CompareString(companyPeriodSchedule, "R", TextCompare: false) == 0)
+					{
+						dateTime = datBeginCoverage;
+						dateTime2 = datBeginCoverage.AddDays(14.0);
+					}
+					else
+					{
+						dateTime = datBeginCoverage;
+						dateTime2 = datEndCoverage.AddDays(-15.0);
+					}
+					CheckComputeType(intEmployeeCode, dateTime, dateTime2, ref intDayRateCounter, ref intMonthRateCounter);
+				}
+				else
+				{
+					if (Operators.CompareString(companyPeriodSchedule, "R", TextCompare: false) == 0)
+					{
+						dateTime = datBeginCoverage.AddDays(15.0);
+						dateTime2 = datEndCoverage;
+					}
+					else
+					{
+						dateTime = datEndCoverage.AddDays(-14.0);
+						dateTime2 = datEndCoverage;
+					}
+					CheckComputeType(intEmployeeCode, dateTime, dateTime2, ref intDayRateCounter, ref intMonthRateCounter);
+				}
+				sqlCommand.CommandText = "SELECT Off_Payroll_Trip.ref_code, period_month, date_day, ROW_NUMBER() OVER (PARTITION BY Off_Payroll_Trip.ref_code,  period_month, date_day ORDER BY salary DESC) AS ranking_code, trip_code, Trip_Type_Rate.alias AS trip_name, destination_code, trip_type_code, Trip_Type.name AS trip_type_name, salary, eemr, cola, mwe, no_work FROM Off_Payroll_Trip INNER JOIN Payroll ON Off_Payroll_Trip.ref_code = Payroll.ref_code INNER JOIN Trip_Type_Rate ON Off_Payroll_Trip.trip_code = Trip_Type_Rate.code INNER JOIN Trip_Type ON Off_Payroll_Trip.trip_type_code = Trip_Type.code WHERE Off_Payroll_Trip.trip_type_code <> 1 AND Off_Payroll_Trip.ref_code = " + Conversions.ToString(dblRefCode) + " AND date_day BETWEEN '" + Conversions.ToString(dateTime) + "' AND '" + Conversions.ToString(dateTime2) + "'";
+				SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+				if (sqlDataReader.Read())
+				{
+					do
+					{
+						num15 = Conversions.ToInteger(sqlDataReader.GetValue(1));
+						DateTime dateTime3 = Conversions.ToDate(sqlDataReader.GetValue(2));
+						int num18 = Conversions.ToInteger(sqlDataReader.GetValue(3));
+						num = Conversions.ToInteger(sqlDataReader.GetValue(4));
+						text = Conversions.ToString(sqlDataReader.GetValue(5));
+						num2 = Conversions.ToInteger(sqlDataReader.GetValue(6));
+						num3 = Conversions.ToInteger(sqlDataReader.GetValue(7));
+						text2 = Conversions.ToString(sqlDataReader.GetValue(8));
+						num10 = Conversions.ToDecimal(sqlDataReader.GetValue(9));
+						num6 = Conversions.ToDecimal(sqlDataReader.GetValue(10));
+						num7 = Conversions.ToDecimal(sqlDataReader.GetValue(11));
+						text3 = Conversions.ToString(sqlDataReader.GetValue(12));
+						num8 = Conversions.ToDecimal(sqlDataReader.GetValue(13));
+						if (num18 == 1)
+						{
+							num11 = decimal.Subtract(num8, 1m);
+							if (decimal.Compare(num11, 0m) > 0)
+							{
+								num8 = decimal.Subtract(num8, num11);
+							}
+							num13 = 1;
+							num14 = 2;
+						}
+						else
+						{
+							num13 = 3;
+							num14 = 3;
+						}
+						int num19 = num13;
+						int num20 = num14;
+						for (int i = num19; i <= num20; i++)
+						{
+							switch (i)
+							{
+							case 1:
+								num12 = num8;
+								text4 = "Y";
+								break;
+							case 2:
+								num12 = num11;
+								text4 = "N";
+								break;
+							case 3:
+								num12 = num8;
+								text4 = "N";
+								break;
+							}
+							if (decimal.Compare(num12, 0m) > 0)
+							{
+								array2[0] = intEmployeeCode;
+								array2[1] = dblRefCode;
+								array2[2] = num15;
+								array2[3] = Strings.Format(dateTime3, "MM/dd/yyyy");
+								array2[4] = num;
+								array2[5] = num2;
+								array2[6] = num3;
+								array2[7] = text4;
+								DataRow dataRow = dataTable.Rows.Find(array2);
+								if (dataRow == null)
+								{
+									dataRow = dataTable.NewRow();
+									dataRow["employee_code"] = intEmployeeCode;
+									dataRow["ref_code"] = dblRefCode;
+									dataRow["period_month"] = num15;
+									dataRow["date_day"] = Strings.Format(dateTime3, "MM/dd/yyyy");
+									dataRow["trip_code"] = num;
+									dataRow["trip_name"] = text;
+									dataRow["destination_code"] = num2;
+									dataRow["trip_type_code"] = num3;
+									dataRow["trip_type_name"] = text2;
+									dataRow["basic_mode"] = text4;
+									dataRow["salary"] = num10;
+									dataRow["eemr"] = num6;
+									dataRow["cola"] = num7;
+									dataRow["mwe"] = text3;
+									dataRow["no_work"] = num12;
+									dataRow["present"] = 0;
+									dataTable.Rows.Add(dataRow);
+								}
+								else
+								{
+									dataRow["no_work"] = Operators.AddObject(dataRow["no_work"], num12);
+								}
+							}
+						}
+					}
+					while (sqlDataReader.Read());
+				}
+				sqlDataReader.Close();
+				sqlCommand.CommandText = "SELECT Off_Payroll_Trip.ref_code, period_month, date_day, ROW_NUMBER() OVER (PARTITION BY Off_Payroll_Trip.ref_code,  period_month, date_day ORDER BY salary DESC) AS ranking_code, trip_code, Trip_Type_Rate.alias AS trip_name, destination_code, trip_type_code, Trip_Type.name AS trip_type_name, salary, eemr, cola, mwe, present FROM Off_Payroll_Trip INNER JOIN Payroll ON Off_Payroll_Trip.ref_code = Payroll.ref_code INNER JOIN Trip_Type_Rate ON Off_Payroll_Trip.trip_code = Trip_Type_Rate.code INNER JOIN Trip_Type ON Off_Payroll_Trip.trip_type_code = Trip_Type.code WHERE Off_Payroll_Trip.trip_type_code = 1 AND Off_Payroll_Trip.ref_code = " + Conversions.ToString(dblRefCode) + " AND date_day BETWEEN '" + Conversions.ToString(dateTime) + "' AND '" + Conversions.ToString(dateTime2) + "'";
+				sqlDataReader = sqlCommand.ExecuteReader();
+				if (sqlDataReader.Read())
+				{
+					do
+					{
+						num15 = Conversions.ToInteger(sqlDataReader.GetValue(1));
+						DateTime dateTime3 = Conversions.ToDate(sqlDataReader.GetValue(2));
+						Conversions.ToInteger(sqlDataReader.GetValue(3));
+						num = Conversions.ToInteger(sqlDataReader.GetValue(4));
+						text = Conversions.ToString(sqlDataReader.GetValue(5));
+						num2 = Conversions.ToInteger(sqlDataReader.GetValue(6));
+						num3 = Conversions.ToInteger(sqlDataReader.GetValue(7));
+						text2 = Conversions.ToString(sqlDataReader.GetValue(8));
+						num10 = Conversions.ToDecimal(sqlDataReader.GetValue(9));
+						num6 = Conversions.ToDecimal(sqlDataReader.GetValue(10));
+						num7 = Conversions.ToDecimal(sqlDataReader.GetValue(11));
+						text3 = Conversions.ToString(sqlDataReader.GetValue(12));
+						num9 = Conversions.ToDecimal(sqlDataReader.GetValue(13));
+						flag = false;
+						dataTable = myMonthDSGrid.Tables["RPPayrollTrip"];
+						DataRow[] array3 = dataTable.Select("employee_code = " + Conversions.ToString(intEmployeeCode) + " AND ref_code = " + Conversions.ToString(dblRefCode) + " AND period_month = " + Conversions.ToString(num15) + " AND date_day = '" + Strings.Format(dateTime3, "MM/dd/yyyy") + "' AND basic_mode = 'Y'");
+						int num21 = 0;
+						DataRow dataRow;
+						if (num21 < array3.Length)
+						{
+							dataRow = array3[num21];
+							dataRow["date_day"] = RuntimeHelpers.GetObjectValue(dataRow["date_day"]);
+							flag = true;
+						}
+						text4 = ((!flag) ? "Y" : "N");
+						array2[0] = intEmployeeCode;
+						array2[1] = dblRefCode;
+						array2[2] = num15;
+						array2[3] = Strings.Format(dateTime3, "MM/dd/yyyy");
+						array2[4] = num;
+						array2[5] = num2;
+						array2[6] = num3;
+						array2[7] = text4;
+						dataRow = dataTable.Rows.Find(array2);
+						if (dataRow == null)
+						{
+							dataRow = dataTable.NewRow();
+							dataRow["employee_code"] = intEmployeeCode;
+							dataRow["ref_code"] = dblRefCode;
+							dataRow["period_month"] = num15;
+							dataRow["date_day"] = Strings.Format(dateTime3, "MM/dd/yyyy");
+							dataRow["trip_code"] = num;
+							dataRow["trip_name"] = text;
+							dataRow["destination_code"] = num2;
+							dataRow["trip_type_code"] = num3;
+							dataRow["trip_type_name"] = text2;
+							dataRow["basic_mode"] = text4;
+							dataRow["salary"] = num10;
+							dataRow["eemr"] = num6;
+							dataRow["cola"] = num7;
+							dataRow["mwe"] = text3;
+							dataRow["no_work"] = 0;
+							dataRow["present"] = num9;
+							dataTable.Rows.Add(dataRow);
+						}
+						else
+						{
+							dataRow["present"] = Operators.AddObject(dataRow["present"], num9);
+						}
+					}
+					while (sqlDataReader.Read());
+				}
+				sqlDataReader.Close();
+				num17++;
+			}
+			while (num17 <= 1);
+			DataTable dataTable2 = ((Operators.CompareString(strTableMode, "MONTH", TextCompare: false) != 0) ? myMonthDSGrid.Tables["RPPayrollAnnual"] : myMonthDSGrid.Tables["RPPayroll"]);
+			int num22 = 0;
+			do
+			{
+				DateTime dateTime;
+				DateTime dateTime2;
+				if (num22 == 0)
+				{
+					if (Operators.CompareString(companyPeriodSchedule, "R", TextCompare: false) == 0)
+					{
+						dateTime = datBeginCoverage;
+						dateTime2 = datBeginCoverage.AddDays(14.0);
+					}
+					else
+					{
+						dateTime = datBeginCoverage;
+						dateTime2 = datEndCoverage.AddDays(-15.0);
+					}
+					CheckComputeType(intEmployeeCode, dateTime, dateTime2, ref intDayRateCounter, ref intMonthRateCounter);
+				}
+				else
+				{
+					if (Operators.CompareString(companyPeriodSchedule, "R", TextCompare: false) == 0)
+					{
+						dateTime = datBeginCoverage.AddDays(15.0);
+						dateTime2 = datEndCoverage;
+					}
+					else
+					{
+						dateTime = datEndCoverage.AddDays(-14.0);
+						dateTime2 = datEndCoverage;
+					}
+					CheckComputeType(intEmployeeCode, dateTime, dateTime2, ref intDayRateCounter, ref intMonthRateCounter);
+				}
+				dataTable = myMonthDSGrid.Tables["RPPayrollTrip"];
+				DataRow[] array4 = dataTable.Select("ref_code = " + Conversions.ToString(dblRefCode) + " AND date_day >= '" + Conversions.ToString(dateTime) + "' AND  date_day <='" + Conversions.ToString(dateTime2) + "'");
+				foreach (DataRow dataRow in array4)
+				{
+					num15 = Conversions.ToInteger(dataRow["period_month"]);
+					num = Conversions.ToInteger(dataRow["trip_code"]);
+					text = Conversions.ToString(dataRow["trip_name"]);
+					num16 = Conversions.ToInteger(dataRow["trip_type_code"]);
+					text2 = Conversions.ToString(dataRow["trip_type_name"]);
+					num10 = Conversions.ToDecimal(dataRow["salary"]);
+					num6 = Conversions.ToDecimal(dataRow["eemr"]);
+					num7 = Conversions.ToDecimal(dataRow["cola"]);
+					text3 = Conversions.ToString(dataRow["mwe"]);
+					num8 = Conversions.ToDecimal(dataRow["no_work"]);
+					num9 = Conversions.ToDecimal(dataRow["present"]);
+					if (num16 == 1)
+					{
+						if (Operators.CompareString(text3, "Y", TextCompare: false) == 0)
+						{
+							num4 = 0m;
+							num5 = decimal.Multiply(num10, decimal.Divide(num9, 8m));
+						}
+						else
+						{
+							num4 = decimal.Multiply(num10, decimal.Divide(num9, 8m));
+							num5 = 0m;
+						}
+					}
+					else if (Operators.CompareString(text3, "Y", TextCompare: false) == 0)
+					{
+						num4 = 0m;
+						num5 = decimal.Multiply(num10, num8);
+					}
+					else
+					{
+						num4 = decimal.Multiply(num10, num8);
+						num5 = 0m;
+					}
+					object left = dataRow["basic_mode"];
+					if (Operators.ConditionalCompareObjectEqual(left, "Y", TextCompare: false))
+					{
+						text5 = "TP";
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "N", TextCompare: false))
+					{
+						text5 = "TPN";
+					}
+					array[0] = intEmployeeCode;
+					array[1] = dblRefCode;
+					array[2] = num15;
+					array[3] = text5;
+					array[4] = num10;
+					array[5] = "TP";
+					array[6] = 0;
+					array[7] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+					array[8] = 0;
+					array[9] = num;
+					array[10] = num16;
+					DataRow dataRow2 = dataTable2.Rows.Find(array);
+					if (dataRow2 == null)
+					{
+						dataRow2 = dataTable2.NewRow();
+						dataRow2["employee_code"] = intEmployeeCode;
+						dataRow2["ref_code"] = dblRefCode;
+						dataRow2["period_month"] = num15;
+						dataRow2["payroll_type"] = text5;
+						dataRow2["salary_rate"] = num10;
+						dataRow2["salary_rate_type"] = "TP";
+						dataRow2["day_type_code"] = 0;
+						dataRow2["date"] = Strings.Format(new DateTime(1, 1, 1), "MM/dd/yyyy");
+						dataRow2["detail_code"] = 0;
+						dataRow2["detail_name"] = "";
+						dataRow2["hour_absent"] = 0;
+						if (num16 == 1)
+						{
+							dataRow2["hour_attendance"] = num9;
+						}
+						else
+						{
+							dataRow2["hour_attendance"] = num8;
+						}
+						dataRow2["hour_tardiness"] = 0;
+						dataRow2["hour_undertime"] = 0;
+						dataRow2["remark"] = "";
+						dataRow2["amount"] = num4;
+						dataRow2["mwe_amount"] = num5;
+						dataRow2["cola"] = 0;
+						dataRow2["mwe_cola"] = 0;
+						dataRow2["mwe"] = "";
+						dataRow2["trip_code"] = num;
+						dataRow2["trip_name"] = text;
+						dataRow2["trip_type_code"] = num16;
+						dataRow2["trip_type_name"] = text2;
+						dataTable2.Rows.Add(dataRow2);
+					}
+					else
+					{
+						if (num16 == 1)
+						{
+							dataRow2["hour_attendance"] = Operators.AddObject(dataRow2["hour_attendance"], num9);
+						}
+						else
+						{
+							dataRow2["hour_attendance"] = Operators.AddObject(dataRow2["hour_attendance"], num8);
+						}
+						dataRow2["amount"] = Operators.AddObject(dataRow2["amount"], num4);
+						dataRow2["mwe_amount"] = Operators.AddObject(dataRow2["mwe_amount"], num5);
+					}
+				}
+				num22++;
+			}
+			while (num22 <= 1);
+			sqlConnection.Close();
+		}
+	}
+
+	private void ExcelConvertPayroll()
+	{
+		int num = 0;
+		decimal d = new decimal(modFunctions.GetCompanyHour());
+		string[] array = new string[41]
+		{
+			"", "A", "B", "C", "D", "E", "F", "G", "H", "I",
+			"J", "K", "L", "M", "N", "O", "P", "Q", "R", "S",
+			"T", "U", "V", "W", "X", "Y", "Z", "AA", "AB", "AC",
+			"AD", "AE", "AF", "AG", "AH", "AI", "AJ", "AK", "AL", "AM",
+			"AN"
+		};
+		string[] array2 = new string[41]
+		{
+			"", "NO.", "NAME OF EMPLOYEE", "DEPARTMENT", "ALIAS", "HR. OF WORK", "DAY OF WORK", "RATE", "", "MWE",
+			"TOTAL REGULAR WAGE", "ADJ. BASIC", "OVERTIME", "", "", "", "", "ADJ. OT", "TOTAL BASIC & OT AMOUNT", "COLA",
+			"HR. OF LEAVE", "LEAVE", "DE MINIMIS BENEFIT", "OTHER BENEFIT", "OTHER FORM OF COMPENSATION", "SIL", "13TH MONTH PAY", "SEPARATION PAY", "RETIREMENT PAY", "TOTAL BENEFIT AMOUNT",
+			"DEDUCTION", "", "", "", "", "", "", "TOTAL AMOUNT", "COMPANY LOAN", "ADJUSTMENT",
+			"NET AMOUNT"
+		};
+		string[] array3 = new string[41]
+		{
+			"", "", "", "", "", "", "", "", "", "",
+			"", "", "OT", "RD", "SPH", "LH", "ND", "", "", "",
+			"", "", "", "", "", "", "", "", "", "",
+			"INSURANCE", "PAGIBIG", "PHILHEALTH", "SSS", "TAX WITHHELD", "PAG-IBIG LOAN", "SSS LOAN", "", "", "",
+			""
+		};
+		double[] array4 = new double[41]
+		{
+			0.0, 4.0, 35.0, 21.0, 10.0, 8.0, 10.0, 10.0, 2.5, 5.0,
+			10.0, 9.0, 9.0, 9.0, 9.0, 9.0, 9.0, 10.0, 10.0, 7.0,
+			8.0, 10.0, 10.0, 10.0, 15.0, 10.0, 12.0, 12.0, 12.0, 12.0,
+			9.0, 10.0, 9.0, 9.0, 9.0, 9.0, 9.0, 12.0, 8.0, 12.0,
+			15.0
+		};
+		_ = new string[39]
+		{
+			"", "LEFT", "LEFT", "LEFT", "LEFT", "LEFT", "RIGHT", "RIGHT", "MIDDLE", "MIDDLE",
+			"LEFT", "MIDDLE", "MIDDLE", "MIDDLE", "MIDDLE", "LEFT", "LEFT", "LEFT", "LEFT", "LEFT",
+			"LEFT", "MIDDLE", "MIDDLE", "MIDDLE", "MIDDLE", "MIDDLE", "MIDDLE", "LEFT", "LEFT", "LEFT",
+			"LEFT", "LEFT", "MIDDLE", "MIDDLE", "RIGHT", "RIGHT", "RIGHT", "MIDDLE", "MIDDLE"
+		};
+		string[] array5 = new string[4] { "", "NO.", "NAME OF EMPLOYEE", "DEPARTMENT" };
+		double[] array6 = new double[4] { 0.0, 4.0, 35.0, 25.0 };
+		_ = new string[4] { "", "LEFT", "LEFT", "LEFT" };
+		int num2 = 0;
+		string text = "";
+		decimal num3 = 0m;
+		string text2 = "";
+		bool flag = false;
+		string text3 = "";
+		decimal num4 = 0m;
+		decimal num5 = 0m;
+		decimal num6 = 0m;
+		decimal num7 = 0m;
+		decimal num8 = 0m;
+		decimal num9 = 0m;
+		decimal num10 = 0m;
+		decimal num11 = 0m;
+		decimal num12 = 0m;
+		decimal num13 = 0m;
+		decimal num14 = 0m;
+		decimal num15 = 0m;
+		decimal num16 = 0m;
+		decimal num17 = 0m;
+		decimal num18 = 0m;
+		decimal num19 = 0m;
+		decimal num20 = 0m;
+		decimal num21 = 0m;
+		decimal num22 = 0m;
+		decimal num23 = 0m;
+		decimal num24 = 0m;
+		decimal num25 = 0m;
+		decimal num26 = 0m;
+		decimal num27 = 0m;
+		decimal num28 = 0m;
+		decimal num29 = 0m;
+		decimal num30 = 0m;
+		decimal num31 = 0m;
+		object objectValue = RuntimeHelpers.GetObjectValue(Interaction.CreateObject("Excel.Application"));
+		object objectValue2 = RuntimeHelpers.GetObjectValue(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue, null, "Workbooks", new object[0], null, null, null), null, "Add", new object[0], null, null, null));
+		object objectValue3 = RuntimeHelpers.GetObjectValue(NewLateBinding.LateGet(objectValue2, null, "Worksheets", new object[1] { 1 }, null, null, null));
+		NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A1:B1" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A1" }, null, null, null), null, "Value", new object[1] { modFunctions.GetCompanyName() }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "C1:AN1" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "C1" }, null, null, null), null, "Value", new object[1] { "DATE : " + lblDateRangeData.Text.Trim() }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "C1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "C1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "C1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A3" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeLeft }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeLeft }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A2:AN2" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A3:AN3" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A4:AN4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A3:AN3" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A3:AN3" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A3:AN3" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A4:AN4" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A4:AN4" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A4:AN4" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+		num = 1;
+		checked
+		{
+			object[] array8;
+			bool[] array10;
+			do
+			{
+				object instance = objectValue3;
+				object[] array7 = new object[1] { num };
+				array8 = array7;
+				bool[] array9 = new bool[1] { true };
+				array10 = array9;
+				object instance2 = NewLateBinding.LateGet(instance, null, "Columns", array7, null, null, array9);
+				if (array10[0])
+				{
+					num = (int)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(int));
+				}
+				NewLateBinding.LateSetComplex(instance2, null, "ColumnWidth", new object[1] { array4[num] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3" }, null, null, null), null, "Value", new object[1] { array2[num] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+				num++;
+			}
+			while (num <= 40);
+			num = 1;
+			do
+			{
+				object instance3 = objectValue3;
+				object[] array11 = new object[1] { num };
+				array8 = array11;
+				bool[] array12 = new bool[1] { true };
+				array10 = array12;
+				object instance4 = NewLateBinding.LateGet(instance3, null, "Columns", array11, null, null, array12);
+				if (array10[0])
+				{
+					num = (int)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(int));
+				}
+				NewLateBinding.LateSetComplex(instance4, null, "ColumnWidth", new object[1] { array4[num] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "4" }, null, null, null), null, "Value", new object[1] { array3[num] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "4" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "4" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "4" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+				num++;
+			}
+			while (num <= 40);
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "G3:H3" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "L3:P3" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "AD3:AJ3" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			num = 1;
+			do
+			{
+				NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3:" + array[num] + "4" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+				num++;
+			}
+			while (num <= 11);
+			num = 17;
+			do
+			{
+				NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3:" + array[num] + "4" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+				num++;
+			}
+			while (num <= 29);
+			num = 37;
+			do
+			{
+				NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3:" + array[num] + "4" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+				num++;
+			}
+			while (num <= 40);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Rows", new object[1] { 3 }, null, null, null), null, "RowHeight", new object[1] { 15 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "E:G" }, null, null, null), null, "NumberFormat", new object[1] { "_(* #,##0.00_);_(* (#,##0.00);_(* \"-\"??_);_(@_)" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "J:AN" }, null, null, null), null, "NumberFormat", new object[1] { "_(* #,##0.00_);_(* (#,##0.00);_(* \"-\"??_);_(@_)" }, null, null, OptimisticSet: false, RValueBase: true);
+			num = 5;
+			DataTable dataTable = myDSGrid.Tables["Employee"];
+			DataTable dataTable2 = myMonthDSGrid.Tables["RPPayroll"];
+			DataRow[] array13 = dataTable.Select("", "department ASC, employee_name ASC");
+			foreach (DataRow dataRow in array13)
+			{
+				num4 = 0m;
+				num5 = 0m;
+				num6 = 0m;
+				num7 = 0m;
+				num8 = 0m;
+				num9 = 0m;
+				num10 = 0m;
+				num11 = 0m;
+				num12 = 0m;
+				num13 = 0m;
+				num14 = 0m;
+				num15 = 0m;
+				num16 = 0m;
+				num17 = 0m;
+				num18 = 0m;
+				num19 = 0m;
+				num20 = 0m;
+				num21 = 0m;
+				num22 = 0m;
+				num23 = 0m;
+				num24 = 0m;
+				num25 = 0m;
+				num26 = 0m;
+				num27 = 0m;
+				num28 = 0m;
+				num29 = 0m;
+				num30 = 0m;
+				num31 = 0m;
+				num3 = 0m;
+				text2 = "";
+				flag = false;
+				num2++;
+				DataRow[] array14 = dataTable2.Select(Conversions.ToString(Operators.ConcatenateObject("employee_code = ", dataRow["employee_code"])), "salary_rate ASC, salary_rate_type ASC");
+				foreach (DataRow dataRow2 in array14)
+				{
+					if (!flag)
+					{
+						flag = true;
+						num3 = Conversions.ToDecimal(dataRow2["salary_rate"]);
+						text2 = Conversions.ToString(dataRow2["salary_rate_type"]);
+						text3 = ((!Information.IsDBNull(RuntimeHelpers.GetObjectValue(dataRow2["mwe"]))) ? Conversions.ToString(dataRow2["mwe"]) : "");
+					}
+					if (Conversions.ToBoolean(Operators.NotObject(Operators.AndObject(Operators.CompareObjectEqual(num3, dataRow2["salary_rate"], TextCompare: false), Operators.CompareObjectEqual(text2, dataRow2["salary_rate_type"], TextCompare: false)))))
+					{
+						if (!((decimal.Compare(num3, 0m) == 0) & (Operators.CompareString(text2, "", TextCompare: false) == 0)))
+						{
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[1] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num2 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[2] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["employee_name"] }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[3] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["department"] }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[4] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["alias"] }, null, null, OptimisticSet: false, RValueBase: true);
+							decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(num5, num6), num8), num9), num10), num11), num12);
+							decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(num13, num15), num16), num17), num18), num19), num21), num22);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[5] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num4 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[6] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { decimal.Divide(num4, d) }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[7] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num3 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[8] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { text2 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[9] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { text3 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[10] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num5, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[11] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num6, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[12] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num8, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[13] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num9, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[14] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num10, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[15] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num11, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[16] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num12, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[17] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num7, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[18] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(J" + Conversions.ToString(num) + ":Q" + Conversions.ToString(num) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[19] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num13 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[20] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num14 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[21] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num15 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[22] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num16 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[23] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num17 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[24] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num18 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[25] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num19 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[26] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num20 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[27] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num21 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[28] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num22 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[29] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(U" + Conversions.ToString(num) + ":AB" + Conversions.ToString(num) + ",S" + Conversions.ToString(num) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[30] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num23 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[31] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num24 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[32] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num25 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[33] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num26 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[34] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num27 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[35] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num28 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[36] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num29 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[37] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(J" + Conversions.ToString(num) + ":Q" + Conversions.ToString(num) + ",S" + Conversions.ToString(num) + ",U" + Conversions.ToString(num) + ":AB" + Conversions.ToString(num) + ")-SUM(AD" + Conversions.ToString(num) + ":AJ" + Conversions.ToString(num) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[38] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num30 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[39] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num31 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[40] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(J" + Conversions.ToString(num) + ":Q" + Conversions.ToString(num) + ",S" + Conversions.ToString(num) + ",U" + Conversions.ToString(num) + ":AB" + Conversions.ToString(num) + ")-SUM(AD" + Conversions.ToString(num) + ":AJ" + Conversions.ToString(num) + ") -AL" + Conversions.ToString(num) + "+AM" + Conversions.ToString(num) }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeLeft }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+							int num32 = 1;
+							do
+							{
+								NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num32] + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+								num32++;
+							}
+							while (num32 <= 40);
+							num++;
+							num4 = 0m;
+							num5 = 0m;
+							num6 = 0m;
+							num7 = 0m;
+							num8 = 0m;
+							num9 = 0m;
+							num10 = 0m;
+							num11 = 0m;
+							num12 = 0m;
+							num13 = 0m;
+							num14 = 0m;
+							num15 = 0m;
+							num16 = 0m;
+							num17 = 0m;
+							num18 = 0m;
+							num19 = 0m;
+							num20 = 0m;
+							num21 = 0m;
+							num22 = 0m;
+							num23 = 0m;
+							num24 = 0m;
+							num25 = 0m;
+							num26 = 0m;
+							num27 = 0m;
+							num28 = 0m;
+							num29 = 0m;
+							num30 = 0m;
+							num31 = 0m;
+						}
+						num3 = Conversions.ToDecimal(dataRow2["salary_rate"]);
+						text2 = Conversions.ToString(dataRow2["salary_rate_type"]);
+						text3 = Conversions.ToString(dataRow2["mwe"]);
+					}
+					object left = dataRow2["payroll_type"];
+					if (Operators.ConditionalCompareObjectEqual(left, "PA", TextCompare: false))
+					{
+						object left2 = dataRow2["day_type_code"];
+						if (Operators.ConditionalCompareObjectEqual(left2, 1, TextCompare: false))
+						{
+							num4 = Conversions.ToDecimal(Operators.AddObject(num4, dataRow2["hour_attendance"]));
+							num5 = new decimal(Convert.ToDouble(num5) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean(Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 2, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 35.41, TextCompare: false))))
+						{
+							num9 = new decimal(Convert.ToDouble(num9) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean(Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 3, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 5, TextCompare: false))))
+						{
+							num10 = new decimal(Convert.ToDouble(num10) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean(Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 4, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 6, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 7, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 8, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 33, TextCompare: false))))
+						{
+							num11 = new decimal(Convert.ToDouble(num11) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean((Conversions.ToBoolean(Operators.CompareObjectGreaterEqual(left2, 9, TextCompare: false)) && Conversions.ToBoolean(Operators.CompareObjectLessEqual(left2, 16, TextCompare: false))) || (Conversions.ToBoolean(Operators.CompareObjectGreaterEqual(left2, 35, TextCompare: false)) && Conversions.ToBoolean(Operators.CompareObjectLessEqual(left2, 36, TextCompare: false))) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 42, TextCompare: false))))
+						{
+							num8 = new decimal(Convert.ToDouble(num8) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean((Conversions.ToBoolean(Operators.CompareObjectGreaterEqual(left2, 17, TextCompare: false)) && Conversions.ToBoolean(Operators.CompareObjectLessEqual(left2, 32, TextCompare: false))) || (Conversions.ToBoolean(Operators.CompareObjectGreaterEqual(left2, 37, TextCompare: false)) && Conversions.ToBoolean(Operators.CompareObjectLessEqual(left2, 40, TextCompare: false))) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 43, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 44, TextCompare: false))))
+						{
+							num12 = new decimal(Convert.ToDouble(num12) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "PAE", TextCompare: false))
+					{
+						num13 = new decimal(Convert.ToDouble(num13) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["cola"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_cola"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "PAI", TextCompare: false))
+					{
+						num6 = new decimal(Convert.ToDouble(num6) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "PAO", TextCompare: false))
+					{
+						num7 = new decimal(Convert.ToDouble(num7) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "PL", TextCompare: false))
+					{
+						num14 = Conversions.ToDecimal(Operators.AddObject(num14, dataRow2["hour_attendance"]));
+						num15 = new decimal(Convert.ToDouble(num15) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "D", TextCompare: false))
+					{
+						num16 = new decimal(Convert.ToDouble(num16) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "B", TextCompare: false))
+					{
+						num17 = new decimal(Convert.ToDouble(num17) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "F", TextCompare: false))
+					{
+						num18 = new decimal(Convert.ToDouble(num18) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "SEP", TextCompare: false))
+					{
+						if (Operators.ConditionalCompareObjectEqual(dataRow2["detail_code"], 3, TextCompare: false))
+						{
+							num22 = new decimal(Convert.ToDouble(num22) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else
+						{
+							num21 = new decimal(Convert.ToDouble(num21) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "I", TextCompare: false))
+					{
+						num23 = new decimal(Convert.ToDouble(num23) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "DEC", TextCompare: false))
+					{
+						if (Operators.ConditionalCompareObjectEqual(dataRow2["detail_name"], "Pagibig", TextCompare: false))
+						{
+							num24 = Conversions.ToDecimal(Operators.AddObject(num24, dataRow2["amount"]));
+						}
+						else if (Operators.ConditionalCompareObjectEqual(dataRow2["detail_name"], "Philhealth", TextCompare: false))
+						{
+							num25 = Conversions.ToDecimal(Operators.AddObject(num25, dataRow2["amount"]));
+						}
+						else if (Operators.ConditionalCompareObjectEqual(dataRow2["detail_name"], "SSS", TextCompare: false))
+						{
+							num26 = Conversions.ToDecimal(Operators.AddObject(num26, dataRow2["amount"]));
+						}
+						else if (Operators.ConditionalCompareObjectEqual(dataRow2["detail_name"], "Withholding Tax", TextCompare: false))
+						{
+							num27 = Conversions.ToDecimal(Operators.AddObject(num27, dataRow2["amount"]));
+						}
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "SIL", TextCompare: false))
+					{
+						num19 = new decimal(Convert.ToDouble(num19) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "13", TextCompare: false))
+					{
+						num20 = new decimal(Convert.ToDouble(num20) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "LP", TextCompare: false))
+					{
+						num28 = new decimal(Convert.ToDouble(num28) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "LS", TextCompare: false))
+					{
+						num29 = new decimal(Convert.ToDouble(num29) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "LC", TextCompare: false))
+					{
+						num30 = new decimal(Convert.ToDouble(num30) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "A", TextCompare: false))
+					{
+						num31 = new decimal(Convert.ToDouble(num31) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+				}
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[1] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num2 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[2] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["employee_name"] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[3] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["department"] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[4] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["alias"] }, null, null, OptimisticSet: false, RValueBase: true);
+				decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(num5, num6), num8), num9), num10), num11), num12);
+				decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(num13, num15), num16), num17), num18), num19), num21), num22);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[5] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num4 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[6] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { decimal.Divide(num4, d) }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[7] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num3 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[8] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { text2 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[9] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { text3 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[10] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num5, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[11] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num6, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[12] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num8, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[13] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num9, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[14] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num10, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[15] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num11, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[16] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num12, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[17] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num7, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[18] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(J" + Conversions.ToString(num) + ":Q" + Conversions.ToString(num) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[19] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num13 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[20] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num14 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[21] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num15 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[22] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num16 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[23] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num17 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[24] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num18 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[25] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num19 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[26] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num20 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[27] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num21 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[28] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num22 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[29] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(U" + Conversions.ToString(num) + ":AB" + Conversions.ToString(num) + ",S" + Conversions.ToString(num) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[30] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num23 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[31] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num24 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[32] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num25 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[33] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num26 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[34] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num27 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[35] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num28 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[36] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num29 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[37] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(J" + Conversions.ToString(num) + ":Q" + Conversions.ToString(num) + ",S" + Conversions.ToString(num) + ",U" + Conversions.ToString(num) + ":AB" + Conversions.ToString(num) + ")-SUM(AD" + Conversions.ToString(num) + ":AJ" + Conversions.ToString(num) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[38] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num30 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[39] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num31 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[40] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(J" + Conversions.ToString(num) + ":Q" + Conversions.ToString(num) + ",S" + Conversions.ToString(num) + ",U" + Conversions.ToString(num) + ":AB" + Conversions.ToString(num) + ")-SUM(AD" + Conversions.ToString(num) + ":AJ" + Conversions.ToString(num) + ") -AL" + Conversions.ToString(num) + "+AM" + Conversions.ToString(num) }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeLeft }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+				int num33 = 1;
+				do
+				{
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num33] + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+					num33++;
+				}
+				while (num33 <= 40);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) + ":AN" + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+				num++;
+			}
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "J" + Conversions.ToString(num) + ":AN" + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlDouble }, null, null, OptimisticSet: false, RValueBase: true);
+			num++;
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { "TOTAL" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) + ":I" + Conversions.ToString(num) }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) + ":AN" + Conversions.ToString(num) }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 11 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) + ":AN" + Conversions.ToString(num) }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+			int num34 = 11;
+			do
+			{
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num34] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(" + array[num34] + "5:" + array[num34] + Conversions.ToString(num - 1) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+				num34++;
+			}
+			while (num34 <= 40);
+			ccTextBox ccTextBox2;
+			if (optExcludeAdjustment.Checked)
+			{
+				object instance5 = objectValue2;
+				object[] array15 = new object[1] { (ccTextBox2 = txtFilePath).Text };
+				array8 = array15;
+				bool[] array16 = new bool[1] { true };
+				array10 = array16;
+				NewLateBinding.LateCall(instance5, null, "SaveAs", array15, null, null, array16, IgnoreReturn: true);
+				if (array10[0])
+				{
+					ccTextBox2.Text = (string)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(string));
+				}
+				objectValue3 = null;
+				objectValue2 = null;
+				NewLateBinding.LateCall(objectValue, null, "Quit", new object[0], null, null, null, IgnoreReturn: true);
+				objectValue = null;
+				GC.Collect();
+				return;
+			}
+			int num35 = 0;
+			int num36 = 0;
+			object objectValue4;
+			if (Operators.ConditionalCompareObjectEqual(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue2, null, "Worksheets", new object[0], null, null, null), null, "Count", new object[0], null, null, null), 1, TextCompare: false))
+			{
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue2, null, "Worksheets", new object[0], null, null, null), null, "Add", new object[0], null, null, null), null, "Name", new object[1] { "Sheet2" }, null, null, OptimisticSet: false, RValueBase: true);
+				objectValue4 = RuntimeHelpers.GetObjectValue(NewLateBinding.LateGet(objectValue2, null, "Worksheets", new object[1] { 1 }, null, null, null));
+			}
+			else
+			{
+				objectValue4 = RuntimeHelpers.GetObjectValue(NewLateBinding.LateGet(objectValue2, null, "Worksheets", new object[1] { 2 }, null, null, null));
+			}
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A1:B1" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A1" }, null, null, null), null, "Value", new object[1] { "DATE : " + lblDateRangeData.Text.Trim() }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 10 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A2:B2" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A2" }, null, null, null), null, "Value", new object[1] { modFunctions.GetCompanyName() }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A2" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A2" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A2" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+			SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+			SqlCommand sqlCommand = new SqlCommand();
+			sqlCommand.Connection = sqlConnection;
+			sqlConnection.Open();
+			num = 1;
+			do
+			{
+				object instance6 = objectValue4;
+				object[] array17 = new object[1] { num };
+				array8 = array17;
+				bool[] array18 = new bool[1] { true };
+				array10 = array18;
+				object instance7 = NewLateBinding.LateGet(instance6, null, "Columns", array17, null, null, array18);
+				if (array10[0])
+				{
+					num = (int)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(int));
+				}
+				NewLateBinding.LateSetComplex(instance7, null, "ColumnWidth", new object[1] { array6[num] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num] + "5" }, null, null, null), null, "Value", new object[1] { array5[num] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num] + "5" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num] + "5" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num] + "5" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num] + "5" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+				num++;
+			}
+			while (num <= 3);
+			sqlCommand.CommandText = "SELECT code, RTRIM(name) AS name FROM Adjustment WHERE type = 'O' OR type = 'C'";
+			SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				do
+				{
+					num35++;
+					num36 = num35 + 3;
+					object instance8 = objectValue4;
+					object[] array19 = new object[1] { num36 };
+					array8 = array19;
+					bool[] array20 = new bool[1] { true };
+					array10 = array20;
+					object instance9 = NewLateBinding.LateGet(instance8, null, "Columns", array19, null, null, array20);
+					if (array10[0])
+					{
+						num36 = (int)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(int));
+					}
+					NewLateBinding.LateSetComplex(instance9, null, "ColumnWidth", new object[1] { 14 }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "4" }, null, null, null), null, "Value", new object[1] { NewLateBinding.LateGet(null, typeof(Strings), "UCase", new object[1] { sqlDataReader.GetValue(0) }, null, null, null) }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "4" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "4" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num36] + "4" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "5" }, null, null, null), null, "Value", new object[1] { NewLateBinding.LateGet(null, typeof(Strings), "UCase", new object[1] { sqlDataReader.GetValue(1) }, null, null, null) }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "5" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "5" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "5" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "5" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+					if (Operators.ConditionalCompareObjectEqual(sqlDataReader.GetValue(0), 8, TextCompare: false))
+					{
+						num35++;
+						num36 = num35 + 3;
+						object instance10 = objectValue4;
+						object[] array21 = new object[1] { num36 };
+						array8 = array21;
+						bool[] array22 = new bool[1] { true };
+						array10 = array22;
+						object instance11 = NewLateBinding.LateGet(instance10, null, "Columns", array21, null, null, array22);
+						if (array10[0])
+						{
+							num36 = (int)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(int));
+						}
+						NewLateBinding.LateSetComplex(instance11, null, "ColumnWidth", new object[1] { 14 }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "4" }, null, null, null), null, "Value", new object[1] { 9 }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "4" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "4" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num36] + "4" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "5" }, null, null, null), null, "Value", new object[1] { "RETURN CONTRIBUTION" }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "5" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "5" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "5" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num36] + "5" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+					}
+				}
+				while (sqlDataReader.Read());
+			}
+			else
+			{
+				num35 = 0;
+			}
+			sqlDataReader.Close();
+			sqlConnection.Close();
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeLeft }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A5" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeLeft }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A3:" + array[num36] + "3" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A4:" + array[num36] + "4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A5:" + array[num36] + "5" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A4:" + array[num36] + "4" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A4:" + array[num36] + "4" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A4:" + array[num36] + "4" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A5:" + array[num36] + "5" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A5:" + array[num36] + "5" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A5:" + array[num36] + "5" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+			SqlConnection sqlConnection2 = new SqlConnection(modVariable.strConnection);
+			SqlCommand sqlCommand2 = new SqlCommand();
+			int num37 = 0;
+			bool flag2 = false;
+			DataTable dataTable3 = myDSGrid.Tables["Employee"];
+			sqlCommand2.Connection = sqlConnection2;
+			sqlConnection2.Open();
+			num = 6;
+			num2 = 1;
+			DataRow[] array23 = dataTable3.Select("", "department ASC, employee_name ASC");
+			foreach (DataRow dataRow in array23)
+			{
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[1] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num2 }, null, null, OptimisticSet: false, RValueBase: true);
+				text = Strings.Trim(Conversions.ToString(dataRow["employee_name"]));
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[2] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { text }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[3] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["department"] }, null, null, OptimisticSet: false, RValueBase: true);
+				sqlCommand2.CommandText = Conversions.ToString(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject("SELECT Off_Payroll_Adjustment.adjustment_code, SUM(AMOUNT) AS amount FROM Off_Payroll INNER JOIN Off_Payroll_Adjustment INNER JOIN Adjustment ON Off_Payroll_Adjustment.adjustment_code = Adjustment.code ON Off_Payroll.ref_code = Off_Payroll_Adjustment.ref_code WHERE employee_code = ", dataRow["employee_code"]), " AND (Adjustment.type = 'O' OR Adjustment.type = 'C') AND Off_Payroll_Adjustment.date_day BETWEEN '"), Strings.Format(datGlobeBeginSelection, "MM/dd/yyyy")), "' AND '"), Strings.Format(datGlobeEndSelection, "MM/dd/yyyy")), "' GROUP BY Off_Payroll_Adjustment.adjustment_code "));
+				SqlDataReader sqlDataReader2 = sqlCommand2.ExecuteReader();
+				if (sqlDataReader2.Read())
+				{
+					do
+					{
+						num37 = 4;
+						flag2 = false;
+						do
+						{
+							if (Operators.ConditionalCompareObjectEqual(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num37] + Conversions.ToString(4) }, null, null, null), null, "Value", new object[0], null, null, null), sqlDataReader2.GetValue(0), TextCompare: false))
+							{
+								NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num37] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { sqlDataReader2.GetValue(1) }, null, null, OptimisticSet: false, RValueBase: true);
+								NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num37] + Conversions.ToString(num) }, null, null, null), null, "NumberFormat", new object[1] { "_(* #,##0.00_);_(* (#,##0.00);_(* \"-\"??_);_(@_)" }, null, null, OptimisticSet: false, RValueBase: true);
+								flag2 = true;
+							}
+							num37++;
+						}
+						while (!flag2);
+						if (Operators.ConditionalCompareObjectEqual(sqlDataReader2.GetValue(0), 8, TextCompare: false))
+						{
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num37] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Operators.NegateObject(sqlDataReader2.GetValue(1)) }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num37] + Conversions.ToString(num) }, null, null, null), null, "NumberFormat", new object[1] { "_(* #,##0.00_);_(* (#,##0.00);_(* \"-\"??_);_(@_)" }, null, null, OptimisticSet: false, RValueBase: true);
+							num37++;
+						}
+					}
+					while (sqlDataReader2.Read());
+				}
+				sqlDataReader2.Close();
+				num2++;
+				num++;
+			}
+			sqlConnection2.Close();
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "D" + Conversions.ToString(num) + ":" + array[num36] + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlDouble }, null, null, OptimisticSet: false, RValueBase: true);
+			num++;
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A" + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { "TOTAL" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A" + Conversions.ToString(num) + ":" + array[num36] + Conversions.ToString(num) }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 11 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A" + Conversions.ToString(num) + ":" + array[num36] + Conversions.ToString(num) }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+			int num38 = num36;
+			for (int l = 4; l <= num38; l++)
+			{
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[l] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(" + array[l] + "6:" + array[l] + Conversions.ToString(num - 2) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+			}
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue4, null, "Rows", new object[1] { 4 }, null, null, null), null, "Delete", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateCall(objectValue2, null, "SaveAs", array8 = new object[1] { (ccTextBox2 = txtFilePath).Text }, null, null, array10 = new bool[1] { true }, IgnoreReturn: true);
+			if (array10[0])
+			{
+				ccTextBox2.Text = (string)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(string));
+			}
+			objectValue3 = null;
+			if (optIncludeAdjustment.Checked)
+			{
+				objectValue4 = null;
+			}
+			objectValue2 = null;
+			NewLateBinding.LateCall(objectValue, null, "Quit", new object[0], null, null, null, IgnoreReturn: true);
+			objectValue = null;
+			GC.Collect();
+		}
+	}
+
+	private void ExcelConvertPayrollTrip()
+	{
+		int num = 0;
+		decimal d = new decimal(modFunctions.GetCompanyHour());
+		string[] array = new string[47]
+		{
+			"", "A", "B", "C", "D", "E", "F", "G", "H", "I",
+			"J", "K", "L", "M", "N", "O", "P", "Q", "R", "S",
+			"T", "U", "V", "W", "X", "Y", "Z", "AA", "AB", "AC",
+			"AD", "AE", "AF", "AG", "AH", "AI", "AJ", "AK", "AL", "AM",
+			"AN", "AO", "AP", "AQ", "AR", "AS", "AT"
+		};
+		string[] array2 = new string[47]
+		{
+			"", "NO.", "NAME OF EMPLOYEE", "DEPARTMENT", "ALIAS", "HR. OF WORK", "DAY OF WORK", "RATE", "", "MWE",
+			"TOTAL REGULAR WAGE", "ADJ. BASIC", "BASIC", "", "", "OTHER", "", "", "OVERTIME", "",
+			"", "", "", "ADJ. OT", "TOTAL BASIC & OT AMOUNT", "COLA", "HR. OF LEAVE", "LEAVE", "DE MINIMIS BENEFIT", "OTHER BENEFIT",
+			"OTHER FORM OF COMPENSATION", "SIL", "13TH MONTH PAY", "SEPARATION PAY", "RETIREMENT PAY", "TOTAL BENEFIT AMOUNT", "DEDUCTION", "", "", "",
+			"", "", "", "TOTAL AMOUNT", "COMPANY LOAN", "ADJUSTMENT", "NET AMOUNT"
+		};
+		string[] array3 = new string[47]
+		{
+			"", "", "", "", "", "", "", "", "", "",
+			"", "", "DRIVER", "HELPER", "DAILY", "DRIVER", "HELPER", "DAILY", "OT", "RD",
+			"SPH", "LH", "ND", "", "", "", "", "", "", "",
+			"", "", "", "", "", "", "INSURANCE", "PAGIBIG", "PHILHEALTH", "SSS",
+			"TAX WITHHELD", "PAG-IBIG LOAN", "SSS LOAN", "", "", "", ""
+		};
+		double[] array4 = new double[47]
+		{
+			0.0, 4.0, 35.0, 21.0, 10.0, 8.0, 10.0, 10.0, 2.5, 5.0,
+			10.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0, 9.0, 9.0, 9.0,
+			9.0, 9.0, 9.0, 10.0, 10.0, 7.0, 8.0, 10.0, 10.0, 10.0,
+			15.0, 10.0, 12.0, 12.0, 12.0, 12.0, 9.0, 10.0, 9.0, 9.0,
+			9.0, 9.0, 9.0, 12.0, 8.0, 12.0, 15.0
+		};
+		_ = new string[45]
+		{
+			"", "LEFT", "LEFT", "LEFT", "LEFT", "LEFT", "RIGHT", "RIGHT", "MIDDLE", "MIDDLE",
+			"LEFT", "MIDDLE", "MIDDLE", "MIDDLE", "MIDDLE", "MIDDLE", "MIDDLE", "MIDDLE", "MIDDLE", "MIDDLE",
+			"MIDDLE", "LEFT", "LEFT", "LEFT", "LEFT", "LEFT", "LEFT", "MIDDLE", "MIDDLE", "MIDDLE",
+			"MIDDLE", "MIDDLE", "MIDDLE", "LEFT", "LEFT", "LEFT", "LEFT", "LEFT", "MIDDLE", "MIDDLE",
+			"RIGHT", "RIGHT", "RIGHT", "MIDDLE", "MIDDLE"
+		};
+		string[] array5 = new string[4] { "", "NO.", "NAME OF EMPLOYEE", "DEPARTMENT" };
+		double[] array6 = new double[4] { 0.0, 4.0, 35.0, 25.0 };
+		_ = new string[4] { "", "LEFT", "LEFT", "LEFT" };
+		int num2 = 0;
+		string text = "";
+		decimal num3 = 0m;
+		string text2 = "";
+		bool flag = false;
+		string text3 = "";
+		decimal num4 = 0m;
+		decimal num5 = 0m;
+		decimal num6 = 0m;
+		decimal num7 = 0m;
+		decimal num8 = 0m;
+		decimal num9 = 0m;
+		decimal num10 = 0m;
+		decimal num11 = 0m;
+		decimal num12 = 0m;
+		decimal num13 = 0m;
+		decimal num14 = 0m;
+		decimal num15 = 0m;
+		decimal num16 = 0m;
+		decimal num17 = 0m;
+		decimal num18 = 0m;
+		decimal num19 = 0m;
+		decimal num20 = 0m;
+		decimal num21 = 0m;
+		decimal num22 = 0m;
+		decimal num23 = 0m;
+		decimal num24 = 0m;
+		decimal num25 = 0m;
+		decimal num26 = 0m;
+		decimal num27 = 0m;
+		decimal num28 = 0m;
+		decimal num29 = 0m;
+		decimal num30 = 0m;
+		decimal num31 = 0m;
+		decimal num32 = 0m;
+		decimal num33 = 0m;
+		decimal num34 = 0m;
+		decimal num35 = 0m;
+		decimal num36 = 0m;
+		decimal num37 = 0m;
+		object objectValue = RuntimeHelpers.GetObjectValue(Interaction.CreateObject("Excel.Application"));
+		object objectValue2 = RuntimeHelpers.GetObjectValue(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue, null, "Workbooks", new object[0], null, null, null), null, "Add", new object[0], null, null, null));
+		object objectValue3 = RuntimeHelpers.GetObjectValue(NewLateBinding.LateGet(objectValue2, null, "Worksheets", new object[1] { 1 }, null, null, null));
+		NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A1:B1" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A1" }, null, null, null), null, "Value", new object[1] { modFunctions.GetCompanyName() }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "C1:AT1" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "C1" }, null, null, null), null, "Value", new object[1] { "DATE : " + lblDateRangeData.Text.Trim() }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "C1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "C1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "C1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A3" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeLeft }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeLeft }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A2:AT2" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A3:AT3" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A4:AT4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A3:AT3" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A3:AT3" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A3:AT3" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A4:AT4" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A4:AT4" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+		NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A4:AT4" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+		num = 1;
+		checked
+		{
+			object[] array8;
+			bool[] array10;
+			do
+			{
+				object instance = objectValue3;
+				object[] array7 = new object[1] { num };
+				array8 = array7;
+				bool[] array9 = new bool[1] { true };
+				array10 = array9;
+				object instance2 = NewLateBinding.LateGet(instance, null, "Columns", array7, null, null, array9);
+				if (array10[0])
+				{
+					num = (int)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(int));
+				}
+				NewLateBinding.LateSetComplex(instance2, null, "ColumnWidth", new object[1] { array4[num] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3" }, null, null, null), null, "Value", new object[1] { array2[num] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+				num++;
+			}
+			while (num <= 46);
+			num = 1;
+			do
+			{
+				object instance3 = objectValue3;
+				object[] array11 = new object[1] { num };
+				array8 = array11;
+				bool[] array12 = new bool[1] { true };
+				array10 = array12;
+				object instance4 = NewLateBinding.LateGet(instance3, null, "Columns", array11, null, null, array12);
+				if (array10[0])
+				{
+					num = (int)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(int));
+				}
+				NewLateBinding.LateSetComplex(instance4, null, "ColumnWidth", new object[1] { array4[num] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "4" }, null, null, null), null, "Value", new object[1] { array3[num] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "4" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "4" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "4" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+				num++;
+			}
+			while (num <= 46);
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "G3:H3" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "L3:N3" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "O3:Q3" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "R3:V3" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "AJ3:AP3" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			num = 1;
+			do
+			{
+				NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3:" + array[num] + "4" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+				num++;
+			}
+			while (num <= 11);
+			num = 23;
+			do
+			{
+				NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3:" + array[num] + "4" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+				num++;
+			}
+			while (num <= 35);
+			num = 43;
+			do
+			{
+				NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num] + "3:" + array[num] + "4" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+				num++;
+			}
+			while (num <= 46);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Rows", new object[1] { 3 }, null, null, null), null, "RowHeight", new object[1] { 15 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "E:G" }, null, null, null), null, "NumberFormat", new object[1] { "_(* #,##0.00_);_(* (#,##0.00);_(* \"-\"??_);_(@_)" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "J:AT" }, null, null, null), null, "NumberFormat", new object[1] { "_(* #,##0.00_);_(* (#,##0.00);_(* \"-\"??_);_(@_)" }, null, null, OptimisticSet: false, RValueBase: true);
+			num = 5;
+			DataTable dataTable = myDSGrid.Tables["Employee"];
+			DataTable dataTable2 = myMonthDSGrid.Tables["RPPayroll"];
+			DataRow[] array13 = dataTable.Select("", "department ASC, employee_name ASC");
+			foreach (DataRow dataRow in array13)
+			{
+				num4 = 0m;
+				num5 = 0m;
+				num6 = 0m;
+				num7 = 0m;
+				num10 = 0m;
+				num8 = 0m;
+				num9 = 0m;
+				num13 = 0m;
+				num11 = 0m;
+				num12 = 0m;
+				num14 = 0m;
+				num15 = 0m;
+				num16 = 0m;
+				num17 = 0m;
+				num18 = 0m;
+				num19 = 0m;
+				num20 = 0m;
+				num21 = 0m;
+				num22 = 0m;
+				num23 = 0m;
+				num24 = 0m;
+				num25 = 0m;
+				num26 = 0m;
+				num27 = 0m;
+				num28 = 0m;
+				num29 = 0m;
+				num30 = 0m;
+				num31 = 0m;
+				num32 = 0m;
+				num33 = 0m;
+				num34 = 0m;
+				num35 = 0m;
+				num36 = 0m;
+				num37 = 0m;
+				num3 = 0m;
+				text2 = "";
+				flag = false;
+				num2++;
+				DataRow[] array14 = dataTable2.Select(Conversions.ToString(Operators.ConcatenateObject("employee_code = ", dataRow["employee_code"])), "salary_rate ASC, salary_rate_type ASC");
+				foreach (DataRow dataRow2 in array14)
+				{
+					if (!flag)
+					{
+						flag = true;
+						num3 = Conversions.ToDecimal(dataRow2["salary_rate"]);
+						text2 = Conversions.ToString(dataRow2["salary_rate_type"]);
+						text3 = ((!Information.IsDBNull(RuntimeHelpers.GetObjectValue(dataRow2["mwe"]))) ? Conversions.ToString(dataRow2["mwe"]) : "");
+					}
+					if (Conversions.ToBoolean(Operators.NotObject(Operators.AndObject(Operators.CompareObjectEqual(num3, dataRow2["salary_rate"], TextCompare: false), Operators.CompareObjectEqual(text2, dataRow2["salary_rate_type"], TextCompare: false)))))
+					{
+						if (!((decimal.Compare(num3, 0m) == 0) & (Operators.CompareString(text2, "", TextCompare: false) == 0)))
+						{
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[1] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num2 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[2] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["employee_name"] }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[3] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["department"] }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[4] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["alias"] }, null, null, OptimisticSet: false, RValueBase: true);
+							decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(num5, num6), num14), num15), num16), num17), num18);
+							decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(num19, num21), num22), num23), num24), num25), num27), num28);
+							if (Operators.CompareString(text2, "TP", TextCompare: false) != 0)
+							{
+								NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[5] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num4 }, null, null, OptimisticSet: false, RValueBase: true);
+								NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[6] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { decimal.Divide(num4, d) }, null, null, OptimisticSet: false, RValueBase: true);
+							}
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[7] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num3 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[8] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { text2 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[9] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { text3 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[10] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num5, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[11] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num6, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[12] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num8, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[13] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num9, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[14] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num10, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[15] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num11, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[16] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num12, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[17] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num13, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[18] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num14, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[19] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num15, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[20] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num16, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[21] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num17, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[22] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num18, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[23] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num7, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[24] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(J" + Conversions.ToString(num) + ":W" + Conversions.ToString(num) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[25] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num19 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[26] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num20 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[27] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num21 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[28] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num22 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[29] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num23 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[30] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num24 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[31] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num25 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[32] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num26 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[33] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num27 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[34] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num28 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[35] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(AA" + Conversions.ToString(num) + ":AH" + Conversions.ToString(num) + ",Y" + Conversions.ToString(num) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[36] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num29 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[37] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num30 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[38] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num31 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[39] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num32 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[40] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num33 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[41] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num34 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[42] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num35 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[43] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(J" + Conversions.ToString(num) + ":W" + Conversions.ToString(num) + ",Y" + Conversions.ToString(num) + ",AA" + Conversions.ToString(num) + ":AH" + Conversions.ToString(num) + ")-SUM(AJ" + Conversions.ToString(num) + ":AP" + Conversions.ToString(num) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[44] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num36 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[45] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num37 }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[46] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(J" + Conversions.ToString(num) + ":W" + Conversions.ToString(num) + ",Y" + Conversions.ToString(num) + ",AA" + Conversions.ToString(num) + ":AH" + Conversions.ToString(num) + ")-SUM(AJ" + Conversions.ToString(num) + ":AP" + Conversions.ToString(num) + ") -AR" + Conversions.ToString(num) + "+AS" + Conversions.ToString(num) }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeLeft }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+							int num38 = 1;
+							do
+							{
+								NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num38] + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+								num38++;
+							}
+							while (num38 <= 46);
+							num++;
+							num4 = 0m;
+							num5 = 0m;
+							num6 = 0m;
+							num7 = 0m;
+							num10 = 0m;
+							num8 = 0m;
+							num9 = 0m;
+							num13 = 0m;
+							num11 = 0m;
+							num12 = 0m;
+							num14 = 0m;
+							num15 = 0m;
+							num16 = 0m;
+							num17 = 0m;
+							num18 = 0m;
+							num19 = 0m;
+							num20 = 0m;
+							num21 = 0m;
+							num22 = 0m;
+							num23 = 0m;
+							num24 = 0m;
+							num25 = 0m;
+							num26 = 0m;
+							num27 = 0m;
+							num28 = 0m;
+							num29 = 0m;
+							num30 = 0m;
+							num31 = 0m;
+							num32 = 0m;
+							num33 = 0m;
+							num34 = 0m;
+							num35 = 0m;
+							num36 = 0m;
+							num37 = 0m;
+						}
+						num3 = Conversions.ToDecimal(dataRow2["salary_rate"]);
+						text2 = Conversions.ToString(dataRow2["salary_rate_type"]);
+						text3 = Conversions.ToString(dataRow2["mwe"]);
+					}
+					object left = dataRow2["payroll_type"];
+					if (Operators.ConditionalCompareObjectEqual(left, "PA", TextCompare: false))
+					{
+						object left2 = dataRow2["day_type_code"];
+						if (Operators.ConditionalCompareObjectEqual(left2, 1, TextCompare: false))
+						{
+							num4 = Conversions.ToDecimal(Operators.AddObject(num4, dataRow2["hour_attendance"]));
+							num5 = new decimal(Convert.ToDouble(num5) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean(Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 2, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 35.41, TextCompare: false))))
+						{
+							num15 = new decimal(Convert.ToDouble(num15) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean(Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 3, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 5, TextCompare: false))))
+						{
+							num16 = new decimal(Convert.ToDouble(num16) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean(Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 4, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 6, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 7, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 8, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 33, TextCompare: false))))
+						{
+							num17 = new decimal(Convert.ToDouble(num17) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean((Conversions.ToBoolean(Operators.CompareObjectGreaterEqual(left2, 9, TextCompare: false)) && Conversions.ToBoolean(Operators.CompareObjectLessEqual(left2, 16, TextCompare: false))) || (Conversions.ToBoolean(Operators.CompareObjectGreaterEqual(left2, 35, TextCompare: false)) && Conversions.ToBoolean(Operators.CompareObjectLessEqual(left2, 36, TextCompare: false))) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 42, TextCompare: false))))
+						{
+							num14 = new decimal(Convert.ToDouble(num14) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean((Conversions.ToBoolean(Operators.CompareObjectGreaterEqual(left2, 17, TextCompare: false)) && Conversions.ToBoolean(Operators.CompareObjectLessEqual(left2, 32, TextCompare: false))) || (Conversions.ToBoolean(Operators.CompareObjectGreaterEqual(left2, 37, TextCompare: false)) && Conversions.ToBoolean(Operators.CompareObjectLessEqual(left2, 40, TextCompare: false))) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 43, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left2, 44, TextCompare: false))))
+						{
+							num18 = new decimal(Convert.ToDouble(num18) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "PAE", TextCompare: false))
+					{
+						num19 = new decimal(Convert.ToDouble(num19) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["cola"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_cola"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "PAI", TextCompare: false))
+					{
+						num6 = new decimal(Convert.ToDouble(num6) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "PAO", TextCompare: false))
+					{
+						num7 = new decimal(Convert.ToDouble(num7) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "PL", TextCompare: false))
+					{
+						num20 = Conversions.ToDecimal(Operators.AddObject(num20, dataRow2["hour_attendance"]));
+						num21 = new decimal(Convert.ToDouble(num21) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "D", TextCompare: false))
+					{
+						num22 = new decimal(Convert.ToDouble(num22) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "TP", TextCompare: false))
+					{
+						object left3 = dataRow2["trip_type_code"];
+						if (Operators.ConditionalCompareObjectEqual(left3, 1, TextCompare: false))
+						{
+							num10 = new decimal(Convert.ToDouble(num10) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean(Conversions.ToBoolean(Operators.CompareObjectEqual(left3, 2, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left3, 4, TextCompare: false))))
+						{
+							num8 = new decimal(Convert.ToDouble(num8) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean(Conversions.ToBoolean(Operators.CompareObjectEqual(left3, 3, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left3, 5, TextCompare: false))))
+						{
+							num9 = new decimal(Convert.ToDouble(num9) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "TPN", TextCompare: false))
+					{
+						object left4 = dataRow2["trip_type_code"];
+						if (Operators.ConditionalCompareObjectEqual(left4, 1, TextCompare: false))
+						{
+							num13 = new decimal(Convert.ToDouble(num13) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean(Conversions.ToBoolean(Operators.CompareObjectEqual(left4, 2, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left4, 4, TextCompare: false))))
+						{
+							num11 = new decimal(Convert.ToDouble(num11) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else if (Conversions.ToBoolean(Conversions.ToBoolean(Operators.CompareObjectEqual(left4, 3, TextCompare: false)) || Conversions.ToBoolean(Operators.CompareObjectEqual(left4, 5, TextCompare: false))))
+						{
+							num12 = new decimal(Convert.ToDouble(num12) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "B", TextCompare: false))
+					{
+						num23 = new decimal(Convert.ToDouble(num23) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "F", TextCompare: false))
+					{
+						num24 = new decimal(Convert.ToDouble(num24) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "SEP", TextCompare: false))
+					{
+						if (Operators.ConditionalCompareObjectEqual(dataRow2["detail_code"], 3, TextCompare: false))
+						{
+							num28 = new decimal(Convert.ToDouble(num28) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+						else
+						{
+							num27 = new decimal(Convert.ToDouble(num27) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+						}
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "I", TextCompare: false))
+					{
+						num29 = new decimal(Convert.ToDouble(num29) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "DEC", TextCompare: false))
+					{
+						if (Operators.ConditionalCompareObjectEqual(dataRow2["detail_name"], "Pagibig", TextCompare: false))
+						{
+							num30 = Conversions.ToDecimal(Operators.AddObject(num30, dataRow2["amount"]));
+						}
+						else if (Operators.ConditionalCompareObjectEqual(dataRow2["detail_name"], "Philhealth", TextCompare: false))
+						{
+							num31 = Conversions.ToDecimal(Operators.AddObject(num31, dataRow2["amount"]));
+						}
+						else if (Operators.ConditionalCompareObjectEqual(dataRow2["detail_name"], "SSS", TextCompare: false))
+						{
+							num32 = Conversions.ToDecimal(Operators.AddObject(num32, dataRow2["amount"]));
+						}
+						else if (Operators.ConditionalCompareObjectEqual(dataRow2["detail_name"], "Withholding Tax", TextCompare: false))
+						{
+							num33 = Conversions.ToDecimal(Operators.AddObject(num33, dataRow2["amount"]));
+						}
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "SIL", TextCompare: false))
+					{
+						num25 = new decimal(Convert.ToDouble(num25) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "13", TextCompare: false))
+					{
+						num26 = new decimal(Convert.ToDouble(num26) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "LP", TextCompare: false))
+					{
+						num34 = new decimal(Convert.ToDouble(num34) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "LS", TextCompare: false))
+					{
+						num35 = new decimal(Convert.ToDouble(num35) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "LC", TextCompare: false))
+					{
+						num36 = new decimal(Convert.ToDouble(num36) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+					else if (Operators.ConditionalCompareObjectEqual(left, "A", TextCompare: false))
+					{
+						num37 = new decimal(Convert.ToDouble(num37) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["amount"]), "####.00")) + Conversions.ToDouble(Strings.Format(RuntimeHelpers.GetObjectValue(dataRow2["mwe_amount"]), "####.00")));
+					}
+				}
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[1] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num2 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[2] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["employee_name"] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[3] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["department"] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[4] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["alias"] }, null, null, OptimisticSet: false, RValueBase: true);
+				decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(num5, num6), num14), num15), num16), num17), num18);
+				decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(decimal.Add(num19, num21), num22), num23), num24), num25), num27), num28);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[5] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num4 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[6] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { decimal.Divide(num4, d) }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[7] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num3 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[8] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { text2 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[9] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { text3 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[10] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num5, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[11] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num6, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[12] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num8, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[13] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num9, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[14] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num10, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[15] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num11, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[16] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num12, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[17] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num13, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[18] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num14, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[19] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num15, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[20] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num16, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[21] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num17, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[22] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num18, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[23] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Strings.Format(num7, "#,##0.00") }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[24] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(J" + Conversions.ToString(num) + ":W" + Conversions.ToString(num) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[25] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num19 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[26] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num20 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[27] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num21 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[28] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num22 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[29] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num23 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[30] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num24 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[31] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num25 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[32] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num26 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[33] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num27 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[34] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num28 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[35] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(AA" + Conversions.ToString(num) + ":AH" + Conversions.ToString(num) + ",Y" + Conversions.ToString(num) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[36] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num29 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[37] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num30 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[38] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num31 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[39] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num32 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[40] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num33 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[41] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num34 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[42] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num35 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[43] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(J" + Conversions.ToString(num) + ":W" + Conversions.ToString(num) + ",Y" + Conversions.ToString(num) + ",AA" + Conversions.ToString(num) + ":AH" + Conversions.ToString(num) + ")-SUM(AJ" + Conversions.ToString(num) + ":AP" + Conversions.ToString(num) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[44] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num36 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[45] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num37 }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[46] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(J" + Conversions.ToString(num) + ":W" + Conversions.ToString(num) + ",Y" + Conversions.ToString(num) + ",AA" + Conversions.ToString(num) + ":AH" + Conversions.ToString(num) + ")-SUM(AJ" + Conversions.ToString(num) + ":AP" + Conversions.ToString(num) + ") -AR" + Conversions.ToString(num) + "+AS" + Conversions.ToString(num) }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeLeft }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+				int num39 = 1;
+				do
+				{
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num39] + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+					num39++;
+				}
+				while (num39 <= 46);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) + ":AT" + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+				num++;
+			}
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "J" + Conversions.ToString(num) + ":AT" + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlDouble }, null, null, OptimisticSet: false, RValueBase: true);
+			num++;
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { "TOTAL" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) + ":I" + Conversions.ToString(num) }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) + ":AT" + Conversions.ToString(num) }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 11 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { "A" + Conversions.ToString(num) + ":AT" + Conversions.ToString(num) }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+			int num40 = 11;
+			do
+			{
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num40] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(" + array[num40] + "5:" + array[num40] + Conversions.ToString(num - 1) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+				num40++;
+			}
+			while (num40 <= 46);
+			ccTextBox ccTextBox2;
+			if (optExcludeAdjustment.Checked)
+			{
+				object instance5 = objectValue2;
+				object[] array15 = new object[1] { (ccTextBox2 = txtFilePath).Text };
+				array8 = array15;
+				bool[] array16 = new bool[1] { true };
+				array10 = array16;
+				NewLateBinding.LateCall(instance5, null, "SaveAs", array15, null, null, array16, IgnoreReturn: true);
+				if (array10[0])
+				{
+					ccTextBox2.Text = (string)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(string));
+				}
+				objectValue3 = null;
+				objectValue2 = null;
+				NewLateBinding.LateCall(objectValue, null, "Quit", new object[0], null, null, null, IgnoreReturn: true);
+				objectValue = null;
+				GC.Collect();
+				return;
+			}
+			int num41 = 0;
+			int num42 = 0;
+			object objectValue4;
+			if (Operators.ConditionalCompareObjectEqual(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue2, null, "Worksheets", new object[0], null, null, null), null, "Count", new object[0], null, null, null), 1, TextCompare: false))
+			{
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue2, null, "Worksheets", new object[0], null, null, null), null, "Add", new object[0], null, null, null), null, "Name", new object[1] { "Sheet2" }, null, null, OptimisticSet: false, RValueBase: true);
+				objectValue4 = RuntimeHelpers.GetObjectValue(NewLateBinding.LateGet(objectValue2, null, "Worksheets", new object[1] { 1 }, null, null, null));
+			}
+			else
+			{
+				objectValue4 = RuntimeHelpers.GetObjectValue(NewLateBinding.LateGet(objectValue2, null, "Worksheets", new object[1] { 2 }, null, null, null));
+			}
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A1:B1" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A1" }, null, null, null), null, "Value", new object[1] { "DATE : " + lblDateRangeData.Text.Trim() }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 10 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A1" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A2:B2" }, null, null, null), null, "Merge", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A2" }, null, null, null), null, "Value", new object[1] { modFunctions.GetCompanyName() }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A2" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A2" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A2" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+			SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+			SqlCommand sqlCommand = new SqlCommand();
+			sqlCommand.Connection = sqlConnection;
+			sqlConnection.Open();
+			num = 1;
+			do
+			{
+				object instance6 = objectValue4;
+				object[] array17 = new object[1] { num };
+				array8 = array17;
+				bool[] array18 = new bool[1] { true };
+				array10 = array18;
+				object instance7 = NewLateBinding.LateGet(instance6, null, "Columns", array17, null, null, array18);
+				if (array10[0])
+				{
+					num = (int)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(int));
+				}
+				NewLateBinding.LateSetComplex(instance7, null, "ColumnWidth", new object[1] { array6[num] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num] + "5" }, null, null, null), null, "Value", new object[1] { array5[num] }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num] + "5" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num] + "5" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num] + "5" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num] + "5" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+				num++;
+			}
+			while (num <= 3);
+			sqlCommand.CommandText = "SELECT code, RTRIM(name) AS name FROM Adjustment WHERE type = 'O' OR type = 'C'";
+			SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+			if (sqlDataReader.Read())
+			{
+				do
+				{
+					num41++;
+					num42 = num41 + 3;
+					object instance8 = objectValue4;
+					object[] array19 = new object[1] { num42 };
+					array8 = array19;
+					bool[] array20 = new bool[1] { true };
+					array10 = array20;
+					object instance9 = NewLateBinding.LateGet(instance8, null, "Columns", array19, null, null, array20);
+					if (array10[0])
+					{
+						num42 = (int)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(int));
+					}
+					NewLateBinding.LateSetComplex(instance9, null, "ColumnWidth", new object[1] { 14 }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "4" }, null, null, null), null, "Value", new object[1] { NewLateBinding.LateGet(null, typeof(Strings), "UCase", new object[1] { sqlDataReader.GetValue(0) }, null, null, null) }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "4" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "4" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num42] + "4" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "5" }, null, null, null), null, "Value", new object[1] { NewLateBinding.LateGet(null, typeof(Strings), "UCase", new object[1] { sqlDataReader.GetValue(1) }, null, null, null) }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "5" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "5" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "5" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+					NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "5" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+					if (Operators.ConditionalCompareObjectEqual(sqlDataReader.GetValue(0), 8, TextCompare: false))
+					{
+						num41++;
+						num42 = num41 + 3;
+						object instance10 = objectValue4;
+						object[] array21 = new object[1] { num42 };
+						array8 = array21;
+						bool[] array22 = new bool[1] { true };
+						array10 = array22;
+						object instance11 = NewLateBinding.LateGet(instance10, null, "Columns", array21, null, null, array22);
+						if (array10[0])
+						{
+							num42 = (int)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(int));
+						}
+						NewLateBinding.LateSetComplex(instance11, null, "ColumnWidth", new object[1] { 14 }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "4" }, null, null, null), null, "Value", new object[1] { 9 }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "4" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "4" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue3, null, "Range", new object[1] { array[num42] + "4" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "5" }, null, null, null), null, "Value", new object[1] { "RETURN CONTRIBUTION" }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "5" }, null, null, null), null, "WrapText", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "5" }, null, null, null), null, "HorizontalAlignment", new object[1] { Microsoft.Office.Interop.Excel.Constants.xlCenter }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "5" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeRight }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+						NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num42] + "5" }, null, null, null), null, "Interior", new object[0], null, null, null), null, "ColorIndex", new object[1] { 34 }, null, null, OptimisticSet: false, RValueBase: true);
+					}
+				}
+				while (sqlDataReader.Read());
+			}
+			else
+			{
+				num41 = 0;
+			}
+			sqlDataReader.Close();
+			sqlConnection.Close();
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeLeft }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A5" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeLeft }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A3:" + array[num42] + "3" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A4:" + array[num42] + "4" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A5:" + array[num42] + "5" }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlContinuous }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A4:" + array[num42] + "4" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A4:" + array[num42] + "4" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A4:" + array[num42] + "4" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A5:" + array[num42] + "5" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Name", new object[1] { "Tahoma" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A5:" + array[num42] + "5" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 8 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A5:" + array[num42] + "5" }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+			SqlConnection sqlConnection2 = new SqlConnection(modVariable.strConnection);
+			SqlCommand sqlCommand2 = new SqlCommand();
+			int num43 = 0;
+			bool flag2 = false;
+			DataTable dataTable3 = myDSGrid.Tables["Employee"];
+			sqlCommand2.Connection = sqlConnection2;
+			sqlConnection2.Open();
+			num = 6;
+			num2 = 1;
+			DataRow[] array23 = dataTable3.Select("", "department ASC, employee_name ASC");
+			foreach (DataRow dataRow in array23)
+			{
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[1] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { num2 }, null, null, OptimisticSet: false, RValueBase: true);
+				text = Strings.Trim(Conversions.ToString(dataRow["employee_name"]));
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[2] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { text }, null, null, OptimisticSet: false, RValueBase: true);
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[3] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { dataRow["department"] }, null, null, OptimisticSet: false, RValueBase: true);
+				sqlCommand2.CommandText = Conversions.ToString(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject("SELECT Off_Payroll_Adjustment.adjustment_code, SUM(AMOUNT) AS amount FROM Off_Payroll INNER JOIN Off_Payroll_Adjustment INNER JOIN Adjustment ON Off_Payroll_Adjustment.adjustment_code = Adjustment.code ON Off_Payroll.ref_code = Off_Payroll_Adjustment.ref_code WHERE employee_code = ", dataRow["employee_code"]), " AND (Adjustment.type = 'O' OR Adjustment.type = 'C') AND Off_Payroll_Adjustment.date_day BETWEEN '"), Strings.Format(datGlobeBeginSelection, "MM/dd/yyyy")), "' AND '"), Strings.Format(datGlobeEndSelection, "MM/dd/yyyy")), "' GROUP BY Off_Payroll_Adjustment.adjustment_code "));
+				SqlDataReader sqlDataReader2 = sqlCommand2.ExecuteReader();
+				if (sqlDataReader2.Read())
+				{
+					do
+					{
+						num43 = 4;
+						flag2 = false;
+						do
+						{
+							if (Operators.ConditionalCompareObjectEqual(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num43] + Conversions.ToString(4) }, null, null, null), null, "Value", new object[0], null, null, null), sqlDataReader2.GetValue(0), TextCompare: false))
+							{
+								NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num43] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { sqlDataReader2.GetValue(1) }, null, null, OptimisticSet: false, RValueBase: true);
+								NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num43] + Conversions.ToString(num) }, null, null, null), null, "NumberFormat", new object[1] { "_(* #,##0.00_);_(* (#,##0.00);_(* \"-\"??_);_(@_)" }, null, null, OptimisticSet: false, RValueBase: true);
+								flag2 = true;
+							}
+							num43++;
+						}
+						while (!flag2);
+						if (Operators.ConditionalCompareObjectEqual(sqlDataReader2.GetValue(0), 8, TextCompare: false))
+						{
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num43] + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { Operators.NegateObject(sqlDataReader2.GetValue(1)) }, null, null, OptimisticSet: false, RValueBase: true);
+							NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[num43] + Conversions.ToString(num) }, null, null, null), null, "NumberFormat", new object[1] { "_(* #,##0.00_);_(* (#,##0.00);_(* \"-\"??_);_(@_)" }, null, null, OptimisticSet: false, RValueBase: true);
+							num43++;
+						}
+					}
+					while (sqlDataReader2.Read());
+				}
+				sqlDataReader2.Close();
+				num2++;
+				num++;
+			}
+			sqlConnection2.Close();
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "D" + Conversions.ToString(num) + ":" + array[num42] + Conversions.ToString(num) }, null, null, null), null, "Borders", new object[1] { Excel.XlBordersIndex.xlEdgeBottom }, null, null, null), null, "LineStyle", new object[1] { Excel.XlLineStyle.xlDouble }, null, null, OptimisticSet: false, RValueBase: true);
+			num++;
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A" + Conversions.ToString(num) }, null, null, null), null, "Value", new object[1] { "TOTAL" }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A" + Conversions.ToString(num) + ":" + array[num42] + Conversions.ToString(num) }, null, null, null), null, "Font", new object[0], null, null, null), null, "Size", new object[1] { 11 }, null, null, OptimisticSet: false, RValueBase: true);
+			NewLateBinding.LateSetComplex(NewLateBinding.LateGet(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { "A" + Conversions.ToString(num) + ":" + array[num42] + Conversions.ToString(num) }, null, null, null), null, "Font", new object[0], null, null, null), null, "Bold", new object[1] { true }, null, null, OptimisticSet: false, RValueBase: true);
+			int num44 = num42;
+			for (int l = 4; l <= num44; l++)
+			{
+				NewLateBinding.LateSetComplex(NewLateBinding.LateGet(objectValue4, null, "Range", new object[1] { array[l] + Conversions.ToString(num) }, null, null, null), null, "Formula", new object[1] { "=Sum(" + array[l] + "6:" + array[l] + Conversions.ToString(num - 2) + ")" }, null, null, OptimisticSet: false, RValueBase: true);
+			}
+			NewLateBinding.LateCall(NewLateBinding.LateGet(objectValue4, null, "Rows", new object[1] { 4 }, null, null, null), null, "Delete", new object[0], null, null, null, IgnoreReturn: true);
+			NewLateBinding.LateCall(objectValue2, null, "SaveAs", array8 = new object[1] { (ccTextBox2 = txtFilePath).Text }, null, null, array10 = new bool[1] { true }, IgnoreReturn: true);
+			if (array10[0])
+			{
+				ccTextBox2.Text = (string)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array8[0]), typeof(string));
+			}
+			objectValue3 = null;
+			if (optIncludeAdjustment.Checked)
+			{
+				objectValue4 = null;
+			}
+			objectValue2 = null;
+			NewLateBinding.LateCall(objectValue, null, "Quit", new object[0], null, null, null, IgnoreReturn: true);
+			objectValue = null;
+			GC.Collect();
+		}
+	}
+
+	private decimal GetLeaveWithPay(int intEmployeeCode, DateTime datCurrentMonthStart, DateTime datCurrentMonthEnd)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		bool flag = false;
+		sqlCommand.Connection = sqlConnection;
+		sqlConnection.Open();
+		sqlCommand.CommandText = "SELECT start_date, end_date, type FROM Employee_Employment WHERE status = 'U' AND employee_code = " + Conversions.ToString(intEmployeeCode) + " AND [start_date] <= '" + Conversions.ToString(datCurrentMonthEnd) + "' AND end_date >= '" + Conversions.ToString(datCurrentMonthStart) + "'";
+		SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+		DateTime dateTime2;
+		DateTime dateTime;
+		if (sqlDataReader.Read())
+		{
+			dateTime = Conversions.ToDate(sqlDataReader.GetValue(0));
+			dateTime2 = Conversions.ToDate(sqlDataReader.GetValue(1));
+		}
+		else
+		{
+			dateTime = new DateTime(1, 1, 1);
+			dateTime2 = new DateTime(1, 1, 1);
+			flag = true;
+		}
+		sqlDataReader.Close();
+		string left = strCompanyPeriodSchedule;
+		DateTime dateTime3 = default;
+		if (Operators.CompareString(left, "R", TextCompare: false) != 0)
+		{
+			if (Operators.CompareString(left, "I", TextCompare: false) == 0)
+			{
+				dateTime3 = datGlobeGetStartingYearFromCheckPeriod;
+			}
+		}
+		else
+		{
+			dateTime3 = new DateTime(intGlobeSelectedPeriodYear, 1, 1);
+		}
+		DateTime dateTime4 = dateTime3.AddMonths(12).AddDays(-1.0);
+		if (flag)
+		{
+			dateTime = dateTime3;
+			dateTime2 = dateTime4;
+		}
+		dateTime = dateTime3;
+		if (DateTime.Compare(dateTime2, dateTime4) > 0)
+		{
+			dateTime2 = dateTime4;
+		}
+		sqlCommand.CommandText = "SELECT SUM(leave_hour) AS leave_hour FROM Off_Payroll_Leave WHERE benefit_code = " + Conversions.ToString(1) + " AND leave_with_pay = 'Y' AND date_day BETWEEN  '" + Strings.Format(dateTime, "MM/dd/yyyy") + "' AND '" + Strings.Format(dateTime2, "MM/dd/yyyy") + "' AND ref_code in (SELECT ref_code FROM Off_Payroll WHERE employee_code = " + Conversions.ToString(intEmployeeCode) + ") GROUP BY benefit_code";
+		sqlDataReader = sqlCommand.ExecuteReader();
+		decimal result = ((!sqlDataReader.Read()) ? 0m : Conversions.ToDecimal(sqlDataReader.GetValue(0)));
+		sqlDataReader.Close();
+		sqlConnection.Close();
+		return result;
+	}
+
+	private void ProcessForm(ref Form Forms, string strAccessForm)
+	{
+		if ((Operators.CompareString(modCipher.FindAccess(modVariable.strShareCurrentPosition, strAccessForm, "ADD"), "Y", TextCompare: false) == 0) | (Operators.CompareString(modCipher.FindAccess(modVariable.strShareCurrentPosition, strAccessForm, "UPDATE"), "Y", TextCompare: false) == 0) | (Operators.CompareString(modCipher.FindAccess(modVariable.strShareCurrentPosition, strAccessForm, "DELETE"), "Y", TextCompare: false) == 0))
+		{
+			AddOwnedForm(Forms);
+			Forms.Show();
+			Hide();
+			return;
+		}
+		frmPasswordAccess frmPasswordAccess2 = new frmPasswordAccess();
+		modVariable.strShareOverwriteAccess = "";
+		AddOwnedForm(Forms);
+		Forms.AddOwnedForm(frmPasswordAccess2);
+		frmPasswordAccess2.strForm = strAccessForm;
+		frmPasswordAccess2.strAccess = "ADD";
+		frmPasswordAccess2.Show();
+		Hide();
+	}
+
+	public override void ProcessOK()
+	{
+		frmRPViewerReport frmRPViewerReport2 = new frmRPViewerReport();
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		SqlConnection sqlConnection2 = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand2 = new SqlCommand();
+		bool flag = false;
+		bool blnGettingAnnual = false;
+		bool flag2 = false;
+		bool flag3 = true;
+		txtFilePath.Text = Strings.Replace(txtFilePath.Text.Trim(), "'", Conversions.ToString(Strings.Chr(180)), 1, -1, CompareMethod.Text);
+		if (optExcelFormat.Checked)
+		{
+			string strFieldName = lblFilePath.Text;
+			TextBox o = txtFilePath;
+			modValidation.NotBlank(strFieldName, ref flag3, ref o);
+			txtFilePath = (ccTextBox)o;
+			if (!flag3)
+			{
+				return;
+			}
+		}
+		Enabled = false;
+		MonthGridDelete();
+		MonthFill(0.0);
+		sqlConnection.Open();
+		sqlCommand.Connection = sqlConnection;
+		sqlCommand2.Connection = sqlConnection2;
+		if (intGlobeSelectedPeriodMonth == 12)
+		{
+			flag2 = true;
+		}
+		pnlProgressBar.Visible = true;
+		prbProgress.Value = 0;
+		prbProgress.Maximum = grdEmployee.RowCount;
+		Enabled = false;
+		checked
+		{
+			int num = grdEmployee.RowCount - 1;
+			for (int i = 0; i <= num; i++)
+			{
+				sqlCommand.CommandText = Conversions.ToString(Operators.ConcatenateObject("SELECT Employee.code, company_id, last_name, first_name, middle_name, suffix, tin, sss, philhealth, pagibig, Off_Payroll.ref_code, from_date, compute_pagibig, compute_philhealth, compute_SSS, compute_tax FROM Off_Payroll INNER JOIN Employee ON Off_Payroll.employee_code = Employee.code WHERE period_month = " + Conversions.ToString(intGlobeSelectedPeriodMonth) + " AND period_year = " + Conversions.ToString(intGlobeSelectedPeriodYear) + " AND Employee.code = ", grdEmployee[0, i].Value));
+				SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+				if (sqlDataReader.Read())
+				{
+					do
+					{
+						string strName = Strings.Trim(Strings.Trim(Conversions.ToString(sqlDataReader.GetValue(2))) + ", " + Strings.Trim(Conversions.ToString(sqlDataReader.GetValue(3))) + " " + Strings.Trim(Conversions.ToString(sqlDataReader.GetValue(4))) + " " + Strings.Trim(Conversions.ToString(sqlDataReader.GetValue(5))));
+						flag = false;
+						decGlobePrintedFor13thMonth = 0m;
+						intGlobeAnnualEmployeeEmploymentCalendarYearDays = 0;
+						decGlobeClaimTaxWithheld = 0m;
+						decGlobePrintedForSIL = 0m;
+						intGlobeAnnualEmployeeEmploymentEndCalendarYearDays = 0;
+						CheckEmploymentStatus(Conversions.ToInteger(sqlDataReader.GetValue(0)), datGlobeBeginSelection, datGlobeEndSelection, ref flag, ref datGlobeEmploymentStart, ref datGlobeEmploymentEnd, ref strGlobeEmploymentBenefit);
+						intGlobeAnnualCurrentEndPeriodMonth = intGlobeWithinCurrentEndPeriodMonth;
+						ComputePayrollOther(Conversions.ToDouble(sqlDataReader.GetValue(10)), Conversions.ToInteger(sqlDataReader.GetValue(0)), strName, datGlobeBeginSelection, datGlobeEndSelection, "MONTH", "YES");
+						ComputePayroll(Conversions.ToDouble(sqlDataReader.GetValue(10)), Conversions.ToInteger(sqlDataReader.GetValue(0)), strName, datGlobeBeginSelection, datGlobeEndSelection, "MONTH");
+						ComputeIncludeBasicSalary(Conversions.ToDouble(sqlDataReader.GetValue(10)), Conversions.ToInteger(sqlDataReader.GetValue(0)), strName, datGlobeBeginSelection, datGlobeEndSelection, "MONTH");
+						if (Operators.CompareString(strTripFeatureON, "Y", TextCompare: false) == 0)
+						{
+							ComputeTrip(Conversions.ToDouble(sqlDataReader.GetValue(10)), Conversions.ToInteger(sqlDataReader.GetValue(0)), strName, datGlobeBeginSelection, datGlobeEndSelection, "MONTH");
+						}
+						if (flag | flag2)
+						{
+							sqlConnection2.Open();
+							sqlCommand2.CommandText = Conversions.ToString(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject("SELECT Employee.code, company_id, last_name, first_name, middle_name, suffix, tin, sss, philhealth, pagibig, Off_Payroll.ref_code, from_date, compute_pagibig, compute_philhealth, compute_SSS, compute_tax FROM Off_Payroll INNER JOIN Employee ON Off_Payroll.employee_code = Employee.code WHERE employee_code = ", sqlDataReader.GetValue(0)), " AND period_month >= 1 AND period_month <= "), intGlobeSelectedPeriodMonth - 1), " AND period_year = "), intGlobeSelectedPeriodYear), " ORDER BY period_month"));
+							SqlDataReader sqlDataReader2 = sqlCommand2.ExecuteReader();
+							if (sqlDataReader2.Read())
+							{
+								do
+								{
+									strName = Strings.Trim(Strings.Trim(Conversions.ToString(sqlDataReader2.GetValue(2))) + ", " + Strings.Trim(Conversions.ToString(sqlDataReader2.GetValue(3))) + " " + Strings.Trim(Conversions.ToString(sqlDataReader2.GetValue(4))) + " " + Strings.Trim(Conversions.ToString(sqlDataReader2.GetValue(5))));
+									DateTime dateTime = Conversions.ToDate(sqlDataReader2.GetValue(11));
+									DateTime dateTime2 = dateTime.AddMonths(1).AddDays(-1.0);
+									ComputePayrollOther(Conversions.ToDouble(sqlDataReader2.GetValue(10)), Conversions.ToInteger(sqlDataReader2.GetValue(0)), strName, dateTime, dateTime2, "ANNUAL", "YES");
+									CheckEmploymentStatus(Conversions.ToInteger(sqlDataReader2.GetValue(0)), dateTime, dateTime2, ref blnGettingAnnual, ref datGlobeEmploymentStart, ref datGlobeEmploymentEnd, ref strGlobeEmploymentBenefit);
+									ComputePayroll(Conversions.ToDouble(sqlDataReader2.GetValue(10)), Conversions.ToInteger(sqlDataReader2.GetValue(0)), strName, dateTime, dateTime2, "ANNUAL");
+									ComputeIncludeBasicSalary(Conversions.ToDouble(sqlDataReader2.GetValue(10)), Conversions.ToInteger(sqlDataReader2.GetValue(0)), strName, dateTime, dateTime2, "ANNUAL");
+									if (Operators.CompareString(strTripFeatureON, "Y", TextCompare: false) == 0)
+									{
+										ComputeTrip(Conversions.ToDouble(sqlDataReader2.GetValue(10)), Conversions.ToInteger(sqlDataReader2.GetValue(0)), strName, dateTime, dateTime2, "ANNUAL");
+									}
+									if (blnGettingAnnual)
+									{
+										ComputeDeduction(Conversions.ToDouble(sqlDataReader2.GetValue(10)), Conversions.ToInteger(sqlDataReader2.GetValue(0)), strName, dateTime, dateTime2, "ANNUAL", "ANNUAL");
+									}
+									else
+									{
+										ComputeDeduction(Conversions.ToDouble(sqlDataReader2.GetValue(10)), Conversions.ToInteger(sqlDataReader2.GetValue(0)), strName, dateTime, dateTime2, "ANNUAL", "MONTH");
+									}
+								}
+								while (sqlDataReader2.Read());
+							}
+							sqlDataReader2.Close();
+							sqlConnection2.Close();
+							if ((intGlobeAnnualCurrentEndPeriodMonth < 12) & (intGlobeSelectedPeriodMonth == 12))
+							{
+								intGlobeWithinCurrentEndPeriodMonth = 12;
+							}
+							else
+							{
+								intGlobeWithinCurrentEndPeriodMonth = intGlobeAnnualCurrentEndPeriodMonth;
+							}
+							ComputeDeduction(Conversions.ToDouble(sqlDataReader.GetValue(10)), Conversions.ToInteger(sqlDataReader.GetValue(0)), strName, datGlobeBeginSelection, datGlobeEndSelection, "MONTH", "ANNUAL");
+						}
+						else
+						{
+							ComputeDeduction(Conversions.ToDouble(sqlDataReader.GetValue(10)), Conversions.ToInteger(sqlDataReader.GetValue(0)), strName, datGlobeBeginSelection, datGlobeEndSelection, "MONTH", "MONTH");
+						}
+					}
+					while (sqlDataReader.Read());
+				}
+				sqlDataReader.Close();
+				prbProgress.Value += 1;
+			}
+			sqlConnection.Close();
+			pnlProgressBar.Visible = false;
+			grdAnnual.DataSource = myMonthDSGrid;
+			if (grdAnnual.RowCount == 0)
+			{
+				flag3 = false;
+			}
+			if (flag3)
+			{
+				frmRPViewerReport2.strReportForm = "frmRPOffPayroll";
+				frmRPViewerReport2.strReportTable = "RPPayroll";
+				frmRPViewerReport2.strReportSubTitle = lblDateRangeData.Text;
+				frmRPViewerReport2.myPublicDS = myMonthDSGrid;
+				frmRPViewerReport2.strFormType = "REPORT";
+				if (optVertical.Checked)
+				{
+					frmRPViewerReport2.strReportType = "Style Vertical";
+				}
+				else if (optHorizontalBasic.Checked)
+				{
+					frmRPViewerReport2.strReportType = "Style Horizontal Basic";
+				}
+				else if (optHorizontalOtherBenefit.Checked)
+				{
+					frmRPViewerReport2.strReportType = "Style Horizontal Other Benefit";
+				}
+				else if (optHorizontal13thMonthPay.Checked)
+				{
+					frmRPViewerReport2.strReportType = "Style Horizontal 13th Month Pay";
+				}
+				else if (optHorizontalSeparation.Checked)
+				{
+					frmRPViewerReport2.strReportType = "Style Horizontal Separation";
+				}
+				else
+				{
+					if (!optHorizontalSIL.Checked)
+					{
+						ExcelConvertPayrollTrip();
+						Enabled = true;
+						modMessages.DoneFileInfo();
+						return;
+					}
+					frmRPViewerReport2.strReportType = "Style Horizontal SIL";
+				}
+				frmRPViewerReport2.Show();
+				frmRPViewerReport2.ProcessReport();
+				Enabled = true;
+			}
+			else
+			{
+				pnlProgressBar.Visible = false;
+				Enabled = true;
+				modMessages.NoRecordInfo();
+			}
+		}
+	}
+
+	public void LoadEmployee()
+	{
+		object[] array = new object[1];
+		bool flag = false;
+		bool flag2 = true;
+		DataTable dataTable = myDSGrid.Tables["Employee"];
+		if (!flag2)
+		{
+			return;
+		}
+		Enabled = false;
+		if (!flag2)
+		{
+			return;
+		}
+		cmbEmployee.SelectedIndex = 0;
+		checked
+		{
+			int num = cmbEmployee.Items.Count - 1;
+			for (int i = 0; i <= num; i++)
+			{
+				array[0] = RuntimeHelpers.GetObjectValue(cmbEmployee.SelectedValue);
+				DataRow dataRow = dataTable.Rows.Find(array);
+				if (dataRow == null)
+				{
+					flag = true;
+					dataRow = dataTable.NewRow();
+					dataRow["employee_code"] = RuntimeHelpers.GetObjectValue(cmbEmployee.SelectedValue);
+					dataRow["employee_name"] = cmbEmployee.Text.Trim();
+					dataRow["alias"] = modFunctions.GetEmployeeAlias(Conversions.ToInteger(cmbEmployee.SelectedValue));
+					dataRow["department"] = cmbDepartment.Text.Trim();
+					dataTable.Rows.Add(dataRow);
+				}
+				if (cmbEmployee.SelectedIndex + 1 <= cmbEmployee.Items.Count - 1)
+				{
+					cmbEmployee.SelectedIndex += 1;
+				}
+			}
+			if (flag)
+			{
+				modMessages.DoneLoadInfo("Employee");
+			}
+			Enabled = true;
+			RefreshButton();
+			cmbEmployee.Focus();
+		}
+	}
+
+	private void RecordIn()
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		object[] array = new object[1];
+		bool flag = true;
+		sqlConnection.Open();
+		sqlCommand.Connection = sqlConnection;
+		sqlCommand.CommandText = Conversions.ToString(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject("SELECT ref_code FROM Off_Payroll WHERE employee_code = ", cmbEmployee.SelectedValue), " AND period_year = "), nudOtherYear.Value), " AND period_month = "), nudOtherMonth.Value));
+		SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+		if (!sqlDataReader.Read())
+		{
+			flag = false;
+			modMessages.FileNotExistError("Employee's Off_Payroll");
+			cmbEmployee.Focus();
+			return;
+		}
+		sqlDataReader.Close();
+		sqlConnection.Close();
+		DataTable dataTable = myDSGrid.Tables["Employee"];
+		if (flag)
+		{
+			array[0] = RuntimeHelpers.GetObjectValue(cmbEmployee.SelectedValue);
+			DataRow dataRow = dataTable.Rows.Find(array);
+			if (dataRow != null)
+			{
+				modMessages.ItemInError();
+				cmbEmployee.Focus();
+				return;
+			}
+			dataRow = dataTable.NewRow();
+			dataRow["employee_code"] = RuntimeHelpers.GetObjectValue(cmbEmployee.SelectedValue);
+			dataRow["employee_name"] = cmbEmployee.Text.Trim();
+			dataRow["alias"] = modFunctions.GetEmployeeAlias(Conversions.ToInteger(cmbEmployee.SelectedValue));
+			dataRow["department"] = cmbDepartment.Text.Trim();
+			dataTable.Rows.Add(dataRow);
+			RefreshButton();
+			cmbEmployee.Focus();
+		}
+	}
+
+	private void RecordOut()
+	{
+		object[] array = new object[1];
+		DataTable dataTable = myDSGrid.Tables["Employee"];
+		array[0] = RuntimeHelpers.GetObjectValue(grdEmployee[0, grdEmployee.CurrentCell.RowIndex].Value);
+		cmbEmployee.SelectedValue = RuntimeHelpers.GetObjectValue(grdEmployee[0, grdEmployee.CurrentCell.RowIndex].Value);
+		dataTable.Rows.Find(array)?.Delete();
+		RefreshButton();
+		cmbEmployee.Focus();
+	}
+
+	private void RefreshButton()
+	{
+		if (grdEmployee.RowCount > 0)
+		{
+			btnArrowUp.Enabled = true;
+			lblYear.ForeColor = Color.Gray;
+			lblPeriod.ForeColor = Color.Gray;
+			nudOtherYear.Enabled = false;
+			nudOtherMonth.Enabled = false;
+		}
+		else
+		{
+			btnArrowUp.Enabled = false;
+			lblYear.ForeColor = Color.Black;
+			lblPeriod.ForeColor = Color.Black;
+			nudOtherYear.Enabled = true;
+			nudOtherMonth.Enabled = true;
+		}
+		if (cmbEmployee.Items.Count > 0)
+		{
+			btnArrowDown.Enabled = true;
+			btnArrowDownDouble.Enabled = true;
+		}
+		else
+		{
+			btnArrowDown.Enabled = false;
+			btnArrowDownDouble.Enabled = false;
+		}
+	}
+
+	private void btnArrowDown_Click(object sender, EventArgs e)
+	{
+		RecordIn();
+	}
+
+	private void btnArrowUp_Click(object sender, EventArgs e)
+	{
+		RecordOut();
+	}
+
+	private void btnArrowDownDouble_Click(object sender, EventArgs e)
+	{
+		LoadEmployee();
+	}
+
+	private void btnSVPath_Click(object sender, EventArgs e)
+	{
+		sdlgFile.FileName = "UNOFFICIALPAYROLLEXCEL_" + Conversions.ToString(nudOtherYear.Value) + Conversions.ToString(nudOtherMonth.Value) + ".xls";
+		if (sdlgFile.ShowDialog() == DialogResult.OK)
+		{
+			new FileInfo(sdlgFile.FileName);
+			txtFilePath.Text = sdlgFile.FileName;
+		}
+	}
+
+	private void cmbEmployee_SelectedIndexChanged(object sender, EventArgs e)
+	{
+		lblCodeData.Text = Conversions.ToString(cmbEmployee.SelectedValue);
+	}
+
+	private void cmbDepartment_SelectedValueChanged(object sender, EventArgs e)
+	{
+		ComboBox o = cmbEmployee;
+		modFunctions.FillEmployedDepartmentGroupingOnlyCombo("Employee", ref o, datGlobeBeginSelection, datGlobeEndSelection, Conversions.ToInteger(cmbDepartment.SelectedValue), Conversions.ToInteger(cmbGrouping.SelectedValue), "U");
+		cmbEmployee = o;
+		RefreshButton();
+		if (cmbEmployee.Items.Count == 0)
+		{
+			lblCodeData.Text = "";
+		}
+	}
+
+	private void cmbGrouping_SelectedValueChanged(object sender, EventArgs e)
+	{
+		ComboBox o = cmbEmployee;
+		modFunctions.FillEmployedDepartmentGroupingOnlyCombo("Employee", ref o, datGlobeBeginSelection, datGlobeEndSelection, Conversions.ToInteger(cmbDepartment.SelectedValue), Conversions.ToInteger(cmbGrouping.SelectedValue), "U");
+		cmbEmployee = o;
+		RefreshButton();
+		if (cmbEmployee.Items.Count == 0)
+		{
+			lblCodeData.Text = "";
+		}
+	}
+
+	public override void FormKeyDown(KeyEventArgs e)
+	{
+		if (e.Alt & (e.KeyCode == Keys.E) & btnArrowDown.Enabled)
+		{
+			RecordIn();
+		}
+		else if (e.Alt & (e.KeyCode == Keys.R) & btnArrowUp.Enabled)
+		{
+			RecordOut();
+		}
+		else if (e.KeyCode == Keys.F5)
+		{
+			PressF5();
+		}
+		else if (e.KeyCode == Keys.Escape)
+		{
+			Close();
+		}
+	}
+
+	private void frmRPPayroll_Load(object sender, EventArgs e)
+	{
+		SqlConnection sqlConnection = new SqlConnection(modVariable.strConnection);
+		SqlCommand sqlCommand = new SqlCommand();
+		string text = "";
+		ToolTip toolTip = new ToolTip();
+		toolTip.AutoPopDelay = 5000;
+		toolTip.InitialDelay = 1000;
+		toolTip.ReshowDelay = 500;
+		toolTip.ShowAlways = true;
+		toolTip.SetToolTip(btnArrowDownDouble, "Load All Employee within the Department and Grouping (Alt+F)");
+		nudOtherMonth.Value = new decimal(DateAndTime.Now.Month);
+		if (DateAndTime.Now.Year > 2050)
+		{
+			nudOtherYear.Value = 2050m;
+		}
+		else
+		{
+			nudOtherYear.Value = new decimal(DateAndTime.Now.Year);
+		}
+		sqlConnection.Open();
+		sqlCommand.Connection = sqlConnection;
+		sqlCommand.CommandText = "SELECT period_schedule, period_other_month, period_other_day FROM Company_Policy WHERE code = 1";
+		SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+		if (sqlDataReader.Read())
+		{
+			strCompanyPeriodSchedule = Conversions.ToString(sqlDataReader.GetValue(0));
+			intCompanyPeriodMonth = Conversions.ToInteger(sqlDataReader.GetValue(1));
+			intCompanyPeriodDay = Conversions.ToInteger(sqlDataReader.GetValue(2));
+		}
+		sqlDataReader.Close();
+		sqlConnection.Close();
+		CheckPeriod();
+		MonthFill(0.0);
+		ComboBox o;
+		if (Operators.CompareString(modVariable.strShareUserAccessAllDepartment, "Y", TextCompare: false) == 0)
+		{
+			o = cmbDepartment;
+			modFunctions.FillGlobalCombo("Department", ref o, "", "", "");
+			cmbDepartment = o;
+		}
+		else
+		{
+			o = cmbDepartment;
+			modFunctions.FillGlobalCombo("Department", ref o, " WHERE code IN " + modVariable.strShareUserAccessDepartmentCode, "", "");
+			cmbDepartment = o;
+		}
+		o = cmbGrouping;
+		modFunctions.FillGlobalCombo("Grouping", ref o, "", "", "");
+		cmbGrouping = o;
+		GridDelete();
+		GridFill();
+		o = cmbEmployee;
+		modFunctions.FillEmployedDepartmentGroupingOnlyCombo("Employee", ref o, datGlobeBeginSelection, datGlobeEndSelection, Conversions.ToInteger(cmbDepartment.SelectedValue), Conversions.ToInteger(cmbGrouping.SelectedValue), "U");
+		cmbEmployee = o;
+		RefreshButton();
+		switch (modFunctions.GetCompanyStylePayroll())
+		{
+		case "H":
+		case null:
+		case "":
+			optHorizontalBasic.Checked = true;
+			break;
+		case "E":
+			optExcelFormat.Checked = true;
+			break;
+		case "V":
+			optVertical.Checked = true;
+			break;
+		}
+		strTripFeatureON = modFunctions.GetCompanyFeatureTrip();
+		strSourceRate = modFunctions.GetCompanySourceRate();
+	}
+
+	private void nudOtherMonth_ValueChanged(object sender, EventArgs e)
+	{
+		CheckPeriod();
+		ComboBox o = cmbEmployee;
+		modFunctions.FillEmployedDepartmentGroupingOnlyCombo("Employee", ref o, datGlobeBeginSelection, datGlobeEndSelection, Conversions.ToInteger(cmbDepartment.SelectedValue), Conversions.ToInteger(cmbGrouping.SelectedValue), "U");
+		cmbEmployee = o;
+		RefreshButton();
+	}
+
+	private void nudOtherYear_ValueChanged(object sender, EventArgs e)
+	{
+		CheckPeriod();
+		ComboBox o = cmbEmployee;
+		modFunctions.FillEmployedDepartmentGroupingOnlyCombo("Employee", ref o, datGlobeBeginSelection, datGlobeEndSelection, Conversions.ToInteger(cmbDepartment.SelectedValue), Conversions.ToInteger(cmbGrouping.SelectedValue), "U");
+		cmbEmployee = o;
+		RefreshButton();
+	}
+
+	private void optExcelFormat_CheckedChanged(object sender, EventArgs e)
+	{
+		if (optExcelFormat.Checked)
+		{
+			grpType.Enabled = false;
+			optIncludeAdjustment.Checked = true;
+			lblFilePath.ForeColor = Color.Black;
+			txtFilePath.Enabled = true;
+			btnSVPath.Enabled = true;
+		}
+	}
+
+	private void optVertical_CheckedChanged(object sender, EventArgs e)
+	{
+		if (optVertical.Checked)
+		{
+			grpType.Enabled = true;
+			lblFilePath.ForeColor = Color.Gray;
+			txtFilePath.Enabled = false;
+			btnSVPath.Enabled = false;
+		}
+	}
+
+	private void optHorizontalBasic_CheckedChanged(object sender, EventArgs e)
+	{
+		if (optHorizontalBasic.Checked)
+		{
+			grpType.Enabled = false;
+			optExcludeAdjustment.Checked = true;
+			lblFilePath.ForeColor = Color.Gray;
+			txtFilePath.Enabled = false;
+			btnSVPath.Enabled = false;
+		}
+	}
+
+	private void optHorizontalOtherBenefit_CheckedChanged(object sender, EventArgs e)
+	{
+		if (optHorizontalOtherBenefit.Checked)
+		{
+			grpType.Enabled = false;
+			optExcludeAdjustment.Checked = true;
+			lblFilePath.ForeColor = Color.Gray;
+			txtFilePath.Enabled = false;
+			btnSVPath.Enabled = false;
+		}
+	}
+
+	private void optHorizontal13thMonthPay_CheckedChanged(object sender, EventArgs e)
+	{
+		if (optHorizontal13thMonthPay.Checked)
+		{
+			grpType.Enabled = false;
+			optExcludeAdjustment.Checked = true;
+			lblFilePath.ForeColor = Color.Gray;
+			txtFilePath.Enabled = false;
+			btnSVPath.Enabled = false;
+		}
+	}
+
+	private void optHorizontalSeparation_CheckedChanged(object sender, EventArgs e)
+	{
+		if (optHorizontalSeparation.Checked)
+		{
+			grpType.Enabled = false;
+			optExcludeAdjustment.Checked = true;
+			lblFilePath.ForeColor = Color.Gray;
+			txtFilePath.Enabled = false;
+			btnSVPath.Enabled = false;
+		}
+	}
+
+	private void optHorizontalSIL_CheckedChanged(object sender, EventArgs e)
+	{
+		if (optHorizontalSIL.Checked)
+		{
+			grpType.Enabled = false;
+			optExcludeAdjustment.Checked = true;
+			lblFilePath.ForeColor = Color.Gray;
+			txtFilePath.Enabled = false;
+			btnSVPath.Enabled = false;
+		}
+	}
+}

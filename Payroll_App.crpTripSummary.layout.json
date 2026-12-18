@@ -1,0 +1,529 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpTripSummary.rpt",
+  "tables": [
+    {
+      "name": "Department",
+      "location": "Department"
+    },
+    {
+      "name": "Employee_Name",
+      "location": "Employee_Name"
+    },
+    {
+      "name": "Grouping",
+      "location": "Grouping"
+    },
+    {
+      "name": "RPTrip",
+      "location": "RPTrip"
+    },
+    {
+      "name": "Destination",
+      "location": "Destination"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Employee",
+      "text": "RTRIM( RTRIM({Employee_Name.last_name}) + ', ' + RTRIM({Employee_Name.first_name}) + ' ' + RTRIM({Employee_Name.middle_name}) + ' ' + RTRIM({Employee_Name.suffix}))"
+    },
+    {
+      "name": "PresentPerTrip",
+      "text": "CDbl({RPTrip.present}) / 8"
+    },
+    {
+      "name": "Amount",
+      "text": "({RPTrip.salary} * ({RPTrip.present}/8)) + ({RPTrip.salary} * {RPTrip.no_work})"
+    },
+    {
+      "name": "RateType",
+      "text": "if {RPTrip.basic_mode} = 'Y' then\r\n    ' B ' + {RPTrip.trip_type_name}\r\nelse\r\n    ' O ' + {RPTrip.trip_type_name}"
+    },
+    {
+      "name": "TripName",
+      "text": "' ' + {RPTrip.trip_type_name}"
+    },
+    {
+      "name": "Destination",
+      "text": "if {RPTrip.trip_type_code} = 1 then\r\n    ''\r\nelse\r\n   ' ' + {Destination.name}"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Employee}"
+    },
+    {
+      "conditionField": "{RPTrip.date_day}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1122",
+      "objects": [
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "120",
+          "width": "4440",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "10440",
+          "top": "120",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "10440",
+          "top": "360",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "1800",
+          "top": "720",
+          "width": "8160",
+          "height": "221",
+          "text": ""
+        },
+        {
+          "name": "txtTitle",
+          "kind": "TextObject",
+          "left": "1800",
+          "top": "480",
+          "width": "8160",
+          "height": "221",
+          "text": "TRIP SUMMARY"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1080",
+          "width": "11880",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "720",
+      "objects": [
+        {
+          "name": "GroupNameEmployee1",
+          "kind": "FieldObject",
+          "left": "240",
+          "top": "120",
+          "width": "4320",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.GroupNameFieldDefinition",
+          "fieldName": "GroupName ({@Employee})"
+        },
+        {
+          "name": "Text2",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "480",
+          "width": "1080",
+          "height": "228",
+          "text": "DATE"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "8280",
+          "top": "480",
+          "width": "960",
+          "height": "228",
+          "text": "PRESENT"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "9240",
+          "top": "480",
+          "width": "960",
+          "height": "228",
+          "text": "NO WORK"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "10200",
+          "top": "480",
+          "width": "1320",
+          "height": "228",
+          "text": "AMOUNT"
+        },
+        {
+          "name": "Text12",
+          "kind": "TextObject",
+          "left": "7440",
+          "top": "480",
+          "width": "840",
+          "height": "228",
+          "text": "RATE"
+        },
+        {
+          "name": "Line2",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "360",
+          "width": "11520",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text9",
+          "kind": "FieldHeadingObject",
+          "left": "3600",
+          "top": "480",
+          "width": "2160",
+          "height": "227",
+          "text": "DESTINATION"
+        },
+        {
+          "name": "Text10",
+          "kind": "TextObject",
+          "left": "5760",
+          "top": "480",
+          "width": "1680",
+          "height": "227",
+          "text": "RATE TYPE"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "10200",
+          "top": "360",
+          "width": "0",
+          "height": "1801",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line7",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "720",
+          "width": "11520",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line8",
+          "kind": "LineObject",
+          "left": "11520",
+          "top": "360",
+          "width": "0",
+          "height": "1801",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line9",
+          "kind": "LineObject",
+          "left": "9240",
+          "top": "360",
+          "width": "0",
+          "height": "1801",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line10",
+          "kind": "LineObject",
+          "left": "8280",
+          "top": "360",
+          "width": "0",
+          "height": "1801",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line11",
+          "kind": "LineObject",
+          "left": "7440",
+          "top": "360",
+          "width": "0",
+          "height": "1801",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line12",
+          "kind": "LineObject",
+          "left": "5760",
+          "top": "360",
+          "width": "0",
+          "height": "1801",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line13",
+          "kind": "LineObject",
+          "left": "3600",
+          "top": "360",
+          "width": "0",
+          "height": "1801",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line14",
+          "kind": "LineObject",
+          "left": "1080",
+          "top": "360",
+          "width": "0",
+          "height": "1801",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line15",
+          "kind": "LineObject",
+          "left": "1",
+          "top": "360",
+          "width": "0",
+          "height": "1801",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text17",
+          "kind": "FieldHeadingObject",
+          "left": "1080",
+          "top": "480",
+          "width": "2520",
+          "height": "227",
+          "text": "TRIP CODE"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "240",
+      "objects": [
+        {
+          "name": "date1",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "0",
+          "width": "1080",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPTrip.date_day}"
+        },
+        {
+          "name": "PresentPerTrip1",
+          "kind": "FieldObject",
+          "left": "8295",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@PresentPerTrip}"
+        },
+        {
+          "name": "nowork1",
+          "kind": "FieldObject",
+          "left": "9255",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPTrip.no_work}"
+        },
+        {
+          "name": "Line6",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "240",
+          "width": "11520",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Amount1",
+          "kind": "FieldObject",
+          "left": "10200",
+          "top": "0",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Amount}"
+        },
+        {
+          "name": "salary1",
+          "kind": "FieldObject",
+          "left": "7440",
+          "top": "0",
+          "width": "840",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPTrip.salary}"
+        },
+        {
+          "name": "RateType1",
+          "kind": "FieldObject",
+          "left": "5760",
+          "top": "0",
+          "width": "1680",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@RateType}"
+        },
+        {
+          "name": "TripName1",
+          "kind": "FieldObject",
+          "left": "1080",
+          "top": "0",
+          "width": "2520",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@TripName}"
+        },
+        {
+          "name": "Destination1",
+          "kind": "FieldObject",
+          "left": "3600",
+          "top": "0",
+          "width": "2160",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Destination}"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "690",
+      "objects": [
+        {
+          "name": "BasicAmount1",
+          "kind": "FieldObject",
+          "left": "5400",
+          "top": "240",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#BasicAmount}"
+        },
+        {
+          "name": "OtherAmount1",
+          "kind": "FieldObject",
+          "left": "7440",
+          "top": "240",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#OtherAmount}"
+        },
+        {
+          "name": "Text13",
+          "kind": "TextObject",
+          "left": "4800",
+          "top": "240",
+          "width": "600",
+          "height": "228",
+          "text": "BASIC"
+        },
+        {
+          "name": "Text14",
+          "kind": "TextObject",
+          "left": "6840",
+          "top": "240",
+          "width": "600",
+          "height": "228",
+          "text": "OTHER"
+        },
+        {
+          "name": "Text15",
+          "kind": "TextObject",
+          "left": "9600",
+          "top": "240",
+          "width": "600",
+          "height": "228",
+          "text": "TOTAL"
+        },
+        {
+          "name": "TotalAmount1",
+          "kind": "FieldObject",
+          "left": "10200",
+          "top": "240",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#TotalAmount}"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "600",
+      "objects": [
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "120",
+          "width": "11880",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PageNofM1",
+          "kind": "FieldObject",
+          "left": "9600",
+          "top": "240",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PageNofM"
+        }
+      ]
+    }
+  ]
+}

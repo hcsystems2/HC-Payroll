@@ -1,0 +1,843 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPEmployeeDetail.rpt",
+  "tables": [
+    {
+      "name": "Employee_Summary",
+      "location": "Employee_Summary"
+    },
+    {
+      "name": "Employee_Salary_Rate",
+      "location": "Employee_Salary_Rate"
+    },
+    {
+      "name": "Employee_Employment",
+      "location": "Employee_Employment"
+    },
+    {
+      "name": "Employee_DeMinimis_Benefit",
+      "location": "Employee_DeMinimis_Benefit"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Name",
+      "text": "RTRIM(RTRIM({Employee_Summary.last_name}) + ', ' + RTRIM({Employee_Summary.first_name}) + ' ' + RTRIM({Employee_Summary.middle_name}) + ' ' + RTRIM({Employee_Summary.suffix}))"
+    },
+    {
+      "name": "Address",
+      "text": "if {Employee_Summary.street} = '' then\r\n    RTRIM({Employee_Summary.city}) + ', ' + RTRIM({Employee_Summary.province})\r\nelse\r\n    RTRIM({Employee_Summary.street}) + ', ' + RTRIM({Employee_Summary.city}) + ', ' + RTRIM({Employee_Summary.province})"
+    },
+    {
+      "name": "CivilStatus",
+      "text": "if {Employee_Summary.civil_status} = 'S' then\r\n    'Single'\r\nelse if {Employee_Summary.civil_status} = 'M' then\r\n    'Married'"
+    },
+    {
+      "name": "Gender",
+      "text": "if {Employee_Summary.gender} = 'M' then\r\n    'Male'\r\nelse\r\n    'Female'"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "870",
+      "objects": [
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "10440",
+          "top": "120",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "10440",
+          "top": "360",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "720",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "EMPLOYEE'S PROFILE"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "4440",
+          "height": "221",
+          "text": "BUSINESS"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "4170",
+      "objects": [
+        {
+          "name": "Text3",
+          "kind": "TextObject",
+          "left": "3720",
+          "top": "1320",
+          "width": "840",
+          "height": "228",
+          "text": "ADDRESS"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "240",
+          "width": "720",
+          "height": "228",
+          "text": "NAME"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "7680",
+          "top": "240",
+          "width": "720",
+          "height": "228",
+          "text": "CODE"
+        },
+        {
+          "name": "Text15",
+          "kind": "FieldHeadingObject",
+          "left": "120",
+          "top": "1560",
+          "width": "720",
+          "height": "228",
+          "text": "GENDER"
+        },
+        {
+          "name": "Text16",
+          "kind": "FieldHeadingObject",
+          "left": "120",
+          "top": "840",
+          "width": "840",
+          "height": "228",
+          "text": "ALIAS"
+        },
+        {
+          "name": "Text19",
+          "kind": "TextObject",
+          "left": "2760",
+          "top": "2520",
+          "width": "720",
+          "height": "228",
+          "text": "CO. ID"
+        },
+        {
+          "name": "Name1",
+          "kind": "FieldObject",
+          "left": "1200",
+          "top": "240",
+          "width": "2340",
+          "height": "480",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Name}"
+        },
+        {
+          "name": "companyid1",
+          "kind": "FieldObject",
+          "left": "3840",
+          "top": "2520",
+          "width": "1440",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.company_id}"
+        },
+        {
+          "name": "code1",
+          "kind": "FieldObject",
+          "left": "8640",
+          "top": "240",
+          "width": "1245",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.code}"
+        },
+        {
+          "name": "alias1",
+          "kind": "FieldObject",
+          "left": "1200",
+          "top": "840",
+          "width": "2340",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.alias}"
+        },
+        {
+          "name": "Text2",
+          "kind": "TextObject",
+          "left": "8520",
+          "top": "240",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "1080",
+          "top": "240",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text8",
+          "kind": "TextObject",
+          "left": "1080",
+          "top": "840",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text10",
+          "kind": "TextObject",
+          "left": "3720",
+          "top": "2520",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text11",
+          "kind": "TextObject",
+          "left": "1080",
+          "top": "1560",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text18",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "240",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "CivilStatus1",
+          "kind": "FieldObject",
+          "left": "4800",
+          "top": "240",
+          "width": "2160",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@CivilStatus}"
+        },
+        {
+          "name": "Gender1",
+          "kind": "FieldObject",
+          "left": "1200",
+          "top": "1560",
+          "width": "1620",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Gender}"
+        },
+        {
+          "name": "Text20",
+          "kind": "FieldHeadingObject",
+          "left": "3720",
+          "top": "240",
+          "width": "720",
+          "height": "228",
+          "text": "STATUS"
+        },
+        {
+          "name": "Text21",
+          "kind": "FieldHeadingObject",
+          "left": "120",
+          "top": "1200",
+          "width": "960",
+          "height": "228",
+          "text": "BIRTHDATE"
+        },
+        {
+          "name": "Text22",
+          "kind": "TextObject",
+          "left": "1080",
+          "top": "1200",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "birthdate1",
+          "kind": "FieldObject",
+          "left": "1200",
+          "top": "1200",
+          "width": "1620",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.birthdate}"
+        },
+        {
+          "name": "Picture2",
+          "kind": "PictureObject",
+          "left": "10080",
+          "top": "120",
+          "width": "1440",
+          "height": "1440"
+        },
+        {
+          "name": "Address1",
+          "kind": "FieldObject",
+          "left": "4800",
+          "top": "1320",
+          "width": "5040",
+          "height": "480",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Address}"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "1320",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text12",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "2520",
+          "width": "720",
+          "height": "228",
+          "text": "TIN"
+        },
+        {
+          "name": "Text13",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "2880",
+          "width": "840",
+          "height": "228",
+          "text": "SSS"
+        },
+        {
+          "name": "Text14",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "3600",
+          "width": "840",
+          "height": "228",
+          "text": "PHILHEALTH"
+        },
+        {
+          "name": "Text17",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "3240",
+          "width": "720",
+          "height": "228",
+          "text": "PAGIBIG"
+        },
+        {
+          "name": "sss1",
+          "kind": "FieldObject",
+          "left": "1200",
+          "top": "2880",
+          "width": "1440",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.sss}"
+        },
+        {
+          "name": "philhealth1",
+          "kind": "FieldObject",
+          "left": "1200",
+          "top": "3600",
+          "width": "1440",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.philhealth}"
+        },
+        {
+          "name": "tin1",
+          "kind": "FieldObject",
+          "left": "1200",
+          "top": "2520",
+          "width": "1440",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.tin}"
+        },
+        {
+          "name": "pagibig1",
+          "kind": "FieldObject",
+          "left": "1200",
+          "top": "3240",
+          "width": "1440",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.pagibig}"
+        },
+        {
+          "name": "Text23",
+          "kind": "TextObject",
+          "left": "1080",
+          "top": "3600",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text24",
+          "kind": "TextObject",
+          "left": "1080",
+          "top": "2880",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text25",
+          "kind": "TextObject",
+          "left": "1080",
+          "top": "2520",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text26",
+          "kind": "TextObject",
+          "left": "1080",
+          "top": "3240",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text27",
+          "kind": "FieldHeadingObject",
+          "left": "2760",
+          "top": "3240",
+          "width": "720",
+          "height": "228",
+          "text": "UNIFIED"
+        },
+        {
+          "name": "Text28",
+          "kind": "FieldHeadingObject",
+          "left": "2760",
+          "top": "3600",
+          "width": "960",
+          "height": "228",
+          "text": "NATIONAL ID"
+        },
+        {
+          "name": "Text29",
+          "kind": "TextObject",
+          "left": "3720",
+          "top": "3600",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text30",
+          "kind": "TextObject",
+          "left": "3720",
+          "top": "3240",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "unifed1",
+          "kind": "FieldObject",
+          "left": "3840",
+          "top": "3240",
+          "width": "1440",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.unifed}"
+        },
+        {
+          "name": "driver1",
+          "kind": "FieldObject",
+          "left": "3840",
+          "top": "3600",
+          "width": "1440",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.driver}"
+        },
+        {
+          "name": "emergencyname1",
+          "kind": "FieldObject",
+          "left": "6720",
+          "top": "2400",
+          "width": "3240",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.emergency_name}"
+        },
+        {
+          "name": "emergencyrelation1",
+          "kind": "FieldObject",
+          "left": "6720",
+          "top": "2760",
+          "width": "3240",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.emergency_relation}"
+        },
+        {
+          "name": "emergencyphone1",
+          "kind": "FieldObject",
+          "left": "6720",
+          "top": "3120",
+          "width": "3240",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.emergency_phone}"
+        },
+        {
+          "name": "emergencyaddress1",
+          "kind": "FieldObject",
+          "left": "6720",
+          "top": "3480",
+          "width": "4680",
+          "height": "480",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.emergency_address}"
+        },
+        {
+          "name": "phone1",
+          "kind": "FieldObject",
+          "left": "4800",
+          "top": "600",
+          "width": "2160",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.phone}"
+        },
+        {
+          "name": "email1",
+          "kind": "FieldObject",
+          "left": "4800",
+          "top": "960",
+          "width": "2160",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.email}"
+        },
+        {
+          "name": "Text31",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "600",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text32",
+          "kind": "TextObject",
+          "left": "4680",
+          "top": "960",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text33",
+          "kind": "FieldHeadingObject",
+          "left": "3720",
+          "top": "600",
+          "width": "720",
+          "height": "228",
+          "text": "PHONE"
+        },
+        {
+          "name": "Text34",
+          "kind": "FieldHeadingObject",
+          "left": "3720",
+          "top": "960",
+          "width": "720",
+          "height": "228",
+          "text": "EMAIL"
+        },
+        {
+          "name": "Text35",
+          "kind": "FieldHeadingObject",
+          "left": "5640",
+          "top": "2400",
+          "width": "960",
+          "height": "228",
+          "text": "CONTACT"
+        },
+        {
+          "name": "Text36",
+          "kind": "FieldHeadingObject",
+          "left": "5640",
+          "top": "2760",
+          "width": "960",
+          "height": "228",
+          "text": "RELATION"
+        },
+        {
+          "name": "Text37",
+          "kind": "FieldHeadingObject",
+          "left": "5640",
+          "top": "3120",
+          "width": "960",
+          "height": "228",
+          "text": "PHONE"
+        },
+        {
+          "name": "Text38",
+          "kind": "FieldHeadingObject",
+          "left": "5640",
+          "top": "3480",
+          "width": "960",
+          "height": "228",
+          "text": "ADDRESS"
+        },
+        {
+          "name": "Text39",
+          "kind": "TextObject",
+          "left": "6600",
+          "top": "2400",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text40",
+          "kind": "TextObject",
+          "left": "6600",
+          "top": "2760",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text41",
+          "kind": "TextObject",
+          "left": "6600",
+          "top": "3120",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text42",
+          "kind": "TextObject",
+          "left": "6600",
+          "top": "3480",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "120",
+          "top": "1920",
+          "width": "11400",
+          "height": "0",
+          "lineStyle": "DotLine"
+        },
+        {
+          "name": "Text43",
+          "kind": "TextObject",
+          "left": "3720",
+          "top": "2880",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text44",
+          "kind": "TextObject",
+          "left": "2760",
+          "top": "2880",
+          "width": "720",
+          "height": "228",
+          "text": "ATM NO."
+        },
+        {
+          "name": "atmno1",
+          "kind": "FieldObject",
+          "left": "3840",
+          "top": "2880",
+          "width": "1440",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.atm_no}"
+        },
+        {
+          "name": "Text9",
+          "kind": "FieldHeadingObject",
+          "left": "5640",
+          "top": "2160",
+          "width": "5760",
+          "height": "228",
+          "text": "EMERGENCY INFORMATION"
+        },
+        {
+          "name": "Box1",
+          "kind": "BoxObject",
+          "left": "5520",
+          "top": "2040",
+          "width": "6000",
+          "height": "2055",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text45",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "2160",
+          "width": "5040",
+          "height": "228",
+          "text": "ID NUMBER"
+        },
+        {
+          "name": "Box2",
+          "kind": "BoxObject",
+          "left": "120",
+          "top": "2040",
+          "width": "5280",
+          "height": "2055",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "1",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "240",
+      "objects": [
+        {
+          "name": "Subreport1",
+          "kind": "SubreportObject",
+          "left": "0",
+          "top": "0",
+          "width": "4550",
+          "height": "240"
+        },
+        {
+          "name": "Subreport3",
+          "kind": "SubreportObject",
+          "left": "4560",
+          "top": "0",
+          "width": "7095",
+          "height": "224"
+        }
+      ]
+    },
+    {
+      "name": "ReportFooterSection3",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "ReportFooterSection2",
+      "kind": "ReportFooter",
+      "height": "400",
+      "objects": [
+        {
+          "name": "Subreport2",
+          "kind": "SubreportObject",
+          "left": "0",
+          "top": "120",
+          "width": "11640",
+          "height": "240"
+        }
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "600",
+      "objects": [
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "120",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PageNofM1",
+          "kind": "FieldObject",
+          "left": "9600",
+          "top": "240",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PageNofM"
+        }
+      ]
+    }
+  ]
+}

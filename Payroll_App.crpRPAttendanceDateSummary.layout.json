@@ -1,0 +1,483 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPAttendanceDateSummary.rpt",
+  "tables": [
+    {
+      "name": "Employee",
+      "location": "Employee"
+    },
+    {
+      "name": "Day_Type",
+      "location": "Day_Type"
+    },
+    {
+      "name": "RPAttendance",
+      "location": "RPAttendance"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Name",
+      "text": "RTRIM(RTRIM({Employee.last_name}) + ' ' + RTRIM({Employee.first_name}) + ' ' + RTRIM({Employee.middle_name}) + ' ' + RTRIM({Employee.suffix}))"
+    },
+    {
+      "name": "Period",
+      "text": "CDate({RPAttendance.period_year}, {RPAttendance.period_month}, 1)"
+    },
+    {
+      "name": "AttendanceDay",
+      "text": "{RPAttendance.attendance}/8"
+    },
+    {
+      "name": "AbsenceDay",
+      "text": "{RPAttendance.absence} /8\r\n"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{Employee.department_name}"
+    },
+    {
+      "conditionField": "{@Name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "985",
+      "objects": [
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "10560",
+          "top": "120",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "10560",
+          "top": "360",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "FieldHeadingObject",
+          "left": "1440",
+          "top": "600",
+          "width": "8640",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "960",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text1",
+          "kind": "FieldHeadingObject",
+          "left": "1440",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "EMPLOYEE ATTENDANCE DETAIL REPORT"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "FieldHeadingObject",
+          "left": "120",
+          "top": "120",
+          "width": "4440",
+          "height": "221",
+          "text": "BUSINESS"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "1088",
+      "objects": [
+        {
+          "name": "GroupNamedepartmentname1",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "120",
+          "width": "3960",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.GroupNameFieldDefinition",
+          "fieldName": "GroupName ({Employee.department_name})"
+        },
+        {
+          "name": "Text13",
+          "kind": "FieldHeadingObject",
+          "left": "10440",
+          "top": "620",
+          "width": "1080",
+          "height": "460",
+          "text": "UNDERTIME"
+        },
+        {
+          "name": "Text8",
+          "kind": "FieldHeadingObject",
+          "left": "9360",
+          "top": "620",
+          "width": "1080",
+          "height": "460",
+          "text": "TARDINESS"
+        },
+        {
+          "name": "Text19",
+          "kind": "FieldHeadingObject",
+          "left": "7440",
+          "top": "620",
+          "width": "1920",
+          "height": "228",
+          "text": "ABSENCE"
+        },
+        {
+          "name": "Text7",
+          "kind": "FieldHeadingObject",
+          "left": "5520",
+          "top": "620",
+          "width": "1920",
+          "height": "228",
+          "text": "ATTENDANCE"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "1080",
+          "top": "620",
+          "width": "4440",
+          "height": "460",
+          "text": "NAME"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "620",
+          "width": "960",
+          "height": "460",
+          "text": "CODE"
+        },
+        {
+          "name": "Line17",
+          "kind": "LineObject",
+          "left": "120",
+          "top": "600",
+          "width": "11400",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line18",
+          "kind": "LineObject",
+          "left": "5520",
+          "top": "840",
+          "width": "3840",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line20",
+          "kind": "LineObject",
+          "left": "1080",
+          "top": "600",
+          "width": "0",
+          "height": "1942",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line2",
+          "kind": "LineObject",
+          "left": "120",
+          "top": "600",
+          "width": "0",
+          "height": "1941",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "5520",
+          "top": "600",
+          "width": "0",
+          "height": "1941",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line4",
+          "kind": "LineObject",
+          "left": "7440",
+          "top": "600",
+          "width": "0",
+          "height": "1941",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line6",
+          "kind": "LineObject",
+          "left": "9360",
+          "top": "600",
+          "width": "0",
+          "height": "1941",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line8",
+          "kind": "LineObject",
+          "left": "10440",
+          "top": "600",
+          "width": "0",
+          "height": "1941",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line10",
+          "kind": "LineObject",
+          "left": "11520",
+          "top": "600",
+          "width": "0",
+          "height": "1941",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text4",
+          "kind": "FieldHeadingObject",
+          "left": "8400",
+          "top": "860",
+          "width": "960",
+          "height": "228",
+          "text": "HR."
+        },
+        {
+          "name": "Text2",
+          "kind": "FieldHeadingObject",
+          "left": "6480",
+          "top": "860",
+          "width": "960",
+          "height": "228",
+          "text": "HR."
+        },
+        {
+          "name": "Text3",
+          "kind": "FieldHeadingObject",
+          "left": "7440",
+          "top": "860",
+          "width": "960",
+          "height": "228",
+          "text": "DAY"
+        },
+        {
+          "name": "Text9",
+          "kind": "FieldHeadingObject",
+          "left": "5520",
+          "top": "860",
+          "width": "960",
+          "height": "228",
+          "text": "DAY"
+        },
+        {
+          "name": "Line7",
+          "kind": "LineObject",
+          "left": "120",
+          "top": "1080",
+          "width": "11400",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line9",
+          "kind": "LineObject",
+          "left": "8400",
+          "top": "840",
+          "width": "0",
+          "height": "1701",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line11",
+          "kind": "LineObject",
+          "left": "6480",
+          "top": "840",
+          "width": "0",
+          "height": "1701",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "252",
+      "objects": [
+        {
+          "name": "Line19",
+          "kind": "LineObject",
+          "left": "120",
+          "top": "240",
+          "width": "11400",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "attendance1",
+          "kind": "FieldObject",
+          "left": "6480",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAttendance.attendance}"
+        },
+        {
+          "name": "tardiness1",
+          "kind": "FieldObject",
+          "left": "9360",
+          "top": "0",
+          "width": "1080",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAttendance.tardiness}"
+        },
+        {
+          "name": "undertime1",
+          "kind": "FieldObject",
+          "left": "10440",
+          "top": "0",
+          "width": "1080",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAttendance.undertime}"
+        },
+        {
+          "name": "absence1",
+          "kind": "FieldObject",
+          "left": "8400",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAttendance.absence}"
+        },
+        {
+          "name": "code1",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "0",
+          "width": "885",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.code}"
+        },
+        {
+          "name": "Name2",
+          "kind": "FieldObject",
+          "left": "1200",
+          "top": "0",
+          "width": "4296",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Name}"
+        },
+        {
+          "name": "AttendanceDay1",
+          "kind": "FieldObject",
+          "left": "5520",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@AttendanceDay}"
+        },
+        {
+          "name": "AbsenceDay1",
+          "kind": "FieldObject",
+          "left": "7440",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@AbsenceDay}"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "1",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "1",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "600",
+      "objects": [
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "120",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PageNofM1",
+          "kind": "FieldObject",
+          "left": "9600",
+          "top": "240",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PageNofM"
+        }
+      ]
+    }
+  ]
+}

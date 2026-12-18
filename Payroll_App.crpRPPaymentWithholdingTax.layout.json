@@ -1,0 +1,224 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPPaymentWithholdingTax.rpt",
+  "tables": [
+    {
+      "name": "RPPayment",
+      "location": "RPPayment"
+    }
+  ],
+  "formulas": [
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1470",
+      "objects": [
+        {
+          "name": "Text1",
+          "kind": "FieldHeadingObject",
+          "left": "720",
+          "top": "1080",
+          "width": "1320",
+          "height": "228",
+          "text": "DATE"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "6840",
+          "top": "1080",
+          "width": "1440",
+          "height": "228",
+          "text": "WITHHELD TAX"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "8400",
+          "top": "1080",
+          "width": "2640",
+          "height": "228",
+          "text": "WITHHELD TAX PAYMENT"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1320",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "120",
+          "width": "880",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "360",
+          "width": "905",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtTitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "WITHHOLDING TAX & PAYMENT REPORT"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "600",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "4080",
+          "top": "1080",
+          "width": "2640",
+          "height": "228",
+          "text": "BANK & REFERENCE NO."
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "2160",
+          "top": "1080",
+          "width": "1800",
+          "height": "228",
+          "text": "DATE REMITTANCE"
+        }
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "236",
+      "objects": [
+        {
+          "name": "date1",
+          "kind": "FieldObject",
+          "left": "720",
+          "top": "0",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.date}"
+        },
+        {
+          "name": "datepaid1",
+          "kind": "FieldObject",
+          "left": "2160",
+          "top": "0",
+          "width": "1800",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.date_paid}"
+        },
+        {
+          "name": "referenceno1",
+          "kind": "FieldObject",
+          "left": "4080",
+          "top": "0",
+          "width": "2640",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.reference_no}"
+        },
+        {
+          "name": "withheldtaxpayment1",
+          "kind": "FieldObject",
+          "left": "8400",
+          "top": "0",
+          "width": "2640",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.withheld_tax_payment}"
+        },
+        {
+          "name": "withheldtax1",
+          "kind": "FieldObject",
+          "left": "6840",
+          "top": "0",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.withheld_tax}"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "600",
+      "objects": [
+        {
+          "name": "WithheldTax2",
+          "kind": "FieldObject",
+          "left": "6840",
+          "top": "120",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#WithheldTax}"
+        },
+        {
+          "name": "WithheldTaxPayment2",
+          "kind": "FieldObject",
+          "left": "8400",
+          "top": "120",
+          "width": "2640",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#WithheldTaxPayment}"
+        }
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

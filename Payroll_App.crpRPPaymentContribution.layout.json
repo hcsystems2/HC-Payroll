@@ -1,0 +1,302 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPPaymentContribution.rpt",
+  "tables": [
+    {
+      "name": "RPPayment",
+      "location": "RPPayment"
+    }
+  ],
+  "formulas": [
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1470",
+      "objects": [
+        {
+          "name": "Text1",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "1080",
+          "width": "1320",
+          "height": "228",
+          "text": "DATE"
+        },
+        {
+          "name": "Text2",
+          "kind": "FieldHeadingObject",
+          "left": "1320",
+          "top": "1080",
+          "width": "1440",
+          "height": "228",
+          "text": "PAGIBIG"
+        },
+        {
+          "name": "Text3",
+          "kind": "FieldHeadingObject",
+          "left": "2760",
+          "top": "1080",
+          "width": "2040",
+          "height": "228",
+          "text": "PAGIBIG PAYMENT"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text4",
+          "kind": "FieldHeadingObject",
+          "left": "4800",
+          "top": "1080",
+          "width": "1440",
+          "height": "228",
+          "text": "PHILHEALTH"
+        },
+        {
+          "name": "Text5",
+          "kind": "FieldHeadingObject",
+          "left": "8280",
+          "top": "1080",
+          "width": "1440",
+          "height": "228",
+          "text": "SSS"
+        },
+        {
+          "name": "Text6",
+          "kind": "FieldHeadingObject",
+          "left": "9720",
+          "top": "1080",
+          "width": "1920",
+          "height": "228",
+          "text": "SSS PAYMENT"
+        },
+        {
+          "name": "Text7",
+          "kind": "FieldHeadingObject",
+          "left": "6240",
+          "top": "1080",
+          "width": "2040",
+          "height": "228",
+          "text": "PHILHEALTH PAYMENT"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1320",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "120",
+          "width": "880",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "360",
+          "width": "905",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtTitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "CONTRIBUTION & PAYMENT REPORT"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "600",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        }
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "236",
+      "objects": [
+        {
+          "name": "date1",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "0",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.date}"
+        },
+        {
+          "name": "pagibig1",
+          "kind": "FieldObject",
+          "left": "1320",
+          "top": "0",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.pagibig}"
+        },
+        {
+          "name": "paymentamount1",
+          "kind": "FieldObject",
+          "left": "2760",
+          "top": "0",
+          "width": "2040",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.pagibig_payment}"
+        },
+        {
+          "name": "philhealth1",
+          "kind": "FieldObject",
+          "left": "4800",
+          "top": "0",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.philhealth}"
+        },
+        {
+          "name": "sss1",
+          "kind": "FieldObject",
+          "left": "8280",
+          "top": "0",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.sss}"
+        },
+        {
+          "name": "philhealthpayment1",
+          "kind": "FieldObject",
+          "left": "6240",
+          "top": "0",
+          "width": "2040",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.philhealth_payment}"
+        },
+        {
+          "name": "ssspayment1",
+          "kind": "FieldObject",
+          "left": "9720",
+          "top": "0",
+          "width": "1920",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPayment.sss_payment}"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "600",
+      "objects": [
+        {
+          "name": "Pagibig2",
+          "kind": "FieldObject",
+          "left": "1320",
+          "top": "240",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Pagibig}"
+        },
+        {
+          "name": "Philhealth2",
+          "kind": "FieldObject",
+          "left": "4800",
+          "top": "240",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Philhealth}"
+        },
+        {
+          "name": "SSS2",
+          "kind": "FieldObject",
+          "left": "8280",
+          "top": "240",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SSS}"
+        },
+        {
+          "name": "PagibigPayment1",
+          "kind": "FieldObject",
+          "left": "2760",
+          "top": "240",
+          "width": "2040",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#PagibigPayment}"
+        },
+        {
+          "name": "PhilhealthPayment2",
+          "kind": "FieldObject",
+          "left": "6240",
+          "top": "240",
+          "width": "2040",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Philhealth_Payment}"
+        },
+        {
+          "name": "SSSPayment2",
+          "kind": "FieldObject",
+          "left": "9720",
+          "top": "240",
+          "width": "1920",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SSS_Payment}"
+        }
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

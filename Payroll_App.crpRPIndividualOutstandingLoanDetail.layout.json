@@ -1,0 +1,699 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPIndividualOutstandingLoanDetail.rpt",
+  "tables": [
+    {
+      "name": "Employee",
+      "location": "Employee"
+    },
+    {
+      "name": "Loan",
+      "location": "Loan"
+    },
+    {
+      "name": "Payroll_Loan",
+      "location": "Payroll_Loan"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Name",
+      "text": "RTRIM(RTRIM({Employee.last_name}) + ', ' + RTRIM({Employee.first_name}) + ' ' + RTRIM({Employee.middle_name}) + ' ' + RTRIM({Employee.suffix}))"
+    },
+    {
+      "name": "Address",
+      "text": "if {Employee.street} = '' then\r\n    RTRIM({Employee.city}) + ', ' + RTRIM({Employee.province})\r\nelse\r\n    RTRIM({Employee.street}) + ', ' + RTRIM({Employee.city}) + ', ' + RTRIM({Employee.province})"
+    },
+    {
+      "name": "LoanType",
+      "text": "if {Loan.loan_type} = 'C' then\r\n    'Company Loan'\r\nelse if {Loan.loan_type} = 'P' then\r\n    'Pagibig Loan'\r\nelse if {Loan.loan_type} = 'S' then\r\n    'SSS Loan'\r\n"
+    },
+    {
+      "name": "Balance",
+      "text": "{Loan.amount_loan} + {Loan.interest} - {Loan.amount_paid}"
+    },
+    {
+      "name": "Remark",
+      "text": "if {@LoanType} = 'Company Loan' then\r\n    RTRIM({Loan.remark})\r\nelse\r\n    RTRIM({Loan.type}) + ' - ' + RTRIM({Loan.reference_no})"
+    },
+    {
+      "name": "TotalDebt",
+      "text": "{Loan.amount_loan} + {Loan.interest} - {Loan.amount_paid}"
+    },
+    {
+      "name": "TrueDebt",
+      "text": "{Loan.amount_loan} + {Loan.interest} - {Loan.amount_paid} + {Loan.amount_no_payslip}"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Pm-Loan.loan_type",
+      "valueType": "StringField",
+      "promptText": "Pm-Loan.loan_type"
+    },
+    {
+      "name": "Pm-Loan.form_no",
+      "valueType": "NumberField",
+      "promptText": "Pm-Loan.form_no"
+    }
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Name}"
+    },
+    {
+      "conditionField": "{@LoanType}"
+    },
+    {
+      "conditionField": "{Loan.form_no}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1128",
+      "objects": [
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "10440",
+          "top": "120",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "10440",
+          "top": "360",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "900",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "txtTitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "240",
+          "width": "8160",
+          "height": "341",
+          "text": "OUTSTANDING LOAN SUMMARY"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "4440",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "600",
+          "width": "8160",
+          "height": "221",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "903",
+      "objects": [
+        {
+          "name": "sss1",
+          "kind": "FieldObject",
+          "left": "10200",
+          "top": "480",
+          "width": "1360",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.sss}"
+        },
+        {
+          "name": "pagibig1",
+          "kind": "FieldObject",
+          "left": "7560",
+          "top": "480",
+          "width": "1320",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.pagibig}"
+        },
+        {
+          "name": "Address1",
+          "kind": "FieldObject",
+          "left": "1080",
+          "top": "480",
+          "width": "5520",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Address}"
+        },
+        {
+          "name": "Text13",
+          "kind": "FieldHeadingObject",
+          "left": "9000",
+          "top": "480",
+          "width": "1080",
+          "height": "228",
+          "text": "SSS"
+        },
+        {
+          "name": "Text17",
+          "kind": "FieldHeadingObject",
+          "left": "6720",
+          "top": "480",
+          "width": "720",
+          "height": "228",
+          "text": "PAGIBIG"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "480",
+          "width": "840",
+          "height": "228",
+          "text": "ADDRESS"
+        },
+        {
+          "name": "Text9",
+          "kind": "TextObject",
+          "left": "960",
+          "top": "480",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text11",
+          "kind": "TextObject",
+          "left": "7440",
+          "top": "480",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text15",
+          "kind": "TextObject",
+          "left": "10080",
+          "top": "480",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "tin1",
+          "kind": "FieldObject",
+          "left": "7560",
+          "top": "120",
+          "width": "1320",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.tin}"
+        },
+        {
+          "name": "philhealth1",
+          "kind": "FieldObject",
+          "left": "10200",
+          "top": "120",
+          "width": "1360",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.philhealth}"
+        },
+        {
+          "name": "Text14",
+          "kind": "FieldHeadingObject",
+          "left": "9000",
+          "top": "120",
+          "width": "1080",
+          "height": "228",
+          "text": "PHILHEALTH"
+        },
+        {
+          "name": "Text8",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "720",
+          "height": "228",
+          "text": "NAME"
+        },
+        {
+          "name": "Text12",
+          "kind": "FieldHeadingObject",
+          "left": "6720",
+          "top": "120",
+          "width": "720",
+          "height": "228",
+          "text": "TIN"
+        },
+        {
+          "name": "Text2",
+          "kind": "TextObject",
+          "left": "960",
+          "top": "120",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text10",
+          "kind": "TextObject",
+          "left": "7440",
+          "top": "120",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text16",
+          "kind": "TextObject",
+          "left": "10080",
+          "top": "120",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Name1",
+          "kind": "FieldObject",
+          "left": "1080",
+          "top": "120",
+          "width": "5520",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Name}"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "1080",
+          "top": "840",
+          "width": "10560",
+          "height": "0",
+          "lineStyle": "DotLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection3",
+      "kind": "GroupHeader",
+      "height": "2160",
+      "objects": [
+        {
+          "name": "LoanType1",
+          "kind": "FieldObject",
+          "left": "1920",
+          "top": "120",
+          "width": "1200",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@LoanType}"
+        },
+        {
+          "name": "dategranted1",
+          "kind": "FieldObject",
+          "left": "1920",
+          "top": "480",
+          "width": "1440",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Loan.date_granted}"
+        },
+        {
+          "name": "Remark1",
+          "kind": "FieldObject",
+          "left": "1920",
+          "top": "840",
+          "width": "4560",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Remark}"
+        },
+        {
+          "name": "amountloan1",
+          "kind": "FieldObject",
+          "left": "1920",
+          "top": "1200",
+          "width": "1560",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Loan.amount_loan}"
+        },
+        {
+          "name": "interest1",
+          "kind": "FieldObject",
+          "left": "1920",
+          "top": "1560",
+          "width": "1590",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Loan.interest}"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "1200",
+          "height": "228",
+          "text": "LOAN TYPE"
+        },
+        {
+          "name": "Text24",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "480",
+          "width": "1440",
+          "height": "228",
+          "text": "DATE GRANTED"
+        },
+        {
+          "name": "Text25",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "1200",
+          "width": "1320",
+          "height": "228",
+          "text": "AMOUNT LOAN"
+        },
+        {
+          "name": "Text27",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "1560",
+          "width": "1440",
+          "height": "228",
+          "text": "INTEREST"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "1800",
+          "top": "120",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text18",
+          "kind": "TextObject",
+          "left": "1800",
+          "top": "480",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text19",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "840",
+          "width": "1080",
+          "height": "228",
+          "text": "REFERENCE"
+        },
+        {
+          "name": "Text20",
+          "kind": "TextObject",
+          "left": "1800",
+          "top": "840",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text32",
+          "kind": "TextObject",
+          "left": "1800",
+          "top": "1560",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text33",
+          "kind": "TextObject",
+          "left": "1800",
+          "top": "1200",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Subreport2",
+          "kind": "SubreportObject",
+          "left": "6600",
+          "top": "120",
+          "width": "4320",
+          "height": "2040"
+        },
+        {
+          "name": "Text3",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "1920",
+          "width": "1680",
+          "height": "228",
+          "text": "PRIOR DEDUCTION"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "3600",
+          "top": "1560",
+          "width": "1680",
+          "height": "228",
+          "text": "OUTSTANDING DEBT"
+        },
+        {
+          "name": "Text22",
+          "kind": "TextObject",
+          "left": "1800",
+          "top": "1920",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text23",
+          "kind": "TextObject",
+          "left": "5280",
+          "top": "1560",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "priordeduction1",
+          "kind": "FieldObject",
+          "left": "1920",
+          "top": "1920",
+          "width": "1590",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Loan.prior_deduction}"
+        },
+        {
+          "name": "TotalDebt1",
+          "kind": "FieldObject",
+          "left": "5400",
+          "top": "1560",
+          "width": "1080",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@TotalDebt}"
+        },
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "3600",
+          "top": "120",
+          "width": "1200",
+          "height": "228",
+          "text": "LOAN NO."
+        },
+        {
+          "name": "Text21",
+          "kind": "TextObject",
+          "left": "5280",
+          "top": "120",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "formno1",
+          "kind": "FieldObject",
+          "left": "5400",
+          "top": "120",
+          "width": "1080",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Loan.form_no}"
+        },
+        {
+          "name": "Text28",
+          "kind": "TextObject",
+          "left": "5280",
+          "top": "1200",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text26",
+          "kind": "TextObject",
+          "left": "3600",
+          "top": "1200",
+          "width": "1680",
+          "height": "228",
+          "text": "ACTUAL DEBT"
+        },
+        {
+          "name": "Text30",
+          "kind": "TextObject",
+          "left": "5280",
+          "top": "1920",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Text31",
+          "kind": "TextObject",
+          "left": "3600",
+          "top": "1920",
+          "width": "1680",
+          "height": "228",
+          "text": "NO PAYSLIP ISSUED"
+        },
+        {
+          "name": "amountnopayslip1",
+          "kind": "FieldObject",
+          "left": "5400",
+          "top": "1920",
+          "width": "1080",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Loan.amount_no_payslip}"
+        },
+        {
+          "name": "TrueDebt1",
+          "kind": "FieldObject",
+          "left": "5400",
+          "top": "1200",
+          "width": "1080",
+          "height": "232",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@TrueDebt}"
+        }
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection3",
+      "kind": "GroupFooter",
+      "height": "1",
+      "objects": [
+        {
+          "name": "Line6",
+          "kind": "LineObject",
+          "left": "1080",
+          "top": "1",
+          "width": "9840",
+          "height": "0",
+          "lineStyle": "DotLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "600",
+      "objects": [
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "120",
+          "width": "11760",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PageNofM1",
+          "kind": "FieldObject",
+          "left": "9600",
+          "top": "240",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PageNofM"
+        }
+      ]
+    }
+  ]
+}

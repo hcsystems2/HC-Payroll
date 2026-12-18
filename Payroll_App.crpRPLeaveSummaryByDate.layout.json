@@ -1,0 +1,392 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPLeaveSummaryByDate.rpt",
+  "tables": [
+    {
+      "name": "Benefit",
+      "location": "Benefit"
+    },
+    {
+      "name": "Employee",
+      "location": "Employee"
+    },
+    {
+      "name": "RPLeave",
+      "location": "RPLeave"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Name",
+      "text": "RTRIM(RTRIM({Employee.last_name}) + ' ' + RTRIM({Employee.first_name}) + ' ' + RTRIM({Employee.middle_name}) + ' ' + RTRIM({Employee.suffix}))"
+    },
+    {
+      "name": "Period",
+      "text": "CDate({RPLeave.period_year}, {RPLeave.period_month}, 1)"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{Employee.department_name}"
+    },
+    {
+      "conditionField": "{@Name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "985",
+      "objects": [
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "10560",
+          "top": "120",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "10560",
+          "top": "360",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "FieldHeadingObject",
+          "left": "1440",
+          "top": "600",
+          "width": "8640",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "960",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text1",
+          "kind": "FieldHeadingObject",
+          "left": "1440",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "EMPLOYEE LEAVE REPORT"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "FieldHeadingObject",
+          "left": "120",
+          "top": "120",
+          "width": "4440",
+          "height": "221",
+          "text": "BUSINESS"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "858",
+      "objects": [
+        {
+          "name": "departmentname2",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "120",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.department_name}"
+        },
+        {
+          "name": "Text8",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "620",
+          "width": "960",
+          "height": "228",
+          "text": "CODE"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "960",
+          "top": "620",
+          "width": "4080",
+          "height": "228",
+          "text": "NAME"
+        },
+        {
+          "name": "txtLWOP",
+          "kind": "TextObject",
+          "left": "8880",
+          "top": "620",
+          "width": "1200",
+          "height": "228",
+          "text": "NO. OF HRS (W/OUT PAY)."
+        },
+        {
+          "name": "txtLWP",
+          "kind": "TextObject",
+          "left": "10080",
+          "top": "620",
+          "width": "1560",
+          "height": "228",
+          "text": "NO. OF HRS. (WITH PAY)"
+        },
+        {
+          "name": "Text3",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "620",
+          "width": "1800",
+          "height": "228",
+          "text": "COMPANY POSITION"
+        },
+        {
+          "name": "Line17",
+          "kind": "LineObject",
+          "left": "1",
+          "top": "600",
+          "width": "11639",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line18",
+          "kind": "LineObject",
+          "left": "1",
+          "top": "840",
+          "width": "11639",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line20",
+          "kind": "LineObject",
+          "left": "1",
+          "top": "600",
+          "width": "0",
+          "height": "1709",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line7",
+          "kind": "LineObject",
+          "left": "960",
+          "top": "600",
+          "width": "0",
+          "height": "1709",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text10",
+          "kind": "TextObject",
+          "left": "6840",
+          "top": "600",
+          "width": "2040",
+          "height": "228",
+          "text": "LEAVE TYPE"
+        },
+        {
+          "name": "Line2",
+          "kind": "LineObject",
+          "left": "5040",
+          "top": "600",
+          "width": "0",
+          "height": "1709",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "6840",
+          "top": "600",
+          "width": "0",
+          "height": "1709",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line4",
+          "kind": "LineObject",
+          "left": "11640",
+          "top": "600",
+          "width": "0",
+          "height": "1709",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line6",
+          "kind": "LineObject",
+          "left": "10080",
+          "top": "600",
+          "width": "0",
+          "height": "1709",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line8",
+          "kind": "LineObject",
+          "left": "8880",
+          "top": "600",
+          "width": "0",
+          "height": "1709",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "250",
+      "objects": [
+        {
+          "name": "Name2",
+          "kind": "FieldObject",
+          "left": "1035",
+          "top": "0",
+          "width": "4005",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Name}"
+        },
+        {
+          "name": "companyposition1",
+          "kind": "FieldObject",
+          "left": "5145",
+          "top": "0",
+          "width": "1695",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.company_position}"
+        },
+        {
+          "name": "code1",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "0",
+          "width": "960",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.code}"
+        },
+        {
+          "name": "leavewithpay1",
+          "kind": "FieldObject",
+          "left": "10080",
+          "top": "0",
+          "width": "1560",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPLeave.leave_with_pay}"
+        },
+        {
+          "name": "leavewithoutpay1",
+          "kind": "FieldObject",
+          "left": "8880",
+          "top": "0",
+          "width": "1215",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPLeave.leave_without_pay}"
+        },
+        {
+          "name": "name1",
+          "kind": "FieldObject",
+          "left": "6930",
+          "top": "0",
+          "width": "1950",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Benefit.name}"
+        },
+        {
+          "name": "Line19",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "240",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "1",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "1",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "600",
+      "objects": [
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "120",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PageNofM1",
+          "kind": "FieldObject",
+          "left": "9600",
+          "top": "240",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PageNofM"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,871 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPBIR1601CSummary.rpt",
+  "tables": [
+    {
+      "name": "RP1601C",
+      "location": "RP1601C"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "TotalNonTaxable",
+      "text": "{RP1601C.mwe_salary} + {RP1601C.mwe_ot} + {RP1601C.other_benefit} + {RP1601C.de_minimis} + {RP1601C.contribution} + {RP1601C.non_taxable_compensation}"
+    },
+    {
+      "name": "Item22",
+      "text": "{RP1601C.total_compensation} - {@TotalNonTaxable}"
+    },
+    {
+      "name": "Item24",
+      "text": "{@Item22} - {RP1601C.less_other_not_mwe}"
+    },
+    {
+      "name": "Period",
+      "text": "CDbl({RP1601C.period})"
+    },
+    {
+      "name": "Month",
+      "text": "if {@Period} = 1 then\r\n    'Jan'\r\nelse if {@Period} = 2 then\r\n    'Feb'\r\nelse if {@Period} = 3 then\r\n    'Mar'\r\nelse if {@Period} = 4 then\r\n    'Apr'\r\nelse if {@Period} = 5 then\r\n    'May'\r\nelse if {@Period} = 6 then\r\n    'Jun'\r\nelse if {@Period} = 7 then\r\n    'Jul'\r\nelse if {@Period} = 8 then\r\n    'Aug'\r\nelse if {@Period} = 9 then\r\n    'Sep'\r\nelse if {@Period} = 10 then\r\n    'Oct'\r\nelse if {@Period} = 11 then\r\n    'Nov'\r\nelse if {@Period} = 12 then\r\n    'Dec'\r\n"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Period}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1800",
+      "objects": [
+        {
+          "name": "Text1",
+          "kind": "FieldHeadingObject",
+          "left": "960",
+          "top": "840",
+          "width": "1337",
+          "height": "960",
+          "text": "Total Amount of Compensation"
+        },
+        {
+          "name": "Text2",
+          "kind": "FieldHeadingObject",
+          "left": "2280",
+          "top": "840",
+          "width": "1200",
+          "height": "960",
+          "text": "Statutory Minimum Wage for Minimum Wage Earners (MWEs)"
+        },
+        {
+          "name": "Text3",
+          "kind": "FieldHeadingObject",
+          "left": "3480",
+          "top": "840",
+          "width": "1200",
+          "height": "960",
+          "text": "Holiday, Overtime, NSD, Hazard Pay MWEs"
+        },
+        {
+          "name": "Text4",
+          "kind": "FieldHeadingObject",
+          "left": "4680",
+          "top": "840",
+          "width": "1200",
+          "height": "960",
+          "text": "13th Month Pay & Other Benefit"
+        },
+        {
+          "name": "Text5",
+          "kind": "FieldHeadingObject",
+          "left": "5880",
+          "top": "840",
+          "width": "1200",
+          "height": "960",
+          "text": "De  Minimis Benefits"
+        },
+        {
+          "name": "Text6",
+          "kind": "FieldHeadingObject",
+          "left": "7080",
+          "top": "840",
+          "width": "1200",
+          "height": "960",
+          "text": "SSS, GSIS, PHIC, HDMF Mandatory Contributions & Union Dues"
+        },
+        {
+          "name": "Text8",
+          "kind": "FieldHeadingObject",
+          "left": "8280",
+          "top": "840",
+          "width": "1200",
+          "height": "960",
+          "text": "Other Non-Taxable Compensation"
+        },
+        {
+          "name": "Text10",
+          "kind": "FieldHeadingObject",
+          "left": "9480",
+          "top": "840",
+          "width": "1200",
+          "height": "960",
+          "text": "Total Non-Taxable Compensation\n(Item 15 to 20)"
+        },
+        {
+          "name": "Text12",
+          "kind": "FieldHeadingObject",
+          "left": "10680",
+          "top": "840",
+          "width": "1200",
+          "height": "960",
+          "text": "Total Taxable Compensation\n(Item 14 less 21)"
+        },
+        {
+          "name": "Text14",
+          "kind": "FieldHeadingObject",
+          "left": "11880",
+          "top": "840",
+          "width": "1200",
+          "height": "960",
+          "text": "Less: Taxable compensation not subject to withholding tax"
+        },
+        {
+          "name": "Text16",
+          "kind": "FieldHeadingObject",
+          "left": "13080",
+          "top": "840",
+          "width": "1200",
+          "height": "960",
+          "text": "Net Taxable Compensation (Item 22 Less Item 23)"
+        },
+        {
+          "name": "Text18",
+          "kind": "FieldHeadingObject",
+          "left": "14280",
+          "top": "840",
+          "width": "1200",
+          "height": "960",
+          "text": "Total Taxes Withheld"
+        },
+        {
+          "name": "Text22",
+          "kind": "FieldHeadingObject",
+          "left": "960",
+          "top": "600",
+          "width": "1320",
+          "height": "240",
+          "text": "14"
+        },
+        {
+          "name": "Text23",
+          "kind": "FieldHeadingObject",
+          "left": "2280",
+          "top": "600",
+          "width": "1200",
+          "height": "240",
+          "text": "15"
+        },
+        {
+          "name": "Text24",
+          "kind": "FieldHeadingObject",
+          "left": "3480",
+          "top": "600",
+          "width": "1200",
+          "height": "240",
+          "text": "16"
+        },
+        {
+          "name": "Text25",
+          "kind": "FieldHeadingObject",
+          "left": "4680",
+          "top": "600",
+          "width": "1200",
+          "height": "240",
+          "text": "17"
+        },
+        {
+          "name": "Text26",
+          "kind": "FieldHeadingObject",
+          "left": "5880",
+          "top": "600",
+          "width": "1200",
+          "height": "240",
+          "text": "18"
+        },
+        {
+          "name": "Text27",
+          "kind": "FieldHeadingObject",
+          "left": "7080",
+          "top": "600",
+          "width": "1200",
+          "height": "240",
+          "text": "19"
+        },
+        {
+          "name": "Text28",
+          "kind": "FieldHeadingObject",
+          "left": "8280",
+          "top": "600",
+          "width": "1200",
+          "height": "240",
+          "text": "20"
+        },
+        {
+          "name": "Text29",
+          "kind": "FieldHeadingObject",
+          "left": "9480",
+          "top": "600",
+          "width": "1200",
+          "height": "240",
+          "text": "21"
+        },
+        {
+          "name": "Text30",
+          "kind": "FieldHeadingObject",
+          "left": "10680",
+          "top": "600",
+          "width": "1200",
+          "height": "240",
+          "text": "22"
+        },
+        {
+          "name": "Text31",
+          "kind": "FieldHeadingObject",
+          "left": "11880",
+          "top": "600",
+          "width": "1200",
+          "height": "240",
+          "text": "23"
+        },
+        {
+          "name": "Text32",
+          "kind": "FieldHeadingObject",
+          "left": "13080",
+          "top": "600",
+          "width": "1200",
+          "height": "240",
+          "text": "24"
+        },
+        {
+          "name": "Text33",
+          "kind": "FieldHeadingObject",
+          "left": "14280",
+          "top": "600",
+          "width": "1200",
+          "height": "240",
+          "text": "25"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "960",
+          "top": "825",
+          "width": "14520",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line6",
+          "kind": "LineObject",
+          "left": "120",
+          "top": "600",
+          "width": "15360",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line48",
+          "kind": "LineObject",
+          "left": "960",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line49",
+          "kind": "LineObject",
+          "left": "2280",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line50",
+          "kind": "LineObject",
+          "left": "3480",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line51",
+          "kind": "LineObject",
+          "left": "4680",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line52",
+          "kind": "LineObject",
+          "left": "5880",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line53",
+          "kind": "LineObject",
+          "left": "7080",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line54",
+          "kind": "LineObject",
+          "left": "8280",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line55",
+          "kind": "LineObject",
+          "left": "9480",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line57",
+          "kind": "LineObject",
+          "left": "10680",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line58",
+          "kind": "LineObject",
+          "left": "11880",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line59",
+          "kind": "LineObject",
+          "left": "13080",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line60",
+          "kind": "LineObject",
+          "left": "14280",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line61",
+          "kind": "LineObject",
+          "left": "15480",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line62",
+          "kind": "LineObject",
+          "left": "120",
+          "top": "600",
+          "width": "0",
+          "height": "1200",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line63",
+          "kind": "LineObject",
+          "left": "120",
+          "top": "1800",
+          "width": "15360",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text21",
+          "kind": "FieldHeadingObject",
+          "left": "120",
+          "top": "600",
+          "width": "840",
+          "height": "1200",
+          "text": "PERIOD"
+        },
+        {
+          "name": "Text35",
+          "kind": "FieldHeadingObject",
+          "left": "120",
+          "top": "240",
+          "width": "15360",
+          "height": "240",
+          "text": "1601C Summary"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "240",
+      "objects": [
+        {
+          "name": "totalcompensation1",
+          "kind": "FieldObject",
+          "left": "960",
+          "top": "0",
+          "width": "1337",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.total_compensation}"
+        },
+        {
+          "name": "mwesalary1",
+          "kind": "FieldObject",
+          "left": "2280",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.mwe_salary}"
+        },
+        {
+          "name": "mweot1",
+          "kind": "FieldObject",
+          "left": "3480",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.mwe_ot}"
+        },
+        {
+          "name": "otherbenefit1",
+          "kind": "FieldObject",
+          "left": "4680",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.other_benefit}"
+        },
+        {
+          "name": "deminimis1",
+          "kind": "FieldObject",
+          "left": "5895",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.de_minimis}"
+        },
+        {
+          "name": "contribution1",
+          "kind": "FieldObject",
+          "left": "7080",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.contribution}"
+        },
+        {
+          "name": "nontaxablecompensation1",
+          "kind": "FieldObject",
+          "left": "8280",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.non_taxable_compensation}"
+        },
+        {
+          "name": "TotalNonTaxable1",
+          "kind": "FieldObject",
+          "left": "9480",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@TotalNonTaxable}"
+        },
+        {
+          "name": "Item221",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Item22}"
+        },
+        {
+          "name": "lessothernotmwe1",
+          "kind": "FieldObject",
+          "left": "11880",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.less_other_not_mwe}"
+        },
+        {
+          "name": "Item241",
+          "kind": "FieldObject",
+          "left": "13080",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Item24}"
+        },
+        {
+          "name": "taxwithheld1",
+          "kind": "FieldObject",
+          "left": "14280",
+          "top": "0",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RP1601C.tax_withheld}"
+        },
+        {
+          "name": "Month1",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "0",
+          "width": "840",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Month}"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "120",
+          "top": "240",
+          "width": "15360",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "105",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line35",
+          "kind": "LineObject",
+          "left": "960",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line36",
+          "kind": "LineObject",
+          "left": "2280",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line37",
+          "kind": "LineObject",
+          "left": "3480",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line38",
+          "kind": "LineObject",
+          "left": "4680",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line39",
+          "kind": "LineObject",
+          "left": "5880",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line40",
+          "kind": "LineObject",
+          "left": "7080",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line41",
+          "kind": "LineObject",
+          "left": "8280",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line42",
+          "kind": "LineObject",
+          "left": "9480",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line43",
+          "kind": "LineObject",
+          "left": "10680",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line44",
+          "kind": "LineObject",
+          "left": "11850",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line45",
+          "kind": "LineObject",
+          "left": "13080",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line46",
+          "kind": "LineObject",
+          "left": "14280",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line47",
+          "kind": "LineObject",
+          "left": "15480",
+          "top": "0",
+          "width": "0",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "356",
+      "objects": [
+        {
+          "name": "Field1",
+          "kind": "FieldObject",
+          "left": "960",
+          "top": "120",
+          "width": "1337",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#14}"
+        },
+        {
+          "name": "Field2",
+          "kind": "FieldObject",
+          "left": "2280",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#15}"
+        },
+        {
+          "name": "Field3",
+          "kind": "FieldObject",
+          "left": "3480",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#16}"
+        },
+        {
+          "name": "Field4",
+          "kind": "FieldObject",
+          "left": "4680",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#17}"
+        },
+        {
+          "name": "Field5",
+          "kind": "FieldObject",
+          "left": "5880",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#18}"
+        },
+        {
+          "name": "Field6",
+          "kind": "FieldObject",
+          "left": "7080",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#19}"
+        },
+        {
+          "name": "Field7",
+          "kind": "FieldObject",
+          "left": "8280",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#20}"
+        },
+        {
+          "name": "Field8",
+          "kind": "FieldObject",
+          "left": "9480",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#21}"
+        },
+        {
+          "name": "Field9",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#22}"
+        },
+        {
+          "name": "Field10",
+          "kind": "FieldObject",
+          "left": "11880",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#23}"
+        },
+        {
+          "name": "Field11",
+          "kind": "FieldObject",
+          "left": "13080",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#24}"
+        },
+        {
+          "name": "Field12",
+          "kind": "FieldObject",
+          "left": "14280",
+          "top": "120",
+          "width": "1200",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#25}"
+        },
+        {
+          "name": "Text34",
+          "kind": "FieldHeadingObject",
+          "left": "120",
+          "top": "120",
+          "width": "840",
+          "height": "235",
+          "text": "TOTAL"
+        }
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "600",
+      "objects": [
+      ]
+    }
+  ]
+}

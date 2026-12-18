@@ -1,0 +1,999 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPSSSLoanML1Individual.rpt",
+  "tables": [
+    {
+      "name": "RPSSSLoan",
+      "location": "RPSSSLoan"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Amount",
+      "text": "if remainder({RPSSSLoan.amount_paid},truncate({RPSSSLoan.amount_paid})) = 0 then\r\n    CStr(ProperCase( ToWords({RPSSSLoan.amount_paid}, 0) ))  + ' pesos only'  \r\nelse\r\n  CStr(ProperCase( ToWords({RPSSSLoan.amount_paid}, 2) ))  + ' pesos only'  \r\n\r\n\r\n"
+    },
+    {
+      "name": "TypeLoan",
+      "text": "if {RPSSSLoan.loan_type} = 'S' then\r\n    'SALARY LOAN'\r\nelse if {RPSSSLoan.loan_type} = 'C' then\r\n    'CALAMITY LOAN'"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{RPSSSLoan.last_name}"
+    },
+    {
+      "conditionField": "{RPSSSLoan.first_name}"
+    },
+    {
+      "conditionField": "{RPSSSLoan.middle_name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection3",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "9333",
+      "objects": [
+        {
+          "name": "txtERIDNumber",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "2520",
+          "width": "1920",
+          "height": "360",
+          "text": "Employer ID"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "3120",
+          "width": "4320",
+          "height": "226",
+          "text": "Employer ID"
+        },
+        {
+          "name": "txtAddress",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "3360",
+          "width": "4320",
+          "height": "226",
+          "text": "Employer ID"
+        },
+        {
+          "name": "txtERName",
+          "kind": "TextObject",
+          "left": "6840",
+          "top": "8280",
+          "width": "2880",
+          "height": "226",
+          "text": "Employer ID"
+        },
+        {
+          "name": "txtERTitle",
+          "kind": "TextObject",
+          "left": "6840",
+          "top": "8880",
+          "width": "2880",
+          "height": "226",
+          "text": "Employer ID"
+        },
+        {
+          "name": "Text19",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "240",
+          "width": "2640",
+          "height": "226",
+          "text": "SSS FORM ML-1(Rev.03/98)"
+        },
+        {
+          "name": "Text20",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "840",
+          "width": "4560",
+          "height": "226",
+          "text": "Republic of the Philippines"
+        },
+        {
+          "name": "Text21",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "1080",
+          "width": "4560",
+          "height": "226",
+          "text": "S O C I A L  S E C U R I T Y  S Y S T E M"
+        },
+        {
+          "name": "Text22",
+          "kind": "TextObject",
+          "left": "840",
+          "top": "1320",
+          "width": "960",
+          "height": "226",
+          "text": "MONTHLY"
+        },
+        {
+          "name": "Text23",
+          "kind": "TextObject",
+          "left": "1800",
+          "top": "1320",
+          "width": "2280",
+          "height": "226",
+          "text": "-SALARY/CALAMITY/EDUCATION/"
+        },
+        {
+          "name": "Text24",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "1560",
+          "width": "4560",
+          "height": "226",
+          "text": "EMERGENCY/STOCK INVESTMENT LOAN"
+        },
+        {
+          "name": "Text25",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "1680",
+          "width": "4560",
+          "height": "226",
+          "text": "P A Y M E N T  R E T U R N"
+        },
+        {
+          "name": "Text26",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "1920",
+          "width": "4560",
+          "height": "226",
+          "text": "(To be submit in 3 copies)"
+        },
+        {
+          "name": "Text28",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "600",
+          "width": "4680",
+          "height": "226",
+          "text": "(This is your official receipt when validated)"
+        },
+        {
+          "name": "Text29",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "2640",
+          "width": "2880",
+          "height": "226",
+          "text": "ENTER TYPE OF PAYMENT BELOW"
+        },
+        {
+          "name": "Box1",
+          "kind": "BoxObject",
+          "left": "120",
+          "top": "0",
+          "width": "9720",
+          "height": "9333",
+          "lineStyle": "DashLine"
+        },
+        {
+          "name": "Text30",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "9120",
+          "width": "2640",
+          "height": "150",
+          "text": "Internet Edition (1/2003)"
+        },
+        {
+          "name": "Box2",
+          "kind": "BoxObject",
+          "left": "5040",
+          "top": "840",
+          "width": "4760",
+          "height": "1680",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text31",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "1320",
+          "width": "4680",
+          "height": "226",
+          "text": "  SBR NO.                     Postmark/S & R                     Date                         Teller's Initials"
+        },
+        {
+          "name": "Box3",
+          "kind": "BoxObject",
+          "left": "240",
+          "top": "2280",
+          "width": "4560",
+          "height": "1320",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text32",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "2280",
+          "width": "2040",
+          "height": "226",
+          "text": "  EMPLOYER ID NUMBER"
+        },
+        {
+          "name": "Text33",
+          "kind": "TextObject",
+          "left": "2520",
+          "top": "2280",
+          "width": "2040",
+          "height": "226",
+          "text": "  EMPLOYEE SS NUMBER"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "240",
+          "top": "2850",
+          "width": "4560",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line2",
+          "kind": "LineObject",
+          "left": "2505",
+          "top": "2280",
+          "width": "0",
+          "height": "585",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text34",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "2880",
+          "width": "4320",
+          "height": "226",
+          "text": "   EMPLOYER'S REGISTERED NAME & ADDRESS"
+        },
+        {
+          "name": "Box4",
+          "kind": "BoxObject",
+          "left": "240",
+          "top": "3720",
+          "width": "4560",
+          "height": "2520",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text35",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "2880",
+          "width": "4680",
+          "height": "226",
+          "text": "Educational/Emergency/Stock Investment Loan):"
+        },
+        {
+          "name": "Text36",
+          "kind": "TextObject",
+          "left": "7920",
+          "top": "2640",
+          "width": "1800",
+          "height": "226",
+          "text": "(Salary/Calamity/"
+        },
+        {
+          "name": "Box5",
+          "kind": "BoxObject",
+          "left": "5040",
+          "top": "3240",
+          "width": "4760",
+          "height": "720",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text37",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "3240",
+          "width": "2040",
+          "height": "226",
+          "text": "  PAYMENT TYPE"
+        },
+        {
+          "name": "Text38",
+          "kind": "TextObject",
+          "left": "7680",
+          "top": "3240",
+          "width": "2040",
+          "height": "226",
+          "text": "  APPLICABLE MONTH"
+        },
+        {
+          "name": "Text39",
+          "kind": "TextObject",
+          "left": "5400",
+          "top": "1680",
+          "width": "720",
+          "height": "226",
+          "text": "  AMOUNT"
+        },
+        {
+          "name": "Text40",
+          "kind": "TextObject",
+          "left": "5400",
+          "top": "1920",
+          "width": "720",
+          "height": "226",
+          "text": "  DATE"
+        },
+        {
+          "name": "Text41",
+          "kind": "TextObject",
+          "left": "5160",
+          "top": "2160",
+          "width": "960",
+          "height": "226",
+          "text": "  TR NO.-M.N."
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "5040",
+          "top": "1290",
+          "width": "4760",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text42",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "6600",
+          "width": "4320",
+          "height": "226",
+          "text": "1. Pay your monthly amortization on the following schedule:"
+        },
+        {
+          "name": "Text43",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "6840",
+          "width": "2040",
+          "height": "226",
+          "text": "Employer"
+        },
+        {
+          "name": "Text44",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "7200",
+          "width": "2040",
+          "height": "226",
+          "text": "Self-Employed/Voluntary Member"
+        },
+        {
+          "name": "Text45",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "7560",
+          "width": "4920",
+          "height": "1320",
+          "text": "2. Always indicate your ID or SS number along with your name and address.\n3. Use this form exclusively for you SALARY/CALAMITY/EDUCATIONAL/\nEMERGENCY/STOCK INVESTMENT LOAN payments.\n4. Always support this form with the SSS official pre-printed collection list to ensure proper posting of payments. If the employers do not received the list, please notify the \nrespective SSS office.\n5. Leave employer ID No. blank if individual payment."
+        },
+        {
+          "name": "Text46",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "6360",
+          "width": "4560",
+          "height": "226",
+          "text": "I N S T R U C T I O N S"
+        },
+        {
+          "name": "Text47",
+          "kind": "TextObject",
+          "left": "2400",
+          "top": "6840",
+          "width": "2280",
+          "height": "720",
+          "text": "-on or before the 5th calendar day\n following the applicable month.\n-on or before the last working day ofthe\napplicable month."
+        },
+        {
+          "name": "Line4",
+          "kind": "LineObject",
+          "left": "240",
+          "top": "4440",
+          "width": "4560",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "240",
+          "top": "4800",
+          "width": "4560",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line6",
+          "kind": "LineObject",
+          "left": "240",
+          "top": "5160",
+          "width": "4560",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line7",
+          "kind": "LineObject",
+          "left": "240",
+          "top": "5520",
+          "width": "4560",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text48",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "3720",
+          "width": "4560",
+          "height": "360",
+          "text": "  (FOR SSS YSE ONLY - Do not alter or change amount printed \nin this box)"
+        },
+        {
+          "name": "Text49",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "4200",
+          "width": "1800",
+          "height": "226",
+          "text": "Amount due per collection list          "
+        },
+        {
+          "name": "Text50",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "4440",
+          "width": "1800",
+          "height": "360",
+          "text": "Prior periods\nPenalty"
+        },
+        {
+          "name": "Text51",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "4800",
+          "width": "1800",
+          "height": "360",
+          "text": "Prior periods\nover payment"
+        },
+        {
+          "name": "Text52",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "5160",
+          "width": "1800",
+          "height": "360",
+          "text": "Prior periods\nunder payment"
+        },
+        {
+          "name": "Text53",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "6000",
+          "width": "1800",
+          "height": "226",
+          "text": "N E T D U E"
+        },
+        {
+          "name": "Text54",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "5520",
+          "width": "4320",
+          "height": "240",
+          "text": "Please pay on or before"
+        },
+        {
+          "name": "Line8",
+          "kind": "LineObject",
+          "left": "5040",
+          "top": "4080",
+          "width": "4760",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line9",
+          "kind": "LineObject",
+          "left": "5040",
+          "top": "4440",
+          "width": "2280",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line10",
+          "kind": "LineObject",
+          "left": "5040",
+          "top": "4800",
+          "width": "2280",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line11",
+          "kind": "LineObject",
+          "left": "5040",
+          "top": "5160",
+          "width": "2280",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line12",
+          "kind": "LineObject",
+          "left": "5040",
+          "top": "5520",
+          "width": "2280",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line14",
+          "kind": "LineObject",
+          "left": "5040",
+          "top": "5900",
+          "width": "4760",
+          "height": "0",
+          "lineStyle": "DashLine"
+        },
+        {
+          "name": "Line15",
+          "kind": "LineObject",
+          "left": "5040",
+          "top": "6720",
+          "width": "4760",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line16",
+          "kind": "LineObject",
+          "left": "7560",
+          "top": "4440",
+          "width": "2240",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line17",
+          "kind": "LineObject",
+          "left": "7560",
+          "top": "4800",
+          "width": "2240",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line18",
+          "kind": "LineObject",
+          "left": "7560",
+          "top": "5160",
+          "width": "2240",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line19",
+          "kind": "LineObject",
+          "left": "7560",
+          "top": "5520",
+          "width": "2240",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text57",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "6840",
+          "width": "4800",
+          "height": "480",
+          "text": "PAYMENT MADE IN: (All checks & postal money orders must be\nmade payable to Social Security System)"
+        },
+        {
+          "name": "Text58",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "4080",
+          "width": "1800",
+          "height": "360",
+          "text": "Enter total amount collected\nper collection list"
+        },
+        {
+          "name": "Text59",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "4600",
+          "width": "1800",
+          "height": "180",
+          "text": "Add: Penalty"
+        },
+        {
+          "name": "Text60",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "4980",
+          "width": "1800",
+          "height": "180",
+          "text": "Less: Over Payment"
+        },
+        {
+          "name": "Text61",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "5340",
+          "width": "1800",
+          "height": "180",
+          "text": "Add: Under Payment"
+        },
+        {
+          "name": "Text62",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "5520",
+          "width": "1800",
+          "height": "360",
+          "text": "Total Amount\nRemitted:"
+        },
+        {
+          "name": "Line20",
+          "kind": "LineObject",
+          "left": "5040",
+          "top": "6000",
+          "width": "4760",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text63",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "6000",
+          "width": "4680",
+          "height": "226",
+          "text": "Total amount remitted in words"
+        },
+        {
+          "name": "Text64",
+          "kind": "TextObject",
+          "left": "5520",
+          "top": "7560",
+          "width": "1200",
+          "height": "226",
+          "text": "Check/PMO: Bank"
+        },
+        {
+          "name": "Text65",
+          "kind": "TextObject",
+          "left": "5520",
+          "top": "7920",
+          "width": "1320",
+          "height": "226",
+          "text": "Cash: P"
+        },
+        {
+          "name": "Text66",
+          "kind": "TextObject",
+          "left": "7560",
+          "top": "7560",
+          "width": "600",
+          "height": "226",
+          "text": "Check No."
+        },
+        {
+          "name": "Text67",
+          "kind": "TextObject",
+          "left": "8760",
+          "top": "7560",
+          "width": "360",
+          "height": "226",
+          "text": "Date"
+        },
+        {
+          "name": "Line21",
+          "kind": "LineObject",
+          "left": "8160",
+          "top": "7680",
+          "width": "600",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line22",
+          "kind": "LineObject",
+          "left": "9120",
+          "top": "7680",
+          "width": "600",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line23",
+          "kind": "LineObject",
+          "left": "6600",
+          "top": "7680",
+          "width": "840",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line24",
+          "kind": "LineObject",
+          "left": "6000",
+          "top": "8040",
+          "width": "2160",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text68",
+          "kind": "TextObject",
+          "left": "5520",
+          "top": "8400",
+          "width": "1320",
+          "height": "226",
+          "text": "CERTIFIED CORRECT:"
+        },
+        {
+          "name": "Text69",
+          "kind": "TextObject",
+          "left": "5520",
+          "top": "8880",
+          "width": "1320",
+          "height": "226",
+          "text": "Official Designation:"
+        },
+        {
+          "name": "Text70",
+          "kind": "TextObject",
+          "left": "6840",
+          "top": "8640",
+          "width": "2880",
+          "height": "226",
+          "text": "(SIGNATURE OVER PRINTED NAME)"
+        },
+        {
+          "name": "Line25",
+          "kind": "LineObject",
+          "left": "6840",
+          "top": "9120",
+          "width": "2880",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Amount3",
+          "kind": "FieldObject",
+          "left": "5040",
+          "top": "6240",
+          "width": "4680",
+          "height": "480",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Amount}"
+        },
+        {
+          "name": "Box6",
+          "kind": "BoxObject",
+          "left": "5160",
+          "top": "7512",
+          "width": "240",
+          "height": "238",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Box7",
+          "kind": "BoxObject",
+          "left": "5160",
+          "top": "7900",
+          "width": "240",
+          "height": "240",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text73",
+          "kind": "TextObject",
+          "left": "2880",
+          "top": "4200",
+          "width": "240",
+          "height": "228",
+          "text": "₱"
+        },
+        {
+          "name": "Text74",
+          "kind": "TextObject",
+          "left": "2760",
+          "top": "6000",
+          "width": "240",
+          "height": "228",
+          "text": "₱"
+        },
+        {
+          "name": "Text75",
+          "kind": "TextObject",
+          "left": "7320",
+          "top": "4200",
+          "width": "240",
+          "height": "228",
+          "text": "₱"
+        },
+        {
+          "name": "Text76",
+          "kind": "TextObject",
+          "left": "7320",
+          "top": "4560",
+          "width": "240",
+          "height": "228",
+          "text": "₱"
+        },
+        {
+          "name": "Text78",
+          "kind": "TextObject",
+          "left": "7320",
+          "top": "4920",
+          "width": "240",
+          "height": "228",
+          "text": "₱"
+        },
+        {
+          "name": "Text79",
+          "kind": "TextObject",
+          "left": "7320",
+          "top": "5280",
+          "width": "240",
+          "height": "228",
+          "text": "₱"
+        },
+        {
+          "name": "Text80",
+          "kind": "TextObject",
+          "left": "7320",
+          "top": "5640",
+          "width": "240",
+          "height": "228",
+          "text": "₱"
+        },
+        {
+          "name": "sssno1",
+          "kind": "FieldObject",
+          "left": "2640",
+          "top": "2520",
+          "width": "1995",
+          "height": "360",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSSLoan.sss_no}"
+        },
+        {
+          "name": "amountpaid1",
+          "kind": "FieldObject",
+          "left": "7560",
+          "top": "4200",
+          "width": "2160",
+          "height": "244",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSSLoan.amount_paid}"
+        },
+        {
+          "name": "amountpaid2",
+          "kind": "FieldObject",
+          "left": "7560",
+          "top": "5640",
+          "width": "2160",
+          "height": "244",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPSSSLoan.amount_paid}"
+        },
+        {
+          "name": "TypeLoan1",
+          "kind": "FieldObject",
+          "left": "5040",
+          "top": "3600",
+          "width": "2040",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@TypeLoan}"
+        },
+        {
+          "name": "txtBillingMonth",
+          "kind": "TextObject",
+          "left": "7680",
+          "top": "3600",
+          "width": "2040",
+          "height": "226",
+          "text": "Employer ID"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection3",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

@@ -1,0 +1,619 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPPayrollHorizontalSIL.rpt",
+  "tables": [
+    {
+      "name": "RPPayroll_Attendance",
+      "location": "RPPayroll"
+    },
+    {
+      "name": "Day_Type",
+      "location": "Day_Type"
+    },
+    {
+      "name": "Employee",
+      "location": "Employee"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Day_Type",
+      "text": ""
+    },
+    {
+      "name": "Order",
+      "text": "if {RPPayroll_Attendance.payroll_type} = 'PA' then\r\n    1\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PAE' then\r\n    2\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PAI' then\r\n    3\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PL' then\r\n    4\r\nelse if {RPPayroll_Attendance.payroll_type} = 'D'  then\r\n    5\r\nelse if {RPPayroll_Attendance.payroll_type} = 'B'  then\r\n    6\r\nelse if {RPPayroll_Attendance.payroll_type} = 'I'  then\r\n    7\r\nelse if {RPPayroll_Attendance.payroll_type} = '13'  then\r\n    8\r\nelse if {RPPayroll_Attendance.payroll_type} = 'F'  then\r\n    9\r\nelse if {RPPayroll_Attendance.payroll_type} = 'SEP'  then\r\n    11\r\nelse if {RPPayroll_Attendance.payroll_type} = 'DEC' then\r\n    12\r\nelse if {RPPayroll_Attendance.payroll_type} = 'LC' OR {RPPayroll_Attendance.payroll_type} = 'LP' OR {RPPayroll_Attendance.payroll_type} = 'LS' then\r\n    13\r\nelse if {RPPayroll_Attendance.payroll_type} = 'A' then\r\n    14\r\n\r\n\r\n  "
+    },
+    {
+      "name": "Name",
+      "text": "RTRIM(RTRIM({Employee.last_name}) + ', ' + RTRIM({Employee.first_name}) + ' ' + RTRIM({Employee.middle_name}) + ' ' + RTRIM({Employee.suffix}))"
+    },
+    {
+      "name": "PayrollTypeName",
+      "text": "if {RPPayroll_Attendance.payroll_type} = 'PA' OR {RPPayroll_Attendance.payroll_type} = 'PAE' OR {RPPayroll_Attendance.payroll_type} = 'PAI' then\r\n    '1'\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PL' OR {RPPayroll_Attendance.payroll_type} = 'D' OR {RPPayroll_Attendance.payroll_type} = 'B' OR {RPPayroll_Attendance.payroll_type} = '13' OR {RPPayroll_Attendance.payroll_type} = 'SEP' OR {RPPayroll_Attendance.payroll_type} = 'I' OR {RPPayroll_Attendance.payroll_type} = 'F' then\r\n    '2'\r\nelse if {RPPayroll_Attendance.payroll_type} = 'DEC' OR {RPPayroll_Attendance.payroll_type} = 'I'  then\r\n    '3'\r\nelse if {RPPayroll_Attendance.payroll_type} = 'LC' OR {RPPayroll_Attendance.payroll_type} = 'LP' OR {RPPayroll_Attendance.payroll_type} = 'LS' then\r\n    '4'\r\nelse if {RPPayroll_Attendance.payroll_type} = 'A' then\r\n    '5'\r\n"
+    },
+    {
+      "name": "AmountTrue",
+      "text": "if {RPPayroll_Attendance.payroll_type} = 'DEC' OR {RPPayroll_Attendance.payroll_type} = 'LC' OR {RPPayroll_Attendance.payroll_type} = 'LP' OR {RPPayroll_Attendance.payroll_type} = 'LS' OR {RPPayroll_Attendance.payroll_type} = 'I'  then\r\n    -{@AmountCOLA}\r\nelse\r\n    {@AmountCOLA}\r\n\r\n    "
+    },
+    {
+      "name": "AmountCOLA",
+      "text": "{RPPayroll_Attendance.amount} + {RPPayroll_Attendance.mwe_amount} + {RPPayroll_Attendance.cola} + {RPPayroll_Attendance.mwe_cola}"
+    },
+    {
+      "name": "PayrollTypeNameTrue",
+      "text": "if {@PayrollTypeName} = '1' then\r\n    'Basic'\r\nelse if {@PayrollTypeName} = '2' then\r\n    'Other Benefit'\r\nelse if {@PayrollTypeName} = '3' then\r\n    'Deduction'\r\nelse if {@PayrollTypeName} = '4' then\r\n    'Loan'\r\nelse if {@PayrollTypeName} = '5' then\r\n    'Adjustment'\r\n\r\n"
+    },
+    {
+      "name": "Amount",
+      "text": "{RPPayroll_Attendance.amount} + {RPPayroll_Attendance.mwe_amount}"
+    },
+    {
+      "name": "COLA",
+      "text": "{RPPayroll_Attendance.cola} + {RPPayroll_Attendance.mwe_cola}"
+    },
+    {
+      "name": "NetAmountBenefit",
+      "text": "if  {RPPayroll_Attendance.payroll_type} = 'SIL' then\r\n    {@AmountTrue}\r\nelse\r\n    0"
+    },
+    {
+      "name": "ResetVariable",
+      "text": "whileprintingrecords;\r\nshared numbervar PageSIL;\r\nPageSIL:=0;"
+    },
+    {
+      "name": "TrueLeave",
+      "text": "if {RPPayroll_Attendance.payroll_type} = 'PL' then\r\n    {RPPayroll_Attendance.amount} + {RPPayroll_Attendance.mwe_amount}\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PLD' then\r\n    -({RPPayroll_Attendance.amount} + {RPPayroll_Attendance.mwe_amount})\r\nelse\r\n    0\r\n"
+    },
+    {
+      "name": "TrueDeMinimis",
+      "text": "if {RPPayroll_Attendance.payroll_type} = 'D' then\r\n    {RPPayroll_Attendance.amount} + {RPPayroll_Attendance.mwe_amount}\r\nelse if {RPPayroll_Attendance.payroll_type} = 'PLD' then\r\n    {RPPayroll_Attendance.amount} + {RPPayroll_Attendance.mwe_amount}\r\nelse\r\n    0\r\n"
+    },
+    {
+      "name": "AddGroupSIL",
+      "text": "whileprintingrecords;\r\nshared numbervar PageSIL;\r\nPageSIL:= PageSIL + {#SIL};"
+    },
+    {
+      "name": "VarSIL",
+      "text": "shared numbervar PageSIL;\r\nPageSIL;"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Name}"
+    },
+    {
+      "conditionField": "{@PayrollTypeName}"
+    },
+    {
+      "conditionField": "{@Order}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "2400",
+      "objects": [
+        {
+          "name": "txtBusinessName",
+          "kind": "FieldHeadingObject",
+          "left": "3120",
+          "top": "960",
+          "width": "4080",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "Text8",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "120",
+          "width": "11520",
+          "height": "360",
+          "text": "PAYROLL"
+        },
+        {
+          "name": "Text10",
+          "kind": "FieldHeadingObject",
+          "left": "6120",
+          "top": "600",
+          "width": "1440",
+          "height": "221",
+          "text": "For the period of"
+        },
+        {
+          "name": "Text1",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "2160",
+          "width": "6360",
+          "height": "240",
+          "text": "NAME OF EMPLOYEE"
+        },
+        {
+          "name": "Text13",
+          "kind": "FieldHeadingObject",
+          "left": "6360",
+          "top": "2160",
+          "width": "2400",
+          "height": "240",
+          "text": "SERVICE INCENTIVE LEAVE"
+        },
+        {
+          "name": "Text26",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "960",
+          "width": "2880",
+          "height": "480",
+          "text": "WE HEREBY ACKNOWLEDGE to have received from"
+        },
+        {
+          "name": "Text27",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "1560",
+          "width": "7920",
+          "height": "221",
+          "text": "the sum specified opposite our respective name, as full compensation for our service rendered."
+        },
+        {
+          "name": "Text28",
+          "kind": "FieldHeadingObject",
+          "left": "3120",
+          "top": "1200",
+          "width": "4080",
+          "height": "221",
+          "text": "NAME OF STORE"
+        },
+        {
+          "name": "Text29",
+          "kind": "FieldHeadingObject",
+          "left": "7200",
+          "top": "1200",
+          "width": "4080",
+          "height": "221",
+          "text": "BUSINESS ADDRESS"
+        },
+        {
+          "name": "linStore",
+          "kind": "LineObject",
+          "left": "3120",
+          "top": "1200",
+          "width": "8160",
+          "height": "0",
+          "lineStyle": "DotLine"
+        },
+        {
+          "name": "linPeriod",
+          "kind": "LineObject",
+          "left": "7560",
+          "top": "840",
+          "width": "3960",
+          "height": "0",
+          "lineStyle": "DotLine"
+        },
+        {
+          "name": "linHead",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "2040",
+          "width": "11520",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "linHead2",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "2110",
+          "width": "11520",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "linHead3",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "2400",
+          "width": "11520",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "linVer5",
+          "kind": "LineObject",
+          "left": "8760",
+          "top": "2110",
+          "width": "0",
+          "height": "2670",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "linD5",
+          "kind": "LineObject",
+          "left": "15120",
+          "top": "2090",
+          "width": "0",
+          "height": "2110",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text30",
+          "kind": "FieldHeadingObject",
+          "left": "8760",
+          "top": "2160",
+          "width": "2760",
+          "height": "240",
+          "text": "SIGNATURE OF PAYEE"
+        },
+        {
+          "name": "txtBusinessAddress",
+          "kind": "FieldHeadingObject",
+          "left": "7200",
+          "top": "960",
+          "width": "4080",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "RunningTotal1",
+          "kind": "FieldObject",
+          "left": "10320",
+          "top": "1560",
+          "width": "1065",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@ResetVariable}"
+        },
+        {
+          "name": "txtPeriod",
+          "kind": "TextObject",
+          "left": "7560",
+          "top": "600",
+          "width": "3960",
+          "height": "228",
+          "text": "PERIOD"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "6360",
+          "top": "2110",
+          "width": "0",
+          "height": "2670",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection3",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection4",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection4",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection3",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "280",
+      "objects": [
+        {
+          "name": "linDetail",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "280",
+          "width": "11520",
+          "height": "0",
+          "lineStyle": "DashLine"
+        },
+        {
+          "name": "Name2",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "20",
+          "width": "6240",
+          "height": "221",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Name}"
+        },
+        {
+          "name": "Leave2",
+          "kind": "FieldObject",
+          "left": "6360",
+          "top": "20",
+          "width": "2400",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#SIL}"
+        },
+        {
+          "name": "AddGroupSIL1",
+          "kind": "FieldObject",
+          "left": "9120",
+          "top": "0",
+          "width": "885",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@AddGroupSIL}"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "356",
+      "objects": [
+        {
+          "name": "Text9",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "120",
+          "width": "11520",
+          "height": "221",
+          "text": "------------------------------------------------------------NOTHING FOLLOW------------------------------------------------------------"
+        }
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "2426",
+      "objects": [
+        {
+          "name": "linFooter1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "241",
+          "width": "15240",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "linFooter2",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "310",
+          "width": "15240",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text32",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "1440",
+          "width": "3720",
+          "height": "221",
+          "text": "APPROVED PAYMENT"
+        },
+        {
+          "name": "Text33",
+          "kind": "FieldHeadingObject",
+          "left": "3840",
+          "top": "600",
+          "width": "7440",
+          "height": "221",
+          "text": "I HEREBY CERTIFY that I have personnally paid in cash to each employee whose name appears in the"
+        },
+        {
+          "name": "Text34",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "840",
+          "width": "3720",
+          "height": "221",
+          "text": "above payroll the amount set opposite his name."
+        },
+        {
+          "name": "Text35",
+          "kind": "TextObject",
+          "left": "3960",
+          "top": "840",
+          "width": "2640",
+          "height": "228",
+          "text": "The amount paid in this payroll is  P"
+        },
+        {
+          "name": "Text36",
+          "kind": "TextObject",
+          "left": "8760",
+          "top": "840",
+          "width": "2040",
+          "height": "228",
+          "text": "including their overtime pay."
+        },
+        {
+          "name": "Line34",
+          "kind": "LineObject",
+          "left": "6600",
+          "top": "1080",
+          "width": "2160",
+          "height": "0",
+          "lineStyle": "DotLine"
+        },
+        {
+          "name": "Line35",
+          "kind": "LineObject",
+          "left": "7680",
+          "top": "2160",
+          "width": "3480",
+          "height": "0",
+          "lineStyle": "DotLine"
+        },
+        {
+          "name": "txtPaymasterTitle",
+          "kind": "FieldHeadingObject",
+          "left": "7680",
+          "top": "2160",
+          "width": "3480",
+          "height": "221",
+          "text": "PAYMASTER"
+        },
+        {
+          "name": "Line36",
+          "kind": "LineObject",
+          "left": "240",
+          "top": "2160",
+          "width": "3720",
+          "height": "0",
+          "lineStyle": "DotLine"
+        },
+        {
+          "name": "txtAdminTitle",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "2160",
+          "width": "3720",
+          "height": "221",
+          "text": "OWNER/MANAGER"
+        },
+        {
+          "name": "txtAdminName",
+          "kind": "FieldHeadingObject",
+          "left": "240",
+          "top": "1920",
+          "width": "3720",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "txtPaymasterName",
+          "kind": "FieldHeadingObject",
+          "left": "7680",
+          "top": "1920",
+          "width": "3480",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "txtPaymentDate",
+          "kind": "TextObject",
+          "left": "4440",
+          "top": "1920",
+          "width": "2520",
+          "height": "228",
+          "text": "PERIOD"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "4440",
+          "top": "2160",
+          "width": "2520",
+          "height": "0",
+          "lineStyle": "DotLine"
+        },
+        {
+          "name": "Text11",
+          "kind": "FieldHeadingObject",
+          "left": "4440",
+          "top": "2160",
+          "width": "2520",
+          "height": "221",
+          "text": "DATE PAYMENT"
+        },
+        {
+          "name": "Line2",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1",
+          "width": "15240",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text12",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "0",
+          "width": "6240",
+          "height": "221",
+          "text": "  PAGE TOTAL"
+        },
+        {
+          "name": "Line4",
+          "kind": "LineObject",
+          "left": "6360",
+          "top": "0",
+          "width": "0",
+          "height": "241",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "8760",
+          "top": "0",
+          "width": "0",
+          "height": "241",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "VarSIL2",
+          "kind": "FieldObject",
+          "left": "6600",
+          "top": "840",
+          "width": "2040",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@VarSIL}"
+        },
+        {
+          "name": "VarSIL1",
+          "kind": "FieldObject",
+          "left": "6360",
+          "top": "0",
+          "width": "2400",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@VarSIL}"
+        }
+      ]
+    }
+  ]
+}

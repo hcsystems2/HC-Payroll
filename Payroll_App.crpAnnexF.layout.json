@@ -1,0 +1,415 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpAnnexF.rpt",
+  "tables": [
+    {
+      "name": "RPAlphalist71",
+      "location": "RPAlphalist71"
+    },
+    {
+      "name": "RPAlphalist73",
+      "location": "RPAlphalist73"
+    },
+    {
+      "name": "RPAlphalist74",
+      "location": "RPAlphalist74"
+    },
+    {
+      "name": "RPAlphalist75",
+      "location": "RPAlphalist75"
+    },
+    {
+      "name": "EmployeeCalendar",
+      "location": "EmployeeCalendar"
+    },
+    {
+      "name": "Employee",
+      "location": "Employee"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Name",
+      "text": "RTRIM(RTRIM({EmployeeCalendar.last_name}) + ', ' + RTRIM({EmployeeCalendar.first_name}) + ' ' + RTRIM({EmployeeCalendar.middle_name}) + ' ' + RTRIM({EmployeeCalendar.suffix}))"
+    },
+    {
+      "name": "Gross7.1",
+      "text": "{RPAlphalist71.NT13THMonth} + {RPAlphalist71.NTDeMinimis} + {RPAlphalist71.NTContribution} +{RPAlphalist71.NTOtherForm} +\r\n{RPAlphalist71.TBasicSalary} + {RPAlphalist71.T13THMonth} + {RPAlphalist71.TOtherForm}"
+    },
+    {
+      "name": "Gross7.3",
+      "text": "{RPAlphalist73.NT13THMonth} + {RPAlphalist73.NTDeMinimis} + {RPAlphalist73.NTContribution} +{RPAlphalist73.NTOtherForm} +\r\n{RPAlphalist73.TBasicSalary} + {RPAlphalist73.T13THMonth} + {RPAlphalist73.TOtherForm}\r\n"
+    },
+    {
+      "name": "Gross7.4",
+      "text": "{RPAlphalist74.NT13THMonth} + {RPAlphalist74.NTDeMinimis} + {RPAlphalist74.NTContribution} +{RPAlphalist74.NTOtherForm} +\r\n{RPAlphalist74.TBasicSalary} + {RPAlphalist74.T13THMonth} + {RPAlphalist74.TOtherForm} +\r\n{RPAlphalist74.PVNT13THMonth} + {RPAlphalist74.PVNTDeMinimis} + {RPAlphalist74.PVNTContribution} + {RPAlphalist74.PVNTOtherForm} +\r\n{RPAlphalist74.PVTBasicSalary} + {RPAlphalist74.PVT13THMonth} + {RPAlphalist74.PVTOtherForm}"
+    },
+    {
+      "name": "Gross7.5",
+      "text": "{RPAlphalist75.NTHoliday} + {RPAlphalist75.NTOvertime} + {RPAlphalist75.NTND} + {RPAlphalist75.NTHazard} +\r\n{RPAlphalist75.NT13THMonth} + {RPAlphalist75.NTDeMinimis} + {RPAlphalist75.NTContribution} + {RPAlphalist75.NTOtherForm} +\r\n{RPAlphalist75.T13THMonth} + {RPAlphalist75.TOtherForm}"
+    },
+    {
+      "name": "TotalTaxDue",
+      "text": "{RPAlphalist71.Tax_Due} + {RPAlphalist73.Tax_Due} + {RPAlphalist74.Tax_Due} + {RPAlphalist75.Tax_Due}"
+    },
+    {
+      "name": "SetVariable",
+      "text": "whileprintingrecords;\r\n\r\nshared numbervar RecordEmployee;\r\n\r\nRecordEmployee:=0;\r\n"
+    },
+    {
+      "name": "AddVariable",
+      "text": "whileprintingrecords;\r\n\r\nshared numbervar RecordEmployee;\r\n\r\nRecordEmployee:= RecordEmployee + 1;\r\n"
+    },
+    {
+      "name": "Try",
+      "text": "RecordNumber Mod 18"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "2310",
+      "objects": [
+        {
+          "name": "Text3",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "1800",
+          "width": "4800",
+          "height": "480",
+          "text": "NAME OF EMPLOYEE"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "5160",
+          "top": "1800",
+          "width": "1920",
+          "height": "480",
+          "text": "TIN"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "7080",
+          "top": "1800",
+          "width": "2280",
+          "height": "480",
+          "text": "AMOUNT OF COMPENSATION"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "9360",
+          "top": "1800",
+          "width": "1680",
+          "height": "480",
+          "text": "TAX DUE WITHHELD AND REMITTED"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "360",
+          "top": "1800",
+          "width": "10680",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "360",
+          "top": "2280",
+          "width": "10680",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line9",
+          "kind": "LineObject",
+          "left": "360",
+          "top": "1800",
+          "width": "0",
+          "height": "1709",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line10",
+          "kind": "LineObject",
+          "left": "11040",
+          "top": "1800",
+          "width": "0",
+          "height": "1710",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line11",
+          "kind": "LineObject",
+          "left": "5160",
+          "top": "1800",
+          "width": "0",
+          "height": "1710",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line12",
+          "kind": "LineObject",
+          "left": "7080",
+          "top": "1800",
+          "width": "0",
+          "height": "1710",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line13",
+          "kind": "LineObject",
+          "left": "9360",
+          "top": "1800",
+          "width": "0",
+          "height": "1710",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "9600",
+          "top": "0",
+          "width": "1848",
+          "height": "360",
+          "text": "ANNEX \"F\""
+        },
+        {
+          "name": "Text2",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "480",
+          "width": "11520",
+          "height": "360",
+          "text": "CERTIFICATION"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "360",
+          "top": "1080",
+          "width": "10680",
+          "height": "600",
+          "text": "This is to certify that the employees listed below are qualified for substituted filing of their Income Tax Return pursuant to the provisions of Section 2.83.4 of Revenue Regulations No. 2-98 as amended.\n"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "300",
+      "objects": [
+        {
+          "name": "Name1",
+          "kind": "FieldObject",
+          "left": "435",
+          "top": "20",
+          "width": "4725",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Name}"
+        },
+        {
+          "name": "Gross711",
+          "kind": "FieldObject",
+          "left": "7080",
+          "top": "20",
+          "width": "2280",
+          "height": "252",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Gross7.1}"
+        },
+        {
+          "name": "Gross731",
+          "kind": "FieldObject",
+          "left": "7080",
+          "top": "20",
+          "width": "2280",
+          "height": "252",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Gross7.3}"
+        },
+        {
+          "name": "TaxDue1",
+          "kind": "FieldObject",
+          "left": "9390",
+          "top": "20",
+          "width": "1680",
+          "height": "252",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist71.Tax_Due}"
+        },
+        {
+          "name": "TaxDue2",
+          "kind": "FieldObject",
+          "left": "9390",
+          "top": "20",
+          "width": "1680",
+          "height": "252",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist73.Tax_Due}"
+        },
+        {
+          "name": "TaxDue3",
+          "kind": "FieldObject",
+          "left": "9390",
+          "top": "20",
+          "width": "1680",
+          "height": "252",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist74.Tax_Due}"
+        },
+        {
+          "name": "TaxDue4",
+          "kind": "FieldObject",
+          "left": "9390",
+          "top": "20",
+          "width": "1680",
+          "height": "252",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPAlphalist75.Tax_Due}"
+        },
+        {
+          "name": "Gross741",
+          "kind": "FieldObject",
+          "left": "7080",
+          "top": "20",
+          "width": "2280",
+          "height": "252",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Gross7.4}"
+        },
+        {
+          "name": "Gross751",
+          "kind": "FieldObject",
+          "left": "7080",
+          "top": "20",
+          "width": "2280",
+          "height": "252",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Gross7.5}"
+        },
+        {
+          "name": "tin1",
+          "kind": "FieldObject",
+          "left": "5160",
+          "top": "20",
+          "width": "1920",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.tin}"
+        },
+        {
+          "name": "Line2",
+          "kind": "LineObject",
+          "left": "360",
+          "top": "300",
+          "width": "10680",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "9540",
+      "objects": [
+        {
+          "name": "Text8",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "120",
+          "width": "10680",
+          "height": "600",
+          "text": "I declared under the penalty of perjury, that this declaration has been made in good faith and to the best of my knowledge and belief to be true and correct.\n"
+        },
+        {
+          "name": "Text10",
+          "kind": "TextObject",
+          "left": "5160",
+          "top": "1320",
+          "width": "5760",
+          "height": "228",
+          "text": "Signature over Printed Name "
+        },
+        {
+          "name": "Text11",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "1800",
+          "width": "10680",
+          "height": "600",
+          "text": "SUBCRIBED AND SWORN to be me this _____  day of _________________ in _____________________. Applicant exhibited to me her _________________________________________________________________.\n"
+        },
+        {
+          "name": "Text13",
+          "kind": "TextObject",
+          "left": "240",
+          "top": "2520",
+          "width": "960",
+          "height": "1080",
+          "text": "Doc. No.\nPage No.\nBook No.\nSeries of"
+        },
+        {
+          "name": "Text14",
+          "kind": "TextObject",
+          "left": "1200",
+          "top": "2520",
+          "width": "960",
+          "height": "1080",
+          "text": ": ________\n: ________\n: ________\n: ________"
+        },
+        {
+          "name": "txtIndividual",
+          "kind": "TextObject",
+          "left": "5160",
+          "top": "1080",
+          "width": "5760",
+          "height": "228",
+          "text": "SAMPLE"
+        }
+      ]
+    }
+  ]
+}

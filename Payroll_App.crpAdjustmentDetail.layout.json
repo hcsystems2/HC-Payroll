@@ -1,0 +1,365 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpAdjustmentDetail.rpt",
+  "tables": [
+    {
+      "name": "Employee",
+      "location": "Employee"
+    },
+    {
+      "name": "Payroll_Adjustment",
+      "location": "Payroll_Adjustment"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "EmployeeName",
+      "text": "RTRIM({Employee.last_name}) + ', ' + RTRIM({Employee.first_name}) + ' ' + RTRIM({Employee.middle_name}) + ' ' + RTRIM({Employee.suffix})"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@EmployeeName}"
+    },
+    {
+      "conditionField": "{Payroll_Adjustment.date_day}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1035",
+      "objects": [
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "10560",
+          "top": "120",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "10560",
+          "top": "360",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "960",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "ADJUSTMENT LISTING"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "4440",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "600",
+          "width": "8640",
+          "height": "221",
+          "text": "ADJUSTMENT LISTING"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "720",
+      "objects": [
+        {
+          "name": "Line17",
+          "kind": "LineObject",
+          "left": "1200",
+          "top": "480",
+          "width": "9360",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line2",
+          "kind": "LineObject",
+          "left": "1200",
+          "top": "480",
+          "width": "0",
+          "height": "1686",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line4",
+          "kind": "LineObject",
+          "left": "2280",
+          "top": "480",
+          "width": "0",
+          "height": "1686",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line6",
+          "kind": "LineObject",
+          "left": "9240",
+          "top": "480",
+          "width": "0",
+          "height": "1686",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line7",
+          "kind": "LineObject",
+          "left": "10560",
+          "top": "480",
+          "width": "0",
+          "height": "1686",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text3",
+          "kind": "TextObject",
+          "left": "6480",
+          "top": "480",
+          "width": "2760",
+          "height": "228",
+          "text": "REMARK"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "2280",
+          "top": "480",
+          "width": "4200",
+          "height": "228",
+          "text": "ADJUSTMENT"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "1200",
+          "top": "480",
+          "width": "1080",
+          "height": "228",
+          "text": "DATE"
+        },
+        {
+          "name": "Text4",
+          "kind": "TextObject",
+          "left": "9240",
+          "top": "480",
+          "width": "1320",
+          "height": "228",
+          "text": "AMOUNT"
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "6480",
+          "top": "480",
+          "width": "0",
+          "height": "1686",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "GroupNameEmployeeName1",
+          "kind": "FieldObject",
+          "left": "1320",
+          "top": "120",
+          "width": "5130",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.GroupNameFieldDefinition",
+          "fieldName": "GroupName ({@EmployeeName})"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "1080",
+          "height": "228",
+          "text": "EMPLOYEE"
+        },
+        {
+          "name": "Text8",
+          "kind": "TextObject",
+          "left": "1200",
+          "top": "120",
+          "width": "120",
+          "height": "228",
+          "text": ":"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "1200",
+          "top": "720",
+          "width": "9360",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "246",
+      "objects": [
+        {
+          "name": "dateday1",
+          "kind": "FieldObject",
+          "left": "1215",
+          "top": "10",
+          "width": "1065",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Payroll_Adjustment.date_day}"
+        },
+        {
+          "name": "adjustmentname1",
+          "kind": "FieldObject",
+          "left": "2385",
+          "top": "10",
+          "width": "4095",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Payroll_Adjustment.adjustment_name}"
+        },
+        {
+          "name": "remark1",
+          "kind": "FieldObject",
+          "left": "6555",
+          "top": "10",
+          "width": "2685",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Payroll_Adjustment.remark}"
+        },
+        {
+          "name": "amount1",
+          "kind": "FieldObject",
+          "left": "9345",
+          "top": "10",
+          "width": "1215",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Payroll_Adjustment.amount}"
+        },
+        {
+          "name": "Line8",
+          "kind": "LineObject",
+          "left": "1200",
+          "top": "240",
+          "width": "9360",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "690",
+      "objects": [
+        {
+          "name": "TotalAmount1",
+          "kind": "FieldObject",
+          "left": "9240",
+          "top": "360",
+          "width": "1320",
+          "height": "232",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#TotalAmount}"
+        },
+        {
+          "name": "Text13",
+          "kind": "TextObject",
+          "left": "6480",
+          "top": "360",
+          "width": "1080",
+          "height": "228",
+          "text": "TOTAL"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "600",
+      "objects": [
+        {
+          "name": "PageNofM1",
+          "kind": "FieldObject",
+          "left": "9600",
+          "top": "360",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PageNofM"
+        },
+        {
+          "name": "Line9",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "120",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPEmployeeSummaryStyleExcel.rpt",
+  "tables": [
+    {
+      "name": "Employee_Summary",
+      "location": "Employee_Summary"
+    },
+    {
+      "name": "Employee_Salary_Rate",
+      "location": "Employee_Salary_Rate"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Name",
+      "text": "RTRIM(RTRIM({Employee_Summary.last_name}) + ', ' + RTRIM({Employee_Summary.first_name}) + ' ' + RTRIM({Employee_Summary.middle_name}) + ' ' + RTRIM({Employee_Summary.suffix}))"
+    },
+    {
+      "name": "Address",
+      "text": "if {Employee_Summary.street} = '' then\r\n    RTRIM({Employee_Summary.city}) + ', ' + RTRIM({Employee_Summary.province})\r\nelse\r\n    RTRIM({Employee_Summary.street}) + ', ' + RTRIM({Employee_Summary.city}) + ', ' + RTRIM({Employee_Summary.province})"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{Employee_Salary_Rate.grouping_name}"
+    },
+    {
+      "conditionField": "{@Name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1308",
+      "objects": [
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "360",
+          "width": "18720",
+          "height": "221",
+          "text": "EMPLOYEE LISTING"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "0",
+          "width": "18720",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "600",
+          "width": "18720",
+          "height": "221",
+          "text": ""
+        },
+        {
+          "name": "Text16",
+          "kind": "FieldHeadingObject",
+          "left": "3600",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "ALIAS"
+        },
+        {
+          "name": "Text9",
+          "kind": "FieldHeadingObject",
+          "left": "2880",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "STATUS"
+        },
+        {
+          "name": "Text15",
+          "kind": "FieldHeadingObject",
+          "left": "2160",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "GENDER"
+        },
+        {
+          "name": "Text5",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "NAME"
+        },
+        {
+          "name": "Text19",
+          "kind": "TextObject",
+          "left": "720",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "CO. ID"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "0",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "CODE"
+        },
+        {
+          "name": "Text3",
+          "kind": "TextObject",
+          "left": "5040",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "ADDRESS"
+        },
+        {
+          "name": "Text12",
+          "kind": "FieldHeadingObject",
+          "left": "7200",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "TIN"
+        },
+        {
+          "name": "Text17",
+          "kind": "FieldHeadingObject",
+          "left": "7920",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "PAGIBIG"
+        },
+        {
+          "name": "Text13",
+          "kind": "FieldHeadingObject",
+          "left": "9360",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "SSS"
+        },
+        {
+          "name": "Text14",
+          "kind": "FieldHeadingObject",
+          "left": "8640",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "PHILHEALTH"
+        },
+        {
+          "name": "Text2",
+          "kind": "FieldHeadingObject",
+          "left": "4320",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "BIRTHDATE"
+        },
+        {
+          "name": "Text8",
+          "kind": "FieldHeadingObject",
+          "left": "5760",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "PHONE"
+        },
+        {
+          "name": "Text10",
+          "kind": "FieldHeadingObject",
+          "left": "6480",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "EMAIL"
+        },
+        {
+          "name": "Text11",
+          "kind": "FieldHeadingObject",
+          "left": "10080",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "UNIFED"
+        },
+        {
+          "name": "Text18",
+          "kind": "FieldHeadingObject",
+          "left": "10800",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "NATIONAL"
+        },
+        {
+          "name": "Text4",
+          "kind": "FieldHeadingObject",
+          "left": "11520",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "DATE"
+        },
+        {
+          "name": "Text7",
+          "kind": "FieldHeadingObject",
+          "left": "12240",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "TYPE"
+        },
+        {
+          "name": "Text20",
+          "kind": "FieldHeadingObject",
+          "left": "12960",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "EEMR"
+        },
+        {
+          "name": "Text21",
+          "kind": "FieldHeadingObject",
+          "left": "13680",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "SALARY RATE"
+        },
+        {
+          "name": "Text22",
+          "kind": "FieldHeadingObject",
+          "left": "14400",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "COLA"
+        },
+        {
+          "name": "Text23",
+          "kind": "FieldHeadingObject",
+          "left": "15120",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "MWE"
+        },
+        {
+          "name": "Text24",
+          "kind": "FieldHeadingObject",
+          "left": "15840",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "REGION"
+        },
+        {
+          "name": "Text25",
+          "kind": "FieldHeadingObject",
+          "left": "16560",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "DEPARTMENT"
+        },
+        {
+          "name": "Text26",
+          "kind": "FieldHeadingObject",
+          "left": "17280",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "COMPANY POSITION"
+        },
+        {
+          "name": "Text27",
+          "kind": "FieldHeadingObject",
+          "left": "18000",
+          "top": "1080",
+          "width": "720",
+          "height": "228",
+          "text": "GROUPING"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection3",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "260",
+      "objects": [
+        {
+          "name": "Name1",
+          "kind": "FieldObject",
+          "left": "1440",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Name}"
+        },
+        {
+          "name": "code1",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "0",
+          "width": "724",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.code}"
+        },
+        {
+          "name": "companyid1",
+          "kind": "FieldObject",
+          "left": "720",
+          "top": "0",
+          "width": "724",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.company_id}"
+        },
+        {
+          "name": "gender1",
+          "kind": "FieldObject",
+          "left": "2160",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.gender}"
+        },
+        {
+          "name": "civilstatus1",
+          "kind": "FieldObject",
+          "left": "2880",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.civil_status}"
+        },
+        {
+          "name": "alias1",
+          "kind": "FieldObject",
+          "left": "3600",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.alias}"
+        },
+        {
+          "name": "Address1",
+          "kind": "FieldObject",
+          "left": "5040",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Address}"
+        },
+        {
+          "name": "tin1",
+          "kind": "FieldObject",
+          "left": "7200",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.tin}"
+        },
+        {
+          "name": "sss1",
+          "kind": "FieldObject",
+          "left": "9360",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.sss}"
+        },
+        {
+          "name": "philhealth1",
+          "kind": "FieldObject",
+          "left": "8640",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.philhealth}"
+        },
+        {
+          "name": "pagibig1",
+          "kind": "FieldObject",
+          "left": "7920",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.pagibig}"
+        },
+        {
+          "name": "birthdate1",
+          "kind": "FieldObject",
+          "left": "4320",
+          "top": "0",
+          "width": "720",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.birthdate}"
+        },
+        {
+          "name": "phone1",
+          "kind": "FieldObject",
+          "left": "5760",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.phone}"
+        },
+        {
+          "name": "email1",
+          "kind": "FieldObject",
+          "left": "6480",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.email}"
+        },
+        {
+          "name": "unifed1",
+          "kind": "FieldObject",
+          "left": "10080",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.unifed}"
+        },
+        {
+          "name": "driver1",
+          "kind": "FieldObject",
+          "left": "10800",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Summary.driver}"
+        },
+        {
+          "name": "date1",
+          "kind": "FieldObject",
+          "left": "11520",
+          "top": "0",
+          "width": "720",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Salary_Rate.date}"
+        },
+        {
+          "name": "type1",
+          "kind": "FieldObject",
+          "left": "12240",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Salary_Rate.type}"
+        },
+        {
+          "name": "eemr1",
+          "kind": "FieldObject",
+          "left": "12960",
+          "top": "0",
+          "width": "720",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Salary_Rate.eemr}"
+        },
+        {
+          "name": "salary1",
+          "kind": "FieldObject",
+          "left": "13680",
+          "top": "0",
+          "width": "720",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Salary_Rate.salary}"
+        },
+        {
+          "name": "cola1",
+          "kind": "FieldObject",
+          "left": "14400",
+          "top": "0",
+          "width": "720",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Salary_Rate.cola}"
+        },
+        {
+          "name": "mwe1",
+          "kind": "FieldObject",
+          "left": "15120",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Salary_Rate.mwe}"
+        },
+        {
+          "name": "region1",
+          "kind": "FieldObject",
+          "left": "15840",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Salary_Rate.region}"
+        },
+        {
+          "name": "department1",
+          "kind": "FieldObject",
+          "left": "16560",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Salary_Rate.department}"
+        },
+        {
+          "name": "companyposition1",
+          "kind": "FieldObject",
+          "left": "17280",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Salary_Rate.company_position}"
+        },
+        {
+          "name": "groupingname1",
+          "kind": "FieldObject",
+          "left": "18000",
+          "top": "0",
+          "width": "720",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee_Salary_Rate.grouping_name}"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "1",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection3",
+      "kind": "GroupFooter",
+      "height": "1",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

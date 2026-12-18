@@ -1,0 +1,256 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPPaymenContributionList.rpt",
+  "tables": [
+    {
+      "name": "RPPaymentContributionList",
+      "location": "RPPaymentContributionList"
+    }
+  ],
+  "formulas": [
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{RPPaymentContributionList.type}"
+    },
+    {
+      "conditionField": "{RPPaymentContributionList.cover_period}"
+    },
+    {
+      "conditionField": "{RPPaymentContributionList.date_paid}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1470",
+      "objects": [
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "7680",
+          "top": "1080",
+          "width": "1920",
+          "height": "228",
+          "text": "AMOUNT"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "5640",
+          "top": "1080",
+          "width": "2040",
+          "height": "228",
+          "text": "SBR NO."
+        },
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "1320",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "120",
+          "width": "880",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "10680",
+          "top": "360",
+          "width": "905",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtTitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "CONTRIBUTION & PAYMENT REPORT"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "600",
+          "width": "8640",
+          "height": "221",
+          "text": "COMPANY"
+        },
+        {
+          "name": "Text1",
+          "kind": "TextObject",
+          "left": "2280",
+          "top": "1080",
+          "width": "1320",
+          "height": "228",
+          "text": "DATE"
+        },
+        {
+          "name": "Text3",
+          "kind": "TextObject",
+          "left": "3600",
+          "top": "1080",
+          "width": "2040",
+          "height": "228",
+          "text": "COVER PERIOD"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "453",
+      "objects": [
+        {
+          "name": "GroupNametype1",
+          "kind": "FieldObject",
+          "left": "480",
+          "top": "120",
+          "width": "2508",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.GroupNameFieldDefinition",
+          "fieldName": "GroupName ({RPPaymentContributionList.type})"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection2",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupHeaderSection3",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "236",
+      "objects": [
+        {
+          "name": "datepaid1",
+          "kind": "FieldObject",
+          "left": "2280",
+          "top": "0",
+          "width": "1320",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPaymentContributionList.date_paid}"
+        },
+        {
+          "name": "coverperiod1",
+          "kind": "FieldObject",
+          "left": "3600",
+          "top": "0",
+          "width": "2040",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPaymentContributionList.cover_period}"
+        },
+        {
+          "name": "sbrno1",
+          "kind": "FieldObject",
+          "left": "5640",
+          "top": "0",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPaymentContributionList.sbr_no}"
+        },
+        {
+          "name": "amount1",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "0",
+          "width": "1920",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPPaymentContributionList.amount}"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection3",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection2",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "580",
+      "objects": [
+        {
+          "name": "Summary1",
+          "kind": "FieldObject",
+          "left": "7680",
+          "top": "240",
+          "width": "1920",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.RunningTotalFieldDefinition",
+          "fieldName": "{#Summary}"
+        }
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "0",
+      "objects": [
+      ]
+    }
+  ]
+}

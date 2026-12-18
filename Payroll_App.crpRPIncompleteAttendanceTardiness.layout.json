@@ -1,0 +1,396 @@
+﻿{
+  "sourceFile": "C:\\Users\\Home Cartel\\Downloads\\MainSystem\\Decompiled Payroll App\\Payroll_App.crpRPIncompleteAttendanceTardiness.rpt",
+  "tables": [
+    {
+      "name": "RPIncompleteAttendance",
+      "location": "RPIncompleteAttendance"
+    },
+    {
+      "name": "Employee",
+      "location": "Employee"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Name",
+      "text": "RTRIM(RTRIM({Employee.last_name}) + ' ' + RTRIM({Employee.first_name}) + ' ' + RTRIM({Employee.middle_name}) + ' ' + RTRIM({Employee.suffix}))"
+    },
+    {
+      "name": "Period",
+      "text": "CDate({RPIncompleteAttendance.period_year}, {RPIncompleteAttendance.period_month}, 1)"
+    }
+  ],
+  "parameters": [
+  ],
+  "recordSelectionFormula": "",
+  "groups": [
+    {
+      "conditionField": "{@Period}"
+    },
+    {
+      "conditionField": "{Employee.department_name}"
+    },
+    {
+      "conditionField": "{@Name}"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Section1",
+      "kind": "ReportHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section2",
+      "kind": "PageHeader",
+      "height": "1115",
+      "objects": [
+        {
+          "name": "PrintDate1",
+          "kind": "FieldObject",
+          "left": "10560",
+          "top": "120",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintDate"
+        },
+        {
+          "name": "PrintTime1",
+          "kind": "FieldObject",
+          "left": "10560",
+          "top": "360",
+          "width": "1000",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PrintTime"
+        },
+        {
+          "name": "txtSubtitle",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "600",
+          "width": "8640",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "Line5",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "960",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "txtBusinessName",
+          "kind": "TextObject",
+          "left": "120",
+          "top": "120",
+          "width": "8640",
+          "height": "221",
+          "text": "BUSINESS"
+        },
+        {
+          "name": "Text6",
+          "kind": "TextObject",
+          "left": "1440",
+          "top": "360",
+          "width": "8640",
+          "height": "221",
+          "text": "EMPLOYEE TARDINESS REPORT"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection1",
+      "kind": "GroupHeader",
+      "height": "312",
+      "objects": [
+        {
+          "name": "Period1",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "120",
+          "width": "2760",
+          "height": "192",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Period}"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection3",
+      "kind": "GroupHeader",
+      "height": "735",
+      "objects": [
+        {
+          "name": "departmentname1",
+          "kind": "FieldObject",
+          "left": "120",
+          "top": "120",
+          "width": "5640",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.department_name}"
+        },
+        {
+          "name": "Text1",
+          "kind": "FieldHeadingObject",
+          "left": "0",
+          "top": "490",
+          "width": "604",
+          "height": "228",
+          "text": "CODE"
+        },
+        {
+          "name": "Text2",
+          "kind": "FieldHeadingObject",
+          "left": "600",
+          "top": "490",
+          "width": "4080",
+          "height": "228",
+          "text": "NAME"
+        },
+        {
+          "name": "Text4",
+          "kind": "FieldHeadingObject",
+          "left": "4680",
+          "top": "490",
+          "width": "3720",
+          "height": "228",
+          "text": "POSITION"
+        },
+        {
+          "name": "Line2",
+          "kind": "LineObject",
+          "left": "600",
+          "top": "480",
+          "width": "0",
+          "height": "1711",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line3",
+          "kind": "LineObject",
+          "left": "4680",
+          "top": "480",
+          "width": "0",
+          "height": "1711",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line10",
+          "kind": "LineObject",
+          "left": "11760",
+          "top": "480",
+          "width": "0",
+          "height": "1711",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line12",
+          "kind": "LineObject",
+          "left": "8400",
+          "top": "480",
+          "width": "0",
+          "height": "1711",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line16",
+          "kind": "LineObject",
+          "left": "11520",
+          "top": "480",
+          "width": "0",
+          "height": "1711",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line17",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "720",
+          "width": "11520",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line18",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "480",
+          "width": "11520",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line20",
+          "kind": "LineObject",
+          "left": "1",
+          "top": "480",
+          "width": "0",
+          "height": "1711",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Line4",
+          "kind": "LineObject",
+          "left": "9960",
+          "top": "480",
+          "width": "0",
+          "height": "1711",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "Text3",
+          "kind": "TextObject",
+          "left": "8400",
+          "top": "490",
+          "width": "1560",
+          "height": "228",
+          "text": "TARDINESS"
+        },
+        {
+          "name": "Text7",
+          "kind": "TextObject",
+          "left": "9960",
+          "top": "490",
+          "width": "1560",
+          "height": "228",
+          "text": "AMOUNT"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeaderSection4",
+      "kind": "GroupHeader",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section3",
+      "kind": "Detail",
+      "height": "255",
+      "objects": [
+        {
+          "name": "code1",
+          "kind": "FieldObject",
+          "left": "0",
+          "top": "0",
+          "width": "604",
+          "height": "236",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.code}"
+        },
+        {
+          "name": "Name1",
+          "kind": "FieldObject",
+          "left": "720",
+          "top": "0",
+          "width": "3945",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.FormulaFieldDefinition",
+          "fieldName": "{@Name}"
+        },
+        {
+          "name": "positionname1",
+          "kind": "FieldObject",
+          "left": "4755",
+          "top": "0",
+          "width": "3645",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{Employee.position_name}"
+        },
+        {
+          "name": "Line19",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "240",
+          "width": "11520",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "tardiness1",
+          "kind": "FieldObject",
+          "left": "8400",
+          "top": "0",
+          "width": "1560",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPIncompleteAttendance.tardiness}"
+        },
+        {
+          "name": "tardinessamount1",
+          "kind": "FieldObject",
+          "left": "9960",
+          "top": "0",
+          "width": "1560",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.DatabaseFieldDefinition",
+          "fieldName": "{RPIncompleteAttendance.tardiness_amount}"
+        }
+      ]
+    },
+    {
+      "name": "GroupFooterSection4",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection3",
+      "kind": "GroupFooter",
+      "height": "1",
+      "objects": [
+      ]
+    },
+    {
+      "name": "GroupFooterSection1",
+      "kind": "GroupFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section4",
+      "kind": "ReportFooter",
+      "height": "0",
+      "objects": [
+      ]
+    },
+    {
+      "name": "Section5",
+      "kind": "PageFooter",
+      "height": "600",
+      "objects": [
+        {
+          "name": "Line1",
+          "kind": "LineObject",
+          "left": "0",
+          "top": "120",
+          "width": "11640",
+          "height": "0",
+          "lineStyle": "SingleLine"
+        },
+        {
+          "name": "PageNofM1",
+          "kind": "FieldObject",
+          "left": "9600",
+          "top": "240",
+          "width": "1995",
+          "height": "228",
+          "dataSource": "CrystalDecisions.CrystalReports.Engine.SpecialVarFieldDefinition",
+          "fieldName": "PageNofM"
+        }
+      ]
+    }
+  ]
+}
