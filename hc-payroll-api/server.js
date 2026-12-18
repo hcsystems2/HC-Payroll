@@ -273,6 +273,21 @@ function createApi(saved, space) {
     res.json({ ok: true, punch: p });
   });
 
+  // ===== Attendance screen with nobody signed in: open by design (no key, no password) =====
+  // It can only (1) read TODAY's time in/out as emp + time + type + site, and (2) add a time in/out. No payroll data, no edit, no delete.
+  app.get('/api/kiosk/punches', async (req, res) => {
+    const today = phNow().date, all = await store.listPunches(0);
+    res.json({ punches: all.filter(p => p.date === today && p.status !== 'rejected').map(p => ({ id: p.id, emp: p.emp, date: p.date, t: p.t, type: p.type, mode: p.mode, method: p.method, site: p.site, status: p.status })) });
+  });
+  app.post('/api/kiosk/punch', async (req, res) => {
+    const b = req.body || {}; const emp = String(b.emp || '').trim().toUpperCase();
+    if (!/^[A-Z0-9_-]{1,20}$/.test(emp) || !/^\d{4}-\d\d-\d\d$/.test(b.date || '') || !/^\d\d:\d\d$/.test(b.t || '') || !['IN', 'OUT'].includes(b.type)) return res.status(400).json({ error: 'invalid punch' });
+    { const st0 = await store.getState(); if (!st0 || !(st0.data.employees || []).some(e => e.id === emp)) return res.status(404).json({ error: 'employee not found' }); }   // only people in the database can punch
+    const wait = await cooldownLeft(store, emp, b.date, b.t, b.type); if (wait) return res.status(429).json({ error: 'already punched, try again in ' + wait + ' min' });
+    const p = await store.addPunch({ emp, date: b.date, t: b.t, type: b.type, mode: b.mode === 'SITE' ? 'SITE' : 'OFFICE', method: ['reader', 'manual', 'fp', 'face'].includes(b.method) ? b.method : 'reader', site: String(b.site || 'HQ').slice(0, 20), status: b.status === 'flagged' ? 'flagged' : 'ok', device: 'kiosk', lat: null, lng: null });
+    res.json({ ok: true, punch: p });
+  });
+
   // wipe app state + punches (PINs are kept). The app then re-seeds the cloud from its demo data on next start.
   app.post('/api/reset', adminOnly, async (req, res) => {
     if (!req.body || req.body.confirm !== 'RESET') return res.status(400).json({ error: 'send {"confirm":"RESET"}' });
