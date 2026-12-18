@@ -1,4 +1,4 @@
-bin/
-obj/
-.vs/
-*.user
+node_modules
+data.json
+data-dev.json
+.env
