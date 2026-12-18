@@ -18,7 +18,7 @@ if (!ADMIN_PASSWORD) { console.error('ADMIN_PASSWORD env var is required'); proc
 
 // ---------- storage ----------
 // prefix '' is Production. prefix 'dev_' is the Development space: same shape, its own tables (or its own file).
-const TABLES = /\b(punches_emp_date|app_state|punches|devices|enrol_codes|employee_pins|fingerprints)\b/g;
+const TABLES = /\b(punches_emp_date|login_emp_time|app_state|punches|logins|devices|enrol_codes|employee_pins|fingerprints)\b/g;
 async function makeStore(prefix = '') {
   if (process.env.DATABASE_URL) {
     const { Pool } = require('pg');
@@ -33,6 +33,8 @@ async function makeStore(prefix = '') {
       ALTER TABLE devices ADD COLUMN IF NOT EXISTS last_claim jsonb;
       CREATE TABLE IF NOT EXISTS enrol_codes (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, expires timestamptz NOT NULL, tries int NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS employee_pins (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, tries int NOT NULL DEFAULT 0, locked_until timestamptz);
+      CREATE TABLE IF NOT EXISTS logins (id bigserial PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), user_name text, ip text, agent text, device text, lat double precision, lng double precision, city text, ok boolean NOT NULL DEFAULT true);
+      CREATE INDEX IF NOT EXISTS login_emp_time ON logins(at DESC);
       CREATE TABLE IF NOT EXISTS fingerprints (emp text NOT NULL, finger text NOT NULL, data text, updated bigint NOT NULL, removed boolean NOT NULL DEFAULT false, PRIMARY KEY(emp, finger));`);
     return {
       kind: 'postgres',
@@ -43,6 +45,8 @@ async function makeStore(prefix = '') {
       async getState() { const r = await run('SELECT data, updated_at FROM app_state WHERE id=1'); return r.rows[0] ? { data: r.rows[0].data, updated: r.rows[0].updated_at } : null; },
       async putState(d) { await run('INSERT INTO app_state(id,data,updated_at) VALUES(1,$1,now()) ON CONFLICT(id) DO UPDATE SET data=$1, updated_at=now()', [d]); },
       async listPunches(since) { const r = await run('SELECT * FROM punches WHERE id>$1 ORDER BY id', [since || 0]); return r.rows.map(rowToPunch); },
+      async addLogin(x) { await run('INSERT INTO logins(user_name,ip,agent,device,lat,lng,city,ok) VALUES($1,$2,$3,$4,$5,$6,$7,$8)', [x.user, x.ip, x.agent, x.device, x.lat, x.lng, x.city, x.ok !== false]); },
+      async listLogins(limit) { const r = await run('SELECT * FROM logins ORDER BY id DESC LIMIT $1', [Math.min(limit || 500, 2000)]); return r.rows.map(l => ({ id: String(l.id), at: l.at, user: l.user_name, ip: l.ip, agent: l.agent, device: l.device, lat: l.lat, lng: l.lng, city: l.city, ok: l.ok })); },
       async addPunch(p) { const r = await run('INSERT INTO punches(emp,date,t,type,mode,method,site,status,device,lat,lng) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *', [p.emp, p.date, p.t, p.type, p.mode, p.method, p.site, p.status, p.device, p.lat, p.lng]); return rowToPunch(r.rows[0]); },
       async setPunchCity(id, city) { await run('UPDATE punches SET city=$2 WHERE id=$1', [id, city]); },
       async setPunchType(id, type) { await run('UPDATE punches SET type=$2 WHERE id=$1', [id, type]); },
@@ -74,7 +78,7 @@ async function makeStore(prefix = '') {
   // local JSON-file store (dev/testing only)
   const base = process.env.DATA_FILE || path.join(__dirname, 'data.json');
   const file = prefix ? base.replace(/(\.[^./\\]*)?$/, '-dev$1') : base;
-  let db = { state: null, updated: null, punches: [], pins: {}, nid: 1, devices: [], enrol: {}, fingerprints: {} };
+  let db = { state: null, updated: null, punches: [], pins: {}, nid: 1, logins: [], devices: [], enrol: {}, fingerprints: {} };
   try { db = Object.assign(db, JSON.parse(fs.readFileSync(file, 'utf8'))); } catch (e) { }
   const flush = () => fs.writeFileSync(file, JSON.stringify(db));
   return {
@@ -86,6 +90,8 @@ async function makeStore(prefix = '') {
     async getState() { return db.state ? { data: db.state, updated: db.updated } : null; },
     async putState(d) { db.state = d; db.updated = new Date().toISOString(); flush(); },
     async listPunches(since) { return db.punches.filter(p => p.id > (since || 0)); },
+    async addLogin(x) { db.logins.push(Object.assign({ id: String(Date.now()) + Math.random().toString(36).slice(2, 6), at: new Date().toISOString() }, x)); if (db.logins.length > 2000) db.logins = db.logins.slice(-2000); flush(); },
+    async listLogins(limit) { return db.logins.slice().reverse().slice(0, Math.min(limit || 500, 2000)); },
     async addPunch(p) { const q = Object.assign({}, p, { id: db.nid++ }); db.punches.push(q); flush(); return q; },
     async setPunchCity(id, city) { const p = db.punches.find(x => x.id === id); if (p) { p.city = city; flush(); } },
     async setPunchType(id, type) { const p = db.punches.find(x => x.id === id); if (p) { p.type = type; flush(); } },
@@ -197,10 +203,16 @@ function createApi(saved, space) {
     if (rec.until > Date.now()) return res.status(429).json({ error: 'too many attempts, try later' });
     if (!spacePw) return res.status(503).json({ error: 'this space has no password set on the server' });
     const body = req.body || {}, userOk = String(body.username || '').trim().toLowerCase() === ADMIN_USER, pwOk = !!spacePw && safeEq(body.password || '', spacePw);
+    // audit: who signed in, from which PC and where (the app sends its GPS, the proxy gives the IP). Never blocks a sign-in.
+    const aud = { user: String(body.username || '').trim() || '(none)', ip, agent: String(req.headers['user-agent'] || '').slice(0, 200), device: String(body.device || '').slice(0, 120) || null, lat: Number.isFinite(+body.lat) ? +body.lat : null, lng: Number.isFinite(+body.lng) ? +body.lng : null, city: String(body.city || '').slice(0, 120) || null };
+    store.addLogin(Object.assign({}, aud, { ok: userOk && pwOk })).catch(() => { });
     if (userOk && pwOk) { loginTries.delete(ip); return res.json({ token: makeToken('admin', space), expiresInHours: 12 }); }
     rec.n++; if (rec.n >= 8) { rec.until = Date.now() + 10 * 60000; rec.n = 0; } loginTries.set(ip, rec);
     res.status(401).json({ error: 'wrong username or password' });
   });
+
+  // login audit (admin only, nothing is deleted, sign-ins keep piling up newest first)
+  app.get('/api/logins', adminOnly, async (req, res) => res.json({ logins: await store.listLogins(+req.query.limit) }));
 
   // link to the PRIVATE releases repo (GITHUB_REPO = owner/name). GitHub decides who can open it; the server holds no GitHub token.
   app.get('/api/app-link', adminOnly, (req, res) => {
