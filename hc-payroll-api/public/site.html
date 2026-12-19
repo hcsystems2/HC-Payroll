@@ -22,6 +22,7 @@ button:disabled{opacity:.6}.err{color:var(--err);min-height:20px;margin-top:10px
 <div class="menu hide" id="menu">
   <h1>Menu</h1><p class="sub">Signed in</p>
   <a class="btn" id="dl" href="#">Download Payroll App</a>
+  <a class="btn" id="kk" href="#">Download kiosk key (attendance PC)</a>
   <small id="note">Always the latest release (Windows, unzip and run).</small>
   <button class="out" id="out" type="button">Sign out</button>
 </div></div>
@@ -32,6 +33,7 @@ async function showMenu(){
   if(r.status===401){sessionStorage.removeItem('hcsite');tok=null;return}
   const j=await r.json().catch(()=>({}));
   $('login').classList.add('hide');$('menu').classList.remove('hide');
+  $('kk').onclick=async e=>{e.preventDefault();const r=await fetch('/api/kiosk-key',{headers:{Authorization:'Bearer '+tok}});if(!r.ok){alert('Kiosk key is not set up on the server yet');return}const b=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kiosk.key';a.click()};
   if(j.url){$('dl').href=j.url;$('dl').setAttribute('download','HC-Payroll-win-x64.zip');$('note').textContent='Downloads the latest release (Windows, unzip and run HC Payroll.exe).'}else{$('dl').removeAttribute('href');$('dl').style.opacity=.5;$('note').textContent=j.error||'Download unavailable.'}
 }
 $('login').onsubmit=async e=>{e.preventDefault();$('err').textContent='';$('go').disabled=true;

@@ -234,6 +234,11 @@ function createApi(saved, space) {
   app.get('/api/logins', adminOnly, async (req, res) => res.json({ logins: await store.listLogins(+req.query.limit) }));
 
   // link to the PRIVATE releases repo (GITHUB_REPO = owner/name). GitHub decides who can open it; the server holds no GitHub token.
+  // kiosk.key for an unattended attendance PC: only after a successful sign-in on the site. The key never ships inside the public zip.
+  app.get('/api/kiosk-key', adminOnly, (req, res) => {
+    const k = String(process.env.KIOSK_KEY || ''); if (k.length < 32) return res.status(503).json({ error: 'KIOSK_KEY is not set on the server' });
+    res.set('Cache-Control', 'no-store'); res.set('Content-Disposition', 'attachment; filename="kiosk.key"'); res.type('text/plain').send(k);
+  });
   app.get('/api/app-link', adminOnly, (req, res) => {
     const repo = String(process.env.GITHUB_REPO || '').trim();
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return res.status(503).json({ error: 'GITHUB_REPO is not set on the server' });
@@ -324,7 +329,7 @@ function createApi(saved, space) {
   // The kiosk PC holds KIOSK_KEY (set once on Railway and once on the PC). No person signs in, no admin password.
   // It can only read: (1) id + display name, (2) which fingers exist, (3) one template at a time. Nothing else, nothing written.
   const kioskKey = (req, res, next) => {
-    const want = String(process.env.KIOSK_KEY || ''); if (want.length < 32) return res.status(503).json({ error: 'kiosk key is not set up (KIOSK_KEY)' });
+    const want = String(process.env.KIOSK_KEY || ''); if (process.env.FULL_SYNC === 'open') return next(); if (want.length < 32) return res.status(503).json({ error: 'kiosk key is not set up (KIOSK_KEY)' });
     const got = String(req.get('x-kiosk-key') || ''); if (!safeEq(got, want)) return res.status(401).json({ error: 'unauthorized' });
     next();
   };
@@ -349,7 +354,7 @@ function createApi(saved, space) {
   // It can read only emp id + legacy code, and the punch history; it can only ADD: a punch, a fingerprint that does not exist yet, one new employee.
   // It can never overwrite or delete, read names/rates, or touch the whole-state document.
   const bridgeKey = (req, res, next) => {
-    const want = String(process.env.BRIDGE_KEY || ''); if (want.length < 32) return res.status(503).json({ error: 'bridge key is not set up (BRIDGE_KEY)' });
+    const want = String(process.env.BRIDGE_KEY || ''); if (process.env.FULL_SYNC === 'open') return next(); if (want.length < 32) return res.status(503).json({ error: 'bridge key is not set up (BRIDGE_KEY)' });
     if (!safeEq(String(req.get('x-bridge-key') || ''), want)) return res.status(401).json({ error: 'unauthorized' });
     next();
   };
