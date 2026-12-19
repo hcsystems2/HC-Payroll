@@ -32,7 +32,7 @@ async function showMenu(){
   if(r.status===401){sessionStorage.removeItem('hcsite');tok=null;return}
   const j=await r.json().catch(()=>({}));
   $('login').classList.add('hide');$('menu').classList.remove('hide');
-  if(j.url){$('dl').href=j.url;$('dl').target='_blank';$('dl').rel='noopener';$('note').textContent='Opens the private release page on GitHub. You need GitHub access to the repo to download.'}else{$('dl').removeAttribute('href');$('dl').style.opacity=.5;$('note').textContent=j.error||'Download unavailable.'}
+  if(j.url){$('dl').href=j.url;$('dl').setAttribute('download','HC-Payroll-win-x64.zip');$('note').textContent='Downloads the latest release (Windows, unzip and run HC Payroll.exe).'}else{$('dl').removeAttribute('href');$('dl').style.opacity=.5;$('note').textContent=j.error||'Download unavailable.'}
 }
 $('login').onsubmit=async e=>{e.preventDefault();$('err').textContent='';$('go').disabled=true;
   try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('u').value,password:$('p').value})});

@@ -237,7 +237,8 @@ function createApi(saved, space) {
   app.get('/api/app-link', adminOnly, (req, res) => {
     const repo = String(process.env.GITHUB_REPO || '').trim();
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return res.status(503).json({ error: 'GITHUB_REPO is not set on the server' });
-    res.json({ url: 'https://github.com/' + repo + '/releases/latest' });
+    // direct file link: GitHub redirects "latest/download/<asset>" to the newest release's zip, so the button starts the download.
+    res.json({ url: 'https://github.com/' + repo + '/releases/latest/download/HC-Payroll-win-x64.zip', page: 'https://github.com/' + repo + '/releases/latest' });
   });
 
   // app state (admin). Punches live in their own table; the client's copy is merged, never authoritative.
@@ -318,6 +319,94 @@ function createApi(saved, space) {
     const p = await store.addPunch({ emp, date: b.date, t: b.t, type: b.type, mode: b.mode === 'SITE' ? 'SITE' : 'OFFICE', method: ['reader', 'manual', 'fp', 'face'].includes(b.method) ? b.method : 'reader', site: String(b.site || 'HQ').slice(0, 20), status: b.status === 'flagged' ? 'flagged' : 'ok', device: 'kiosk', lat: null, lng: null });
     res.json({ ok: true, punch: p });
   });
+
+  // ===== Unattended kiosk: sign-in-free, key-protected, READ-ONLY roster + fingerprint pull =====
+  // The kiosk PC holds KIOSK_KEY (set once on Railway and once on the PC). No person signs in, no admin password.
+  // It can only read: (1) id + display name, (2) which fingers exist, (3) one template at a time. Nothing else, nothing written.
+  const kioskKey = (req, res, next) => {
+    const want = String(process.env.KIOSK_KEY || ''); if (want.length < 32) return res.status(503).json({ error: 'kiosk key is not set up (KIOSK_KEY)' });
+    const got = String(req.get('x-kiosk-key') || ''); if (!safeEq(got, want)) return res.status(401).json({ error: 'unauthorized' });
+    next();
+  };
+  const kioskHits = new Map();   // simple per-IP brake so a stolen/guessing client cannot scrape everything quickly
+  const kioskBrake = (req, res, next) => {
+    const k = req.ip, now = Date.now(), h = (kioskHits.get(k) || []).filter(t => now - t < 60000); h.push(now); kioskHits.set(k, h);
+    if (h.length > 120) return res.status(429).json({ error: 'slow down' }); next();
+  };
+  app.get('/api/kiosk/roster', kioskBrake, kioskKey, async (req, res) => {
+    const st = await store.getState(), emps = ((st && st.data.employees) || []);
+    res.json({ employees: emps.filter(e => e.status !== 'Resigned' && e.status !== 'Terminated').map(e => ({ id: e.id, name: e.name })) });
+  });
+  app.get('/api/kiosk/fingerprints', kioskBrake, kioskKey, fpOn, async (req, res) => res.json({ items: await store.listFingerprints() }));   // emp, finger, updated, removed - no template
+  app.get('/api/kiosk/fingerprints/one', kioskBrake, kioskKey, fpOn, async (req, res) => {
+    const emp = req.query.emp, finger = req.query.finger; if (!fpEmp(emp) || !fpFinger(finger)) return res.status(400).json({ error: 'emp and finger required' });
+    const f = await store.getFingerprint(emp, finger); if (!f || f.removed || !f.data) return res.status(404).json({ error: 'fingerprint not found' });
+    let plain; try { plain = unseal(f.data, emp + '|' + finger); } catch (e) { return res.status(422).json({ error: 'cannot decrypt this fingerprint (FP_KEY changed?)' }); }
+    res.set('Cache-Control', 'no-store'); res.json({ data: plain.toString('base64'), updated: f.updated });
+  });
+
+  // ===== Old-DB bridge: password-free, add-only (spec section 12). X-Bridge-Key = BRIDGE_KEY, separate from the admin password and KIOSK_KEY. =====
+  // It can read only emp id + legacy code, and the punch history; it can only ADD: a punch, a fingerprint that does not exist yet, one new employee.
+  // It can never overwrite or delete, read names/rates, or touch the whole-state document.
+  const bridgeKey = (req, res, next) => {
+    const want = String(process.env.BRIDGE_KEY || ''); if (want.length < 32) return res.status(503).json({ error: 'bridge key is not set up (BRIDGE_KEY)' });
+    if (!safeEq(String(req.get('x-bridge-key') || ''), want)) return res.status(401).json({ error: 'unauthorized' });
+    next();
+  };
+  const bridgeHits = new Map();
+  const bridgeBrake = (req, res, next) => {
+    const k = req.ip, now = Date.now(), h = (bridgeHits.get(k) || []).filter(t => now - t < 60000); h.push(now); bridgeHits.set(k, h);
+    if (h.length > 600) return res.status(429).json({ error: 'slow down' }); next();
+  };
+  const bridgeAudit = (req, what) => store.addLogin({ user: 'bridge: ' + what, ip: req.ip, agent: String(req.get('user-agent') || '').slice(0, 120), device: String(req.get('x-bridge-pc') || '').slice(0, 40) || null, lat: null, lng: null, city: null, ok: true }).catch(() => { });
+  const legacyOf = e => String(e.legacyCode || (/^E/.test(e.id || '') ? String(e.id).slice(1) : '')).trim();
+  let bridgeLock = Promise.resolve();   // one employee write at a time, so two adds cannot overwrite each other
+  const bridgeSerial = fn => { const run = bridgeLock.then(fn, fn); bridgeLock = run.catch(() => { }); return run; };
+
+  app.get('/api/bridge/employees', bridgeBrake, bridgeKey, async (req, res) => {
+    const st = await store.getState();
+    res.json({ employees: ((st && st.data.employees) || []).map(e => ({ id: e.id, legacyCode: legacyOf(e) })) });
+  });
+  app.get('/api/bridge/punches', bridgeBrake, bridgeKey, async (req, res) => {
+    const since = String(req.query.since || ''); if (!/^\d{4}-\d\d-\d\d$/.test(since)) return res.status(400).json({ error: 'since=YYYY-MM-DD required' });
+    const all = await store.listPunches(0);
+    res.json({ punches: all.filter(p => p.date >= since && p.status !== 'rejected').map(p => ({ id: p.id, emp: p.emp, date: p.date, t: p.t, type: p.type, mode: p.mode, method: p.method, site: p.site, status: p.status })) });
+  });
+  app.post('/api/bridge/punch', bridgeBrake, bridgeKey, async (req, res) => {
+    const b = req.body || {}; const emp = String(b.emp || '').trim().toUpperCase();
+    if (!/^[A-Z0-9_-]{1,20}$/.test(emp) || !/^\d{4}-\d\d-\d\d$/.test(b.date || '') || !/^\d\d:\d\d$/.test(b.t || '') || !['IN', 'OUT'].includes(b.type)) return res.status(400).json({ error: 'invalid punch' });
+    const st0 = await store.getState(); if (!st0 || !(st0.data.employees || []).some(e => e.id === emp)) return res.status(404).json({ error: 'employee not found' });
+    const dup = (await store.listPunches(0)).some(p => p.emp === emp && p.date === b.date && p.type === b.type && p.status !== 'rejected');
+    if (dup) return res.status(409).json({ error: 'this person already has a ' + b.type + ' on ' + b.date, duplicate: true });   // one IN and one OUT per person per day
+    const p = await store.addPunch({ emp, date: b.date, t: b.t, type: b.type, mode: 'OFFICE', method: 'legacy', site: String(b.site || 'HQ').slice(0, 20), status: 'ok', device: 'bridge', lat: null, lng: null });
+    bridgeAudit(req, 'punch ' + emp + ' ' + b.date + ' ' + b.t + ' ' + b.type);
+    res.json({ ok: true, punch: p });
+  });
+  app.put('/api/bridge/fingerprints', bridgeBrake, bridgeKey, fpOn, async (req, res) => {
+    const b = req.body || {};
+    if (!fpEmp(b.emp) || !fpFinger(b.finger) || !Number.isSafeInteger(b.updated) || b.updated <= 0) return res.status(400).json({ error: 'emp, finger and updated required' });
+    if (!(typeof b.data === 'string' && b.data.length <= 20000 && b.data.length % 4 === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(b.data))) return res.status(400).json({ error: 'data required' });
+    const st0 = await store.getState(); if (!st0 || !(st0.data.employees || []).some(e => e.id === b.emp)) return res.status(404).json({ error: 'employee not found' });
+    if (await store.getFingerprint(b.emp, b.finger)) return res.status(409).json({ error: 'a fingerprint (or removal mark) already exists for this person and finger; the bridge never overwrites' });
+    const stored = await store.putFingerprint({ emp: b.emp, finger: b.finger, data: seal(Buffer.from(b.data, 'base64'), b.emp + '|' + b.finger), updated: Math.min(b.updated, Date.now()), removed: false });
+    if (stored) bridgeAudit(req, 'fingerprint ' + b.emp + ' ' + b.finger);
+    res.json({ ok: true, stored: !!stored });
+  });
+  app.post('/api/bridge/employees', bridgeBrake, bridgeKey, (req, res) => bridgeSerial(async () => {
+    const b = req.body || {}, code = String(b.legacyCode || '').trim().toUpperCase();
+    if (!/^[A-Z0-9_-]{1,18}$/.test(code)) return res.status(400).json({ error: 'legacyCode required' });
+    const id = 'E' + code, rate = Number(b.rate);
+    const text = v => String(v == null ? '' : v).trim().slice(0, 80);
+    if (!text(b.name) || !text(b.dept) || !text(b.position) || !(rate > 0) || !/^\d{4}-\d\d-\d\d$/.test(b.hired || '')) return res.status(400).json({ error: 'name, dept, position, rate (>0) and hired (YYYY-MM-DD) are required' });
+    const st = await store.getState(); if (!st) return res.status(409).json({ error: 'the cloud has no data yet; seed it from the app first' });
+    const data = st.data, list = data.employees || [];
+    if (list.some(e => e.id === id || legacyOf(e) === code)) return res.status(409).json({ error: 'employee ' + id + ' already exists', exists: true });
+    const extra = {}; for (const k of ['alias', 'tin', 'sss', 'philhealth', 'pagibig', 'atm']) if (b[k] != null && String(b[k]).trim()) extra[k] = text(b[k]);
+    const emp = Object.assign({ id, legacyCode: code, name: text(b.name), dept: text(b.dept), position: text(b.position), rate, hired: b.hired, status: 'Active' }, extra);
+    await store.putState(Object.assign({}, data, { employees: list.concat(emp) }));
+    bridgeAudit(req, 'employee ' + id);
+    res.json({ ok: true, id });
+  }));
 
   // wipe app state + punches (PINs are kept). The app then re-seeds the cloud from its demo data on next start.
   app.post('/api/reset', adminOnly, async (req, res) => {
