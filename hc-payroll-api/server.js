@@ -18,7 +18,7 @@ if (!ADMIN_PASSWORD) { console.error('ADMIN_PASSWORD env var is required'); proc
 
 // ---------- storage ----------
 // prefix '' is Production. prefix 'dev_' is the Development space: same shape, its own tables (or its own file).
-const TABLES = /\b(punches_emp_date|login_emp_time|app_state|punches|logins|devices|enrol_codes|employee_pins|fingerprints)\b/g;
+const TABLES = /\b(punches_emp_date|login_emp_time|app_state|punches|logins|zoho_leaves|devices|enrol_codes|employee_pins|fingerprints)\b/g;
 async function makeStore(prefix = '') {
   if (process.env.DATABASE_URL) {
     const { Pool } = require('pg');
@@ -33,7 +33,8 @@ async function makeStore(prefix = '') {
       ALTER TABLE devices ADD COLUMN IF NOT EXISTS last_claim jsonb;
       CREATE TABLE IF NOT EXISTS enrol_codes (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, expires timestamptz NOT NULL, tries int NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS employee_pins (emp text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, tries int NOT NULL DEFAULT 0, locked_until timestamptz);
-      CREATE TABLE IF NOT EXISTS logins (id bigserial PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), user_name text, ip text, agent text, device text, lat double precision, lng double precision, city text, ok boolean NOT NULL DEFAULT true);
+      CREATE TABLE IF NOT EXISTS zoho_leaves (id bigserial PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), form text, data jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS logins (id bigserial PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), user_name text, ip text, agent text, device text, lat double precision, lng double precision, city text, ok boolean NOT NULL DEFAULT true);
       CREATE INDEX IF NOT EXISTS login_emp_time ON logins(at DESC);
       CREATE TABLE IF NOT EXISTS fingerprints (emp text NOT NULL, finger text NOT NULL, data text, updated bigint NOT NULL, removed boolean NOT NULL DEFAULT false, PRIMARY KEY(emp, finger));`);
     return {
@@ -45,6 +46,8 @@ async function makeStore(prefix = '') {
       async getState() { const r = await run('SELECT data, updated_at FROM app_state WHERE id=1'); return r.rows[0] ? { data: r.rows[0].data, updated: r.rows[0].updated_at } : null; },
       async putState(d) { await run('INSERT INTO app_state(id,data,updated_at) VALUES(1,$1,now()) ON CONFLICT(id) DO UPDATE SET data=$1, updated_at=now()', [d]); },
       async listPunches(since) { const r = await run('SELECT * FROM punches WHERE id>$1 ORDER BY id', [since || 0]); return r.rows.map(rowToPunch); },
+      async addZohoLeave(form, data) { await run('INSERT INTO zoho_leaves(form,data) VALUES($1,$2)', [form, data]); },
+      async listZohoLeaves() { const r = await run('SELECT * FROM zoho_leaves ORDER BY id DESC LIMIT 500'); return r.rows.map(z => ({ id: String(z.id), at: z.at, form: z.form, data: z.data })); },
       async addLogin(x) { await run('INSERT INTO logins(user_name,ip,agent,device,lat,lng,city,ok) VALUES($1,$2,$3,$4,$5,$6,$7,$8)', [x.user, x.ip, x.agent, x.device, x.lat, x.lng, x.city, x.ok !== false]); },
       async listLogins(limit) { const r = await run('SELECT * FROM logins ORDER BY id DESC LIMIT $1', [Math.min(limit || 500, 2000)]); return r.rows.map(l => ({ id: String(l.id), at: l.at, user: l.user_name, ip: l.ip, agent: l.agent, device: l.device, lat: l.lat, lng: l.lng, city: l.city, ok: l.ok })); },
       async addPunch(p) { const r = await run('INSERT INTO punches(emp,date,t,type,mode,method,site,status,device,lat,lng) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *', [p.emp, p.date, p.t, p.type, p.mode, p.method, p.site, p.status, p.device, p.lat, p.lng]); return rowToPunch(r.rows[0]); },
@@ -90,6 +93,8 @@ async function makeStore(prefix = '') {
     async getState() { return db.state ? { data: db.state, updated: db.updated } : null; },
     async putState(d) { db.state = d; db.updated = new Date().toISOString(); flush(); },
     async listPunches(since) { return db.punches.filter(p => p.id > (since || 0)); },
+    async addZohoLeave(form, data) { (db.zl = db.zl || []).push({ id: String(Date.now()) + Math.random().toString(36).slice(2, 5), at: new Date().toISOString(), form, data }); flush(); },
+    async listZohoLeaves() { return (db.zl || []).slice().reverse().slice(0, 500); },
     async addLogin(x) { db.logins.push(Object.assign({ id: String(Date.now()) + Math.random().toString(36).slice(2, 6), at: new Date().toISOString() }, x)); if (db.logins.length > 2000) db.logins = db.logins.slice(-2000); flush(); },
     async listLogins(limit) { return db.logins.slice().reverse().slice(0, Math.min(limit || 500, 2000)); },
     async addPunch(p) { const q = Object.assign({}, p, { id: db.nid++ }); db.punches.push(q); flush(); return q; },
@@ -184,7 +189,7 @@ async function dayBlock(store, emp, date, t, type) {
 function createApi(saved, space) {
   space = space || 'prod';
   // each space has its own password and its tokens only work in that space (a Production token is refused on /dev and the reverse)
-  const spacePw = space === 'dev' ? (String(process.env.DEV_ADMIN_PASSWORD || process.env.DEV_PASSWORD || '').replace(/^null$/, '')) : ADMIN_PASSWORD;
+  const spacePw = space === 'dev' ? (String(process.env.DEV_PASSWORD || '').replace(/^null$/, '')) : ADMIN_PASSWORD;
   const adminOnly = (req, res, next) => adminGate(req, res, () => (req.auth.space || 'prod') === space ? next() : res.status(401).json({ error: 'unauthorized' }));
   const app = express.Router();
   // payroll answers must not stay as readable copies in a PC's browser cache
@@ -199,17 +204,31 @@ function createApi(saved, space) {
 
   // admin login (payroll app)
   app.post('/api/login', (req, res) => {
-    const ip = req.ip, rec = loginTries.get(ip) || { n: 0, until: 0 };
+    const ip = req.ip, tryKey = space + '|' + ip, rec = loginTries.get(tryKey) || { n: 0, until: 0 };   // counted per space and per address
     if (rec.until > Date.now()) return res.status(429).json({ error: 'too many attempts, try later' });
     if (!spacePw) return res.status(503).json({ error: 'this space has no password set on the server' });
     const body = req.body || {}, userOk = String(body.username || '').trim().toLowerCase() === ADMIN_USER, pwOk = !!spacePw && safeEq(body.password || '', spacePw);
     // audit: who signed in, from which PC and where (the app sends its GPS, the proxy gives the IP). Never blocks a sign-in.
     const aud = { user: String(body.username || '').trim() || '(none)', ip, agent: String(req.headers['user-agent'] || '').slice(0, 200), device: String(body.device || '').slice(0, 120) || null, lat: Number.isFinite(+body.lat) ? +body.lat : null, lng: Number.isFinite(+body.lng) ? +body.lng : null, city: String(body.city || '').slice(0, 120) || null };
     store.addLogin(Object.assign({}, aud, { ok: userOk && pwOk })).catch(() => { });
-    if (userOk && pwOk) { loginTries.delete(ip); return res.json({ token: makeToken('admin', space), expiresInHours: 12 }); }
-    rec.n++; if (rec.n >= 8) { rec.until = Date.now() + 10 * 60000; rec.n = 0; } loginTries.set(ip, rec);
+    if (userOk && pwOk) { loginTries.delete(tryKey); return res.json({ token: makeToken('admin', space), expiresInHours: 12 }); }
+    rec.n++; if (rec.n >= 8) { rec.until = Date.now() + 10 * 60000; rec.n = 0; } loginTries.set(tryKey, rec);
     res.status(401).json({ error: 'wrong username or password' });
   });
+
+  // Zoho Forms "Leave Request" -> the payroll's leave approval queue.
+  // Zoho Forms > Settings > Integrations > Webhooks posts each submission here (JSON). The shared secret ZOHO_LEAVE_SECRET is set on Railway; it is
+  // sent as ?secret=... on the webhook URL. Nothing here reads or stores a Zoho login: Zoho pushes, we only receive.
+  app.post('/api/zoho/leave', express.urlencoded({ extended: true }), async (req, res) => {
+    const want = String(process.env.ZOHO_LEAVE_SECRET || '');
+    if (!want) return res.status(503).json({ error: 'ZOHO_LEAVE_SECRET is not set on the server' });
+    if (!safeEq(String(req.query.secret || req.headers['x-secret'] || ''), want)) return res.status(401).json({ error: 'wrong secret' });
+    const data = req.body && typeof req.body === 'object' ? req.body : {};
+    if (!Object.keys(data).length) return res.status(400).json({ error: 'empty submission' });
+    await store.addZohoLeave(String(process.env.ZOHO_LEAVE_FORM_ID || '1452249000000773354'), data);
+    res.json({ ok: true });
+  });
+  app.get('/api/zoho/leaves', adminOnly, async (req, res) => res.json({ leaves: await store.listZohoLeaves() }));
 
   // login audit (admin only, nothing is deleted, sign-ins keep piling up newest first)
   app.get('/api/logins', adminOnly, async (req, res) => res.json({ logins: await store.listLogins(+req.query.limit) }));
@@ -541,6 +560,7 @@ function createApi(saved, space) {
   let devStore = null;   // Production must start even if the Development space cannot be set up
   try { devStore = await makeStore('dev_'); } catch (e) { console.error('Development space unavailable:', e.message); }
   const app = express();
+  app.set('trust proxy', 1);                       // Railway's proxy: use each PC's real address for sign-in counting and the audit
   app.disable('x-powered-by');
   app.use(express.json({ limit: '25mb' }));
   app.use((req, res, next) => {
